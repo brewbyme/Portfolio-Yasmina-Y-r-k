@@ -230,3 +230,63 @@ footer p {
     padding-block: 2rem 4rem;
   }
 }
+
+/* ==========================================================
+   Startseite: Windsurfer-Navigation
+   ========================================================== */
+
+.windsurfer-nav ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 1.5rem;
+  list-style: none;
+  margin: 2rem 0 3rem;
+  padding: 0;
+}
+
+.windsurfer-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  text-align: center;
+  padding: 1rem 0.5rem;
+  border-radius: 0.5rem;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.windsurfer-nav a:hover,
+.windsurfer-nav a:focus-visible {
+  transform: translateY(-4px);
+  background-color: color-mix(in srgb, var(--farbe-meer-hell) 25%, transparent);
+}
+
+.windsurfer-nav img {
+  height: clamp(4.5rem, 12vw, 7rem);
+  width: auto;
+}
+
+.windsurfer-nav span {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--farbe-tiefsee);
+  background-color: color-mix(in srgb, var(--farbe-creme) 85%, transparent);
+  padding: 0.3rem 0.75rem;
+  border-radius: 2px;
+}
+
+/* Ab 700px: vier Windsurfer in einer Reihe */
+@media (min-width: 700px) {
+  .windsurfer-nav ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Ab 1200px: größere Illustrationen, mehr Abstand zum Horizont */
+@media (min-width: 1200px) {
+  .windsurfer-nav img {
+    height: clamp(7rem, 9vw, 10.5rem);
+  }
+}
