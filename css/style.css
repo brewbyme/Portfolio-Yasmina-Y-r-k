@@ -1,7 +1,12 @@
 /*
-  Basis-Stylesheet (Konzeptionsphase)
+  Basis-Stylesheet (Erarbeitungsphase)
   Farben und Typografie nach dem Tarifa-Konzept.
-  Layout und Media Queries folgen in der Erarbeitungsphase.
+
+  Breakpoints (mobile-first, min-width):
+    600px  – schmales Tablet / große Handys quer
+    900px  – Tablet / kleiner Desktop
+    1200px – Desktop
+  Geprüft von 360px bis 1920px Breite.
 */
 
 :root {
@@ -23,6 +28,10 @@
   /* Typografie */
   --schrift-titel: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --schrift-text: "Karla", "Segoe UI", Arial, sans-serif;
+
+  /* Layout */
+  --inhalt-breite: 72rem;
+  --rand: clamp(1rem, 3vw, 2.5rem);
 }
 
 *,
@@ -69,8 +78,155 @@ img {
   padding: 0.5rem 1rem;
   background-color: var(--farbe-petrol);
   color: var(--farbe-creme);
+  z-index: 10;
 }
 
 .sprunglink:focus {
   top: 1rem;
+}
+
+/* ==========================================================
+   Layout-Grundgerüst: Header, Hauptbereich, Footer
+   ========================================================== */
+
+header,
+main,
+footer {
+  max-width: var(--inhalt-breite);
+  margin-inline: auto;
+  padding-inline: var(--rand);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 2rem;
+  row-gap: 0.25rem;
+  padding-block: 1.5rem;
+}
+
+header p {
+  margin: 0;
+}
+
+header > p:first-child {
+  font-family: var(--schrift-titel);
+  font-size: 1.5rem;
+}
+
+header > p:first-child a {
+  text-decoration: none;
+  color: var(--farbe-text);
+}
+
+header > p:nth-child(2) {
+  color: var(--farbe-terrakotta);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+header nav {
+  width: 100%;
+}
+
+header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+header nav a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+header nav a[aria-current="page"] {
+  color: var(--farbe-terrakotta);
+  font-weight: 600;
+}
+
+main {
+  padding-block: 1rem 3rem;
+}
+
+main h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+/* Lesbare Zeilenlänge für Fließtext, auch auf breiten Bildschirmen */
+main p {
+  max-width: 65ch;
+}
+
+/* Tabellen: horizontal scrollbar statt gequetscht auf schmalen Geräten */
+.tabelle-scroll {
+  overflow-x: auto;
+  margin-block: 1rem;
+}
+
+.tabelle-scroll table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.tabelle-scroll th,
+.tabelle-scroll td {
+  text-align: left;
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--farbe-meer-hell);
+}
+
+.tabelle-scroll caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1.5rem;
+  row-gap: 0.25rem;
+  padding-block: 1.5rem 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--farbe-meer-hell);
+  font-size: 0.85rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Ab 600px: Markenname und Tagline nebeneinander, Nav rechtsbündig */
+@media (min-width: 600px) {
+  header {
+    align-items: center;
+  }
+
+  header nav {
+    width: auto;
+    margin-inline-start: auto;
+  }
+
+  header nav ul {
+    margin-top: 0;
+  }
+}
+
+/* Ab 900px: mehr Luft für Inhalte */
+@media (min-width: 900px) {
+  main {
+    padding-block: 2rem 4rem;
+  }
 }
