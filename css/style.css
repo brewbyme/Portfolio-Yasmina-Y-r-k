@@ -290,3 +290,109 @@ footer p {
     height: clamp(7rem, 9vw, 10.5rem);
   }
 }
+
+/* ==========================================================
+   Vorschau-Panel (Startseite)
+   ========================================================== */
+
+.vorschau-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgb(22 51 67 / 45%);
+  z-index: 20;
+}
+
+.vorschau-panel {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 21;
+  max-height: 80vh;
+  overflow-y: auto;
+  background-color: var(--farbe-creme);
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: 0 -8px 24px rgb(22 51 67 / 18%);
+  padding: 2.5rem 1.5rem 2rem;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.vorschau-panel.ist-offen {
+  transform: translateY(0);
+}
+
+.vorschau-schliessen {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--farbe-himmel);
+  color: var(--farbe-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.vorschau-schliessen:hover,
+.vorschau-schliessen:focus-visible {
+  background-color: var(--farbe-meer-hell);
+}
+
+.vorschau-eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--farbe-terrakotta);
+}
+
+.vorschau-titel {
+  margin: 0.25rem 0 1rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.vorschau-text {
+  max-width: 45ch;
+}
+
+.vorschau-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vorschau-link:hover,
+.vorschau-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* Ab 700px: Panel als Seitenleiste statt als Bottom-Sheet */
+@media (min-width: 700px) {
+  .vorschau-panel {
+    inset-block: 0;
+    inset-inline: auto 0;
+    bottom: auto;
+    width: min(100%, 26rem);
+    max-height: none;
+    border-radius: 0;
+    box-shadow: -8px 0 24px rgb(22 51 67 / 18%);
+    transform: translateX(100%);
+    padding: 3rem 2rem 2rem;
+  }
+
+  .vorschau-panel.ist-offen {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vorschau-panel {
+    transition: none;
+  }
+}
