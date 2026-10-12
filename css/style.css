@@ -396,3 +396,65 @@ footer p {
     transition: none;
   }
 }
+
+/* ==========================================================
+   Karten-Grid (Projekte, Blog)
+   ========================================================== */
+
+.karten-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-block: 2rem;
+}
+
+.karten-grid > article {
+  background-color: var(--farbe-creme);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgb(22 51 67 / 8%);
+}
+
+.karten-grid > article > :first-child {
+  margin-top: 0;
+}
+
+.karten-grid h2 {
+  font-size: 1.3rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.projekt-tag {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--farbe-terrakotta);
+}
+
+.projekt-meta {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--farbe-meer);
+}
+
+.projekt-platzhalter {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--farbe-meer);
+}
+
+/* Ab 700px: zwei Spalten */
+@media (min-width: 700px) {
+  .karten-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Ab 1100px: drei Spalten für die Projektkarten */
+@media (min-width: 1100px) {
+  .karten-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
