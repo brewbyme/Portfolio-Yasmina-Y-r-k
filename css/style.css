@@ -457,4 +457,28 @@ footer p {
   .karten-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  /* Blogartikel sind textlastiger: bei zwei Spalten bleibt es lesbar */
+  .karten-grid--blog {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.karten-grid--blog article header {
+  margin-bottom: 0.75rem;
+}
+
+.karten-grid--blog article header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+}
+
+.karten-grid--blog article header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--farbe-meer);
+}
+
+.karten-grid--blog article ul {
+  margin-bottom: 0;
 }
