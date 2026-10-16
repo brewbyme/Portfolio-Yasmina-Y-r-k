@@ -25,6 +25,10 @@
   --farbe-terrakotta: #a35a3c;
   --farbe-text: #1d3b47;
 
+  /* Abgedunkelte Varianten für kleine/normale Schrift (WCAG AA, min. 4.5:1) */
+  --farbe-terrakotta-text: #935136;
+  --farbe-meer-text: #346c72;
+
   /* Typografie */
   --schrift-titel: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --schrift-text: "Karla", "Segoe UI", Arial, sans-serif;
@@ -121,7 +125,7 @@ header > p:first-child a {
 }
 
 header > p:nth-child(2) {
-  color: var(--farbe-terrakotta);
+  color: var(--farbe-terrakotta-text);
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -148,7 +152,7 @@ header nav a {
 }
 
 header nav a[aria-current="page"] {
-  color: var(--farbe-terrakotta);
+  color: var(--farbe-terrakotta-text);
   font-weight: 600;
 }
 
@@ -346,7 +350,7 @@ footer p {
   font-size: 0.8rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--farbe-terrakotta);
+  color: var(--farbe-terrakotta-text);
 }
 
 .vorschau-titel {
@@ -429,20 +433,20 @@ footer p {
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--farbe-terrakotta);
+  color: var(--farbe-terrakotta-text);
 }
 
 .projekt-meta {
   margin: 0 0 0.75rem;
   font-size: 0.85rem;
-  color: var(--farbe-meer);
+  color: var(--farbe-meer-text);
 }
 
 .projekt-platzhalter {
   margin-top: 1rem;
   font-size: 0.85rem;
   font-style: italic;
-  color: var(--farbe-meer);
+  color: var(--farbe-meer-text);
 }
 
 /* Ab 700px: zwei Spalten */
@@ -476,7 +480,7 @@ footer p {
 .karten-grid--blog article header p {
   margin: 0;
   font-size: 0.85rem;
-  color: var(--farbe-meer);
+  color: var(--farbe-meer-text);
 }
 
 .karten-grid--blog article ul {
