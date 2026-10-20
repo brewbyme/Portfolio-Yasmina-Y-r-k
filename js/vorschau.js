@@ -7,7 +7,7 @@
   const overlay = document.getElementById("vorschau-overlay");
   if (!panel || !overlay) return;
 
-  const links = document.querySelectorAll(".windsurfer-nav a");
+  const links = document.querySelectorAll(".hero__nav a");
   const schliessenBtn = panel.querySelector(".vorschau-schliessen");
   const eyebrow = panel.querySelector(".vorschau-eyebrow");
   const titel = panel.querySelector(".vorschau-titel");
@@ -16,12 +16,22 @@
 
   let letzterFokus = null;
 
+  function aktivenLinkSetzen(aktiv) {
+    links.forEach((a) => {
+      const istAktiv = a === aktiv;
+      a.classList.toggle("ist-aktiv", istAktiv);
+      if (istAktiv) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
   function oeffnen(a) {
     letzterFokus = a;
     eyebrow.textContent = a.dataset.eyebrow || "";
     titel.textContent = a.querySelector("span").textContent;
     text.textContent = a.dataset.teaser || "";
     link.href = a.getAttribute("href");
+    aktivenLinkSetzen(a);
 
     panel.classList.add("ist-offen");
     overlay.hidden = false;
@@ -37,6 +47,7 @@
     overlay.hidden = true;
     panel.setAttribute("aria-hidden", "true");
     panel.inert = true;
+    aktivenLinkSetzen(null);
     document.removeEventListener("keydown", aufEscapeHoeren);
     if (letzterFokus) letzterFokus.focus();
   }

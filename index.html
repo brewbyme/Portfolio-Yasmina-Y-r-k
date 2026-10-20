@@ -14,69 +14,71 @@
 <body>
   <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
 
-  <header>
-    <h1>Yasmina Yürük</h1>
-    <p>Product Designer</p>
-  </header>
+  <div class="hero">
+    <img class="hero__szene" src="assets/img/la-pena.svg" alt="" aria-hidden="true" width="1600" height="1000">
 
-  <main id="inhalt">
-    <figure>
-      <img src="assets/img/la-pena.svg" alt="Blick von Tarifa über das Meer auf den Berg La Peña" width="1600" height="1000">
-    </figure>
+    <header class="hero__wortmarke">
+      <h1>Yasmina Yürük</h1>
+      <p>Product Designer</p>
+    </header>
 
-    <nav class="windsurfer-nav" aria-label="Hauptnavigation">
-      <ul>
-        <li>
-          <a href="ueber-mich.html"
-             data-eyebrow="Product Designer"
-             data-teaser="Produktdesignerin mit Hintergrund in Geoinformation und Medieninformatik – mit einer besonderen Verbindung zu Tarifa.">
-            <img src="assets/img/windsurfer-sand.svg" alt="" width="68" height="84">
-            <span>Über mich</span>
-          </a>
-        </li>
-        <li>
-          <a href="projekte.html"
-             data-eyebrow="Cases &amp; Konzepte"
-             data-teaser="Eine Auswahl an Projekten aus Produktdesign, Produktmanagement und Teamführung.">
-            <img src="assets/img/windsurfer-petrol.svg" alt="" width="81" height="100">
-            <span>Projekte</span>
-          </a>
-        </li>
-        <li>
-          <a href="blog.html"
-             data-eyebrow="Gedanken &amp; Prozesse"
-             data-teaser="Gedanken, Erfahrungen und Inspiration rund um Produktdesign und Produktentwicklung.">
-            <img src="assets/img/windsurfer-terrakotta.svg" alt="" width="139" height="172">
-            <span>Blog</span>
-          </a>
-        </li>
-        <li>
-          <a href="impressum.html"
-             data-eyebrow="Kontakt &amp; Rechtliches"
-             data-teaser="Angaben zur Verantwortlichen dieser Website sowie Kontaktmöglichkeiten auf einen Blick.">
-            <img src="assets/img/windsurfer-creme.svg" alt="" width="165" height="204">
-            <span>Impressum</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+    <main id="inhalt">
+      <nav class="hero__nav" aria-label="Hauptnavigation">
+        <ul>
+          <li class="segel segel--ueber-mich">
+            <a href="ueber-mich.html"
+               data-eyebrow="Product Designer"
+               data-teaser="Produktdesignerin mit Hintergrund in Geoinformation und Medieninformatik – mit einer besonderen Verbindung zu Tarifa.">
+              <img src="assets/img/windsurfer-sand.svg" alt="" width="68" height="84">
+              <span>Über mich</span>
+            </a>
+          </li>
+          <li class="segel segel--projekte">
+            <a href="projekte.html"
+               data-eyebrow="Cases &amp; Konzepte"
+               data-teaser="Eine Auswahl an Projekten aus Produktdesign, Produktmanagement und Teamführung.">
+              <img src="assets/img/windsurfer-petrol.svg" alt="" width="81" height="100">
+              <span>Projekte</span>
+            </a>
+          </li>
+          <li class="segel segel--blog">
+            <a href="blog.html"
+               data-eyebrow="Gedanken &amp; Prozesse"
+               data-teaser="Gedanken, Erfahrungen und Inspiration rund um Produktdesign und Produktentwicklung.">
+              <img src="assets/img/windsurfer-terrakotta.svg" alt="" width="139" height="172">
+              <span>Blog</span>
+            </a>
+          </li>
+          <li class="segel segel--impressum">
+            <a href="impressum.html"
+               data-eyebrow="Kontakt &amp; Rechtliches"
+               data-teaser="Angaben zur Verantwortlichen dieser Website sowie Kontaktmöglichkeiten auf einen Blick.">
+              <img src="assets/img/windsurfer-creme.svg" alt="" width="165" height="204">
+              <span>Impressum</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
 
-    <section aria-labelledby="intro-titel">
-      <h2 id="intro-titel">Produktdesign zwischen zwei Küsten.</h2>
-      <p>Digitale Produkte, die sich so selbstverständlich anfühlen wie Wind, der von Levante auf Poniente dreht.</p>
-    </section>
-  </main>
+      <section class="hero__intro" aria-labelledby="intro-titel">
+        <h2 id="intro-titel">Produktdesign zwischen zwei Küsten.</h2>
+        <p>Digitale Produkte, die sich so selbstverständlich anfühlen wie Wind, der von Levante auf Poniente dreht.</p>
+      </section>
 
-  <aside id="vorschau" class="vorschau-panel" aria-hidden="true" aria-labelledby="vorschau-titel" inert>
-    <button type="button" class="vorschau-schliessen" aria-label="Vorschau schließen">
-      <span aria-hidden="true">×</span>
-    </button>
-    <p class="vorschau-eyebrow"></p>
-    <h2 id="vorschau-titel" class="vorschau-titel"></h2>
-    <p class="vorschau-text"></p>
-    <a class="vorschau-link" href="#">Mehr erfahren <span aria-hidden="true">→</span></a>
-  </aside>
-  <div id="vorschau-overlay" class="vorschau-overlay" hidden></div>
+      <p class="hero__koordinaten">Tarifa · 36.0° N</p>
+    </main>
+
+    <aside id="vorschau" class="vorschau-panel" aria-hidden="true" aria-labelledby="vorschau-titel" inert>
+      <button type="button" class="vorschau-schliessen" aria-label="Vorschau schließen">
+        <span aria-hidden="true">×</span>
+      </button>
+      <p class="vorschau-eyebrow"></p>
+      <h2 id="vorschau-titel" class="vorschau-titel"></h2>
+      <p class="vorschau-text"></p>
+      <a class="vorschau-link" href="#">Mehr erfahren <span aria-hidden="true">→</span></a>
+    </aside>
+    <div id="vorschau-overlay" class="vorschau-overlay" hidden></div>
+  </div>
 
   <footer>
     <p>Tarifa · 36.0° N</p>

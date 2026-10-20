@@ -236,62 +236,221 @@ footer p {
 }
 
 /* ==========================================================
-   Startseite: Windsurfer-Navigation
+   Startseite: Vollbild-Szene mit frei positionierten Windsurfern
+   (Positionen/Maße nach dem Figma-Entwurf)
    ========================================================== */
 
-.windsurfer-nav ul {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem 1.5rem;
-  list-style: none;
-  margin: 2rem 0 3rem;
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: max(100dvh, 46rem);
+  overflow: hidden;
+  background-color: var(--farbe-himmel);
+}
+
+.hero__szene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.hero__wortmarke {
+  position: absolute;
+  top: clamp(1.5rem, 4.6vh, 2.875rem);
+  left: clamp(1.5rem, 4.5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  max-width: none;
+  margin: 0;
   padding: 0;
 }
 
-.windsurfer-nav a {
+.hero__wortmarke h1 {
+  margin: 0;
+  font-size: clamp(1.875rem, 2.5vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: 0.4px;
+}
+
+.hero__wortmarke p {
+  margin: 0;
+  color: var(--farbe-terrakotta-text);
+  font-size: 0.65625rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.hero > main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hero__nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.segel {
+  position: absolute;
+}
+
+.segel a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
-  text-decoration: none;
-  text-align: center;
-  padding: 1rem 0.5rem;
-  border-radius: 0.5rem;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.windsurfer-nav a:hover,
-.windsurfer-nav a:focus-visible {
-  transform: translateY(-4px);
-  background-color: color-mix(in srgb, var(--farbe-meer-hell) 25%, transparent);
-}
-
-.windsurfer-nav img {
-  height: clamp(4.5rem, 12vw, 7rem);
-  width: auto;
-}
-
-.windsurfer-nav span {
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  gap: clamp(0.5rem, 1vh, 0.875rem);
   color: var(--farbe-tiefsee);
-  background-color: color-mix(in srgb, var(--farbe-creme) 85%, transparent);
-  padding: 0.3rem 0.75rem;
-  border-radius: 2px;
+  text-decoration: none;
+  transform: translateY(0);
+  transition: transform 240ms ease, filter 240ms ease;
 }
 
-/* Ab 700px: vier Windsurfer in einer Reihe */
-@media (min-width: 700px) {
-  .windsurfer-nav ul {
-    grid-template-columns: repeat(4, 1fr);
+.segel a:hover,
+.segel a:focus-visible,
+.segel a.ist-aktiv {
+  z-index: 2;
+  filter: drop-shadow(0 8px 7px rgb(10 48 59 / 18%));
+  transform: translateY(-9px);
+}
+
+.segel a:focus-visible span {
+  outline: 2px solid var(--farbe-terrakotta-text);
+  outline-offset: 3px;
+}
+
+.segel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+
+.segel span {
+  display: block;
+  padding: 0.3125rem 0.6875rem;
+  border-radius: 2px;
+  background-color: rgb(250 246 236 / 92%);
+  box-shadow: 0 2px 3px rgb(23 65 76 / 7%);
+  font-size: clamp(0.5625rem, 0.75vw, 0.75rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.segel--ueber-mich {
+  top: 41%;
+  left: 38.125%;
+  width: clamp(2.8125rem, 4.234vw, 4.234rem);
+}
+
+.segel--projekte {
+  top: 45%;
+  left: 65.125%;
+  width: clamp(3.375rem, 5.04vw, 5.041rem);
+}
+
+.segel--blog {
+  top: 57%;
+  left: 25.125%;
+  width: clamp(5.25rem, 8.67vw, 8.669rem);
+}
+
+.segel--impressum {
+  top: 66%;
+  left: 76.125%;
+  width: clamp(6.25rem, 10.283vw, 10.283rem);
+}
+
+.hero__intro {
+  position: absolute;
+  bottom: calc(7% + 0.375rem);
+  left: clamp(1.125rem, 1.72vw, 1.6875rem);
+  width: min(20.625rem, calc(100vw - 2rem));
+  color: var(--farbe-creme);
+}
+
+.hero__intro h2 {
+  margin: 0 0 1.3125rem;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.hero__intro p {
+  margin: 0;
+  max-width: none;
+  color: #eadfd0;
+  font-size: 0.78125rem;
+  line-height: 1.6;
+}
+
+.hero__koordinaten {
+  position: absolute;
+  right: clamp(1.125rem, 4.4vw, 4.375rem);
+  bottom: 1.1%;
+  margin: 0;
+  color: #eadfd0;
+  font-size: 0.65625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Unter 700px: Szene etwas vergrößert, damit der Bergkamm zentriert bleibt;
+   Windsurfer rücken näher an die Ränder; Koordinaten weichen der Übersicht. */
+@media (max-width: 43.75em) {
+  .hero__szene {
+    width: 160%;
+    left: -30%;
+  }
+
+  .segel--ueber-mich {
+    left: 34%;
+  }
+
+  .segel--projekte {
+    left: 68%;
+  }
+
+  .segel--blog {
+    left: 9%;
+  }
+
+  .segel--impressum {
+    top: 58%;
+    left: auto;
+    right: 6%;
+  }
+
+  .hero__intro {
+    bottom: 5.5%;
+    width: min(17.5rem, calc(100vw - 2rem));
+  }
+
+  .hero__intro h2 {
+    font-size: 1.3125rem;
+  }
+
+  .hero__intro p {
+    font-size: 0.71875rem;
+  }
+
+  .hero__koordinaten {
+    display: none;
   }
 }
 
-/* Ab 1200px: größere Illustrationen, mehr Abstand zum Horizont */
-@media (min-width: 1200px) {
-  .windsurfer-nav img {
-    height: clamp(7rem, 9vw, 10.5rem);
+@media (prefers-reduced-motion: reduce) {
+  .segel a {
+    transition: none;
   }
 }
 
@@ -299,99 +458,98 @@ footer p {
    Vorschau-Panel (Startseite)
    ========================================================== */
 
+/* Unsichtbare Klickfläche zum Schließen bei Klick außerhalb des Panels */
 .vorschau-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgb(22 51 67 / 45%);
   z-index: 20;
+  background: transparent;
 }
 
 .vorschau-panel {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
+  position: absolute;
+  top: 16%;
+  right: clamp(1.5rem, 5vw, 5rem);
   z-index: 21;
-  max-height: 80vh;
-  overflow-y: auto;
-  background-color: var(--farbe-creme);
-  border-radius: 1rem 1rem 0 0;
-  box-shadow: 0 -8px 24px rgb(22 51 67 / 18%);
-  padding: 2.5rem 1.5rem 2rem;
-  transform: translateY(100%);
-  transition: transform 0.3s ease;
+  width: min(23.75rem, calc(100vw - 3rem));
+  padding: 2.125rem 2.25rem 2rem;
+  border: 1px solid rgb(31 74 82 / 18%);
+  border-radius: 2px;
+  background-color: rgb(250 246 236 / 94%);
+  box-shadow: 0 22px 55px rgb(14 55 65 / 16%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.75rem);
+  transition: opacity 220ms ease, transform 220ms ease;
+  backdrop-filter: blur(8px);
 }
 
 .vorschau-panel.ist-offen {
+  opacity: 1;
+  pointer-events: auto;
   transform: translateY(0);
 }
 
 .vorschau-schliessen {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 2.25rem;
-  height: 2.25rem;
+  top: 0.75rem;
+  right: 0.875rem;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
   border: none;
-  border-radius: 50%;
-  background-color: var(--farbe-himmel);
+  background: transparent;
   color: var(--farbe-text);
-  font-size: 1.25rem;
+  font-family: var(--schrift-titel);
+  font-size: 1.75rem;
   line-height: 1;
   cursor: pointer;
 }
 
-.vorschau-schliessen:hover,
-.vorschau-schliessen:focus-visible {
-  background-color: var(--farbe-meer-hell);
-}
-
 .vorschau-eyebrow {
   margin: 0;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--farbe-terrakotta-text);
+  font-size: 0.625rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
 }
 
 .vorschau-titel {
-  margin: 0.25rem 0 1rem;
-  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 0.5rem 0 0.875rem;
+  font-size: clamp(2rem, 3vw, 2.875rem);
+  line-height: 0.98;
 }
 
 .vorschau-text {
+  margin: 0;
   max-width: 45ch;
+  color: var(--farbe-meer-text);
+  font-size: 0.875rem;
+  line-height: 1.65;
 }
 
 .vorschau-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-top: 1rem;
-  font-weight: 600;
+  gap: 0.625rem;
+  margin-top: 1.5rem;
+  padding-bottom: 0.1875rem;
+  border-bottom: 1px solid var(--farbe-terrakotta-text);
+  color: var(--farbe-terrakotta-text);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   text-decoration: none;
 }
 
-.vorschau-link:hover,
-.vorschau-link:focus-visible {
-  text-decoration: underline;
-}
-
-/* Ab 700px: Panel als Seitenleiste statt als Bottom-Sheet */
-@media (min-width: 700px) {
+/* Unter 700px: Karte unten rechts statt in der oberen Bildhälfte */
+@media (max-width: 43.75em) {
   .vorschau-panel {
-    inset-block: 0;
-    inset-inline: auto 0;
-    bottom: auto;
-    width: min(100%, 26rem);
-    max-height: none;
-    border-radius: 0;
-    box-shadow: -8px 0 24px rgb(22 51 67 / 18%);
-    transform: translateX(100%);
-    padding: 3rem 2rem 2rem;
-  }
-
-  .vorschau-panel.ist-offen {
-    transform: translateX(0);
+    top: auto;
+    right: 1rem;
+    bottom: 1.25rem;
+    width: calc(100vw - 2rem);
   }
 }
 
