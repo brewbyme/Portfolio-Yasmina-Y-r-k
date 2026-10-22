@@ -18,13 +18,15 @@ Die Gestaltung ist von Tarifa inspiriert. Windsurfen und die Bewegung der Wellen
 ## Projektstruktur
 
 ```
-├── index.html          Startseite mit Windsurfer-Navigation
+├── index.html          Startseite: Windsurfer-Navigation auf der Wellenszene
 ├── ueber-mich.html     Über mich, Werdegang, Profile
-├── projekte.html       Projekte (Platzhalter)
+├── projekte.html       Projekte (3 Platzhalter-Karten zu echten Stationen)
 ├── blog.html           Blogbeiträge
 ├── impressum.html      Impressum
 ├── css/
-│   └── style.css       Basis-Stylesheet (Farben, Typografie)
+│   └── style.css       Stylesheet: Variablen, Layout, Breakpoints, Komponenten
+├── js/
+│   └── vorschau.js     Vorschau-Panel für die Startseiten-Navigation
 ├── assets/
 │   └── img/            SVG-Grafiken aus dem Figma-Entwurf
 └── .github/
@@ -40,9 +42,21 @@ Die Website ist rein statisch. Zur Vorschau `index.html` im Browser öffnen oder
 
 Bei jedem Push auf den Branch `main` veröffentlicht ein GitHub-Actions-Workflow die Website als GitHub Page. Einmalig muss dafür im Repository unter **Settings → Pages → Build and deployment** als Quelle **GitHub Actions** ausgewählt werden.
 
-## Stand: Konzeptionsphase
+## Stand: Erarbeitungs-/Reflexionsphase
 
 - Semantisches HTML für alle vier Bereiche plus Startseite
-- Barrierefreiheit: `lang="de"`, Sprunglink, `aria-label` und `aria-current` in der Navigation, Alternativtexte, Tabellenbeschriftung
-- Basis-Stylesheet mit CSS-Variablen für Farben und Schriften
-- Commits nach Conventional Commits
+- Responsives Layout mit Flexbox (Kopf-/Fußzeile, Navigation) und CSS Grid (Projekt-/Blogkarten),
+  drei Breakpoints (600px, 900px, 1200px), getestet von 360px bis 1920px Breite
+- Startseite: Windsurfer-Navigation absolut auf der Wellenszene positioniert (nach Figma-Entwurf),
+  mit Vorschau-Panel (Kurztext + Link zur Unterseite) als progressive enhancement per JavaScript
+- Barrierefreiheit: `lang="de"`, Sprunglink mit echtem Fokuswechsel (`tabindex="-1"`), `aria-label`
+  und `aria-current` in der Navigation, Alternativtexte, Tabellenbeschriftung, Fokus-Management und
+  `inert` im Vorschau-Panel, WCAG-AA-Textkontrast (min. 4.5:1) für alle Akzentfarben
+- Google-Fonts-Einbindung (Cormorant Garamond, Karla)
+- Commits nach Conventional Commits (feat/style/fix/refactor/docs)
+
+## Nächste Schritte (Finalisierungsphase)
+
+- Platzhalter-Projektbeschreibungen durch konkrete Fallbeispiele ersetzen
+- Ggf. weitere Blogbeiträge
+- Feinschliff und Refactoring nach Bedarf
