@@ -176,6 +176,13 @@ main p {
   max-width: 65ch;
 }
 
+/* Hervorgehobene Einleitungszeile (z. B. Über mich) */
+main p.lead {
+  font-weight: 600;
+  font-size: 1.15em;
+  color: var(--farbe-petrol);
+}
+
 /* Tabellen: horizontal scrollbar statt gequetscht auf schmalen Geräten */
 .tabelle-scroll {
   overflow-x: auto;
