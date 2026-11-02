@@ -12,7 +12,7 @@
   const eyebrow = panel.querySelector(".vorschau-eyebrow");
   const titel = panel.querySelector(".vorschau-titel");
   const text = panel.querySelector(".vorschau-text");
-  const link = panel.querySelector(".vorschau-link");
+  const link = panel.querySelector(".vorschau-link--mehr");
 
   let letzterFokus = null;
 
