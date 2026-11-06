@@ -633,15 +633,37 @@ footer p {
   margin-block: 2rem;
 }
 
-.karten-grid > article {
+.karten-grid > article,
+.karte {
   background-color: var(--farbe-creme);
   border-radius: 0.75rem;
   padding: 1.5rem;
   box-shadow: 0 2px 10px rgb(22 51 67 / 8%);
 }
 
-.karten-grid > article > :first-child {
+.karten-grid > article > :first-child,
+.karte > :first-child {
   margin-top: 0;
+}
+
+/* Zwei nebeneinanderliegende Karten, z. B. Foto + Werkzeuge-Liste */
+.karten-grid--zwei {
+  margin-block: 2rem 1.5rem;
+}
+
+.karte-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Durchgehende Karte über die volle Breite, z. B. Fließtext */
+.karte-breit {
+  margin-block: 1.5rem 2rem;
+}
+
+.karte-breit p {
+  max-width: 75ch;
 }
 
 .karten-grid h2 {
@@ -677,7 +699,8 @@ footer p {
   }
 
   /* Blogartikel sind textlastiger: bei zwei Spalten bleibt es lesbar */
-  .karten-grid--blog {
+  .karten-grid--blog,
+  .karten-grid--zwei {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -716,8 +739,8 @@ footer p {
 .werkzeuge-foto {
   position: relative;
   flex-shrink: 0;
-  width: 9rem;
-  height: 9rem;
+  width: clamp(9rem, 20vw, 13rem);
+  height: clamp(9rem, 20vw, 13rem);
 }
 
 .werkzeuge-foto::before {
