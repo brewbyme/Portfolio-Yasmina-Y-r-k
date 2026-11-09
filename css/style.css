@@ -685,6 +685,42 @@ footer p {
   color: var(--farbe-meer-text);
 }
 
+.projekt-fokus {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--farbe-meer-text);
+}
+
+.projekt-bild {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.projekt-bild--gross {
+  margin-bottom: 1.5rem;
+}
+
+.projekt-bild-paar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.projekt-bild-paar .projekt-bild {
+  width: 50%;
+  margin-bottom: 0;
+}
+
+main h3 {
+  font-family: var(--schrift-titel);
+  font-weight: 500;
+  margin: 1.75rem 0 0.4rem;
+}
+
 /* Ab 700px: zwei Spalten */
 @media (min-width: 700px) {
   .karten-grid {
