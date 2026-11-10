@@ -756,6 +756,15 @@ main h3 {
   color: var(--farbe-meer-text);
 }
 
+.karten-grid--blog article header p.beitrag-untertitel {
+  margin: 0.3rem 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--farbe-petrol);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
 .karten-grid--blog article ul {
   margin-bottom: 0;
 }
