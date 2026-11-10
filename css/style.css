@@ -198,55 +198,6 @@ main p.lead {
   }
 }
 
-/* Zeitstrahl: Werdegang/Studium als chronologische Liste statt Tabelle */
-.zeitstrahl {
-  position: relative;
-  list-style: none;
-  margin: 0 0 2rem;
-  padding: 0 0 0 1.5rem;
-  border-left: 2px solid var(--farbe-meer-hell);
-}
-
-.zeitstrahl li {
-  position: relative;
-  padding-bottom: 1.5rem;
-}
-
-.zeitstrahl li:last-child {
-  padding-bottom: 0;
-}
-
-.zeitstrahl li::before {
-  content: "";
-  position: absolute;
-  top: 0.3rem;
-  left: -1.8125rem;
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 50%;
-  background-color: var(--farbe-terrakotta-text);
-  border: 2px solid var(--farbe-himmel);
-}
-
-.zeitstrahl-zeitraum {
-  margin: 0;
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--farbe-meer-text);
-}
-
-.zeitstrahl-titel {
-  margin: 0.2rem 0;
-  font-weight: 600;
-}
-
-.zeitstrahl-ort {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--farbe-meer-text);
-}
-
 footer {
   display: flex;
   flex-wrap: wrap;

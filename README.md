@@ -4,24 +4,24 @@ Persönlicher Webauftritt im Rahmen des Kurses **Projekt: Web-Programmierung (DL
 
 ## Konzept
 
-Die Website ist mein Portfolio als Product Designerin. Sie zeigt meinen Werdegang, ausgewählte Projekte und meine gestalterische Arbeitsweise und richtet sich an potenzielle Interessent:innen sowie an Menschen, die Inspiration rund um Produktdesign suchen.
+Die Website ist mein Portfolio als Product Designerin. Sie zeigt mich als Designerin, ausgewählte Projekte und meine gestalterische Arbeitsweise und richtet sich an potenzielle Interessent:innen sowie an Menschen, die Inspiration rund um Produktdesign suchen.
 
 Die Gestaltung ist von Tarifa inspiriert. Windsurfen und die Bewegung der Wellen bilden die Grundlage der Gestaltungsidee. Die Wellen ziehen sich als wiederkehrendes visuelles Element durch die Seite, die vier Windsurfer auf der Startseite stehen als Navigation für die vier Bereiche.
 
 ## Bereiche
 
 - **Startseite** – Vollbild-Wellenszene mit Windsurfer-Navigation
-- **Über mich** – Werdegang, Studium, Sprachen/Zertifikate, persönlicher Bezug zu Tarifa
-- **Projekte** – drei Fallbeispiele aus Produktdesign, Produktmanagement und Teamführung
-- **Blog** – drei Beiträge zu Produktdesign und Barrierefreiheit
+- **Über mich** – Porträt, Werkzeuge/Apps, Arbeitsweise, Sprachen, persönlicher Bezug zu Tarifa
+- **Projekte** – vier Fallbeispiele aus Produktdesign (u. a. eine ausführliche Case Study) sowie eigene Konzeptprojekte
+- **Blog** – fünf Beiträge zu Produktdesign, Barrierefreiheit und Arbeitsweise
 - **Impressum** – gesetzlich vorgeschriebene Angaben
 
 ## Projektstruktur
 
 ```
 ├── index.html          Startseite: Windsurfer-Navigation auf der Wellenszene
-├── ueber-mich.html     Über mich, Werdegang, Profile
-├── projekte.html       Projekte: drei Fallbeispiele
+├── ueber-mich.html     Über mich, Werkzeuge, Arbeitsweise, Profile
+├── projekte.html       Projekte: Case Study und Konzeptprojekte
 ├── blog.html           Blogbeiträge
 ├── impressum.html      Impressum
 ├── css/
