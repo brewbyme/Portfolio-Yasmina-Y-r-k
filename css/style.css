@@ -613,8 +613,14 @@ footer p {
 }
 
 .karten-grid > article > :first-child,
-.karte > :first-child {
+.karte > :first-child,
+.karte > :first-child > :first-child {
   margin-top: 0;
+}
+
+/* Mehrere Abschnitte in einer durchgehenden Karte, z. B. Impressum */
+.karte-breit section + section {
+  margin-top: 1.75rem;
 }
 
 /* Zwei nebeneinanderliegende Karten, z. B. Foto + Werkzeuge-Liste */
