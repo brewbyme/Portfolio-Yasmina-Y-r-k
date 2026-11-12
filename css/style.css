@@ -183,18 +183,38 @@ main p.lead {
   color: var(--farbe-petrol);
 }
 
-/* Seiten-Banner: Ausschnitt der Hero-Illustration als Kopfband auf Unterseiten */
+/* Seiten-Banner: Ausschnitt der Hero-Illustration als Kopfband auf Unterseiten,
+   mit dem zur Seite passenden Windsurfer auf der Welle */
 .seiten-banner {
+  position: relative;
+  overflow: hidden;
+  height: 8rem;
+}
+
+.seiten-banner__bild {
   display: block;
   width: 100%;
-  height: 8rem;
+  height: 100%;
   object-fit: cover;
   object-position: center 30%;
+}
+
+.seiten-banner__segler {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 60%;
+  width: auto;
 }
 
 @media (min-width: 900px) {
   .seiten-banner {
     height: 11rem;
+  }
+
+  .seiten-banner__segler {
+    height: 70%;
   }
 }
 
