@@ -37,6 +37,8 @@
       panel.style.left = "";
       panel.style.top = "";
       panel.style.right = "";
+      // Die feste Bottom-Sheet-Position liegt immer über dem dunklen Meer.
+      panel.classList.add("vorschau-panel--dunkel");
       return;
     }
 
@@ -49,6 +51,7 @@
     // Obere Kante statt Mitte: Die Beschriftung unter dem Segel zählt sonst
     // mit in die Mitte hinein und verschiebt Grenzfälle in die falsche Zone.
     const linkObenY = linkRect.top - heroRect.top;
+    const istUntereZone = linkObenY >= heroRect.height / 2;
 
     // Horizontal: Panel erscheint auf der freien Seite neben dem Surfer.
     let linksPos;
@@ -62,14 +65,18 @@
     // Vertikal: obere oder untere freie Zone (statt direkt auf Surferhöhe),
     // damit das Panel nicht die anderen Surfer verdeckt.
     const randAbstand = heroRect.height * 0.08;
-    let obenPos = linkObenY < heroRect.height / 2
-      ? randAbstand
-      : heroRect.height - panelHoehe - randAbstand;
+    let obenPos = istUntereZone
+      ? heroRect.height - panelHoehe - randAbstand
+      : randAbstand;
     obenPos = Math.min(Math.max(obenPos, ABSTAND), heroRect.height - panelHoehe - ABSTAND);
 
     panel.style.right = "auto";
     panel.style.left = `${linksPos}px`;
     panel.style.top = `${obenPos}px`;
+
+    // Untere Zone liegt auf dem dunklen Meer, obere auf dem hellen Himmel/Sand:
+    // Textfarbe entsprechend anpassen, damit sie lesbar bleibt.
+    panel.classList.toggle("vorschau-panel--dunkel", istUntereZone);
   }
 
   function oeffnen(a) {
