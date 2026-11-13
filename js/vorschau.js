@@ -3,9 +3,10 @@
 // Unterseiten. Ohne JavaScript (oder bei Fehlern) funktioniert die
 // Navigation weiterhin ganz normal, nur ohne das Vorschau-Panel.
 (function () {
+  const hero = document.querySelector(".hero");
   const panel = document.getElementById("vorschau");
   const overlay = document.getElementById("vorschau-overlay");
-  if (!panel || !overlay) return;
+  if (!hero || !panel || !overlay) return;
 
   const links = document.querySelectorAll(".hero__nav a");
   const schliessenBtn = panel.querySelector(".vorschau-schliessen");
@@ -13,6 +14,9 @@
   const titel = panel.querySelector(".vorschau-titel");
   const text = panel.querySelector(".vorschau-text");
   const link = panel.querySelector(".vorschau-link--mehr");
+
+  const ABSTAND = 20;
+  const istBreiterBildschirm = () => window.matchMedia("(min-width: 43.75em)").matches;
 
   let letzterFokus = null;
 
@@ -23,6 +27,49 @@
       if (istAktiv) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
+  }
+
+  // Platziert das Panel neben dem angeklickten Windsurfer statt immer an
+  // derselben festen Stelle. Unter 700px übernimmt stattdessen die feste
+  // Bottom-Sheet-Position aus dem CSS.
+  function panelPositionieren(a) {
+    if (!istBreiterBildschirm()) {
+      panel.style.left = "";
+      panel.style.top = "";
+      panel.style.right = "";
+      return;
+    }
+
+    const heroRect = hero.getBoundingClientRect();
+    const linkRect = a.getBoundingClientRect();
+    const panelBreite = panel.offsetWidth;
+    const panelHoehe = panel.offsetHeight;
+
+    const linkMitteX = linkRect.left + linkRect.width / 2 - heroRect.left;
+    // Obere Kante statt Mitte: Die Beschriftung unter dem Segel zählt sonst
+    // mit in die Mitte hinein und verschiebt Grenzfälle in die falsche Zone.
+    const linkObenY = linkRect.top - heroRect.top;
+
+    // Horizontal: Panel erscheint auf der freien Seite neben dem Surfer.
+    let linksPos;
+    if (linkMitteX < heroRect.width / 2) {
+      linksPos = linkRect.right - heroRect.left + ABSTAND;
+    } else {
+      linksPos = linkRect.left - heroRect.left - panelBreite - ABSTAND;
+    }
+    linksPos = Math.min(Math.max(linksPos, ABSTAND), heroRect.width - panelBreite - ABSTAND);
+
+    // Vertikal: obere oder untere freie Zone (statt direkt auf Surferhöhe),
+    // damit das Panel nicht die anderen Surfer verdeckt.
+    const randAbstand = heroRect.height * 0.08;
+    let obenPos = linkObenY < heroRect.height / 2
+      ? randAbstand
+      : heroRect.height - panelHoehe - randAbstand;
+    obenPos = Math.min(Math.max(obenPos, ABSTAND), heroRect.height - panelHoehe - ABSTAND);
+
+    panel.style.right = "auto";
+    panel.style.left = `${linksPos}px`;
+    panel.style.top = `${obenPos}px`;
   }
 
   function oeffnen(a) {
@@ -37,9 +84,11 @@
     overlay.hidden = false;
     panel.setAttribute("aria-hidden", "false");
     panel.inert = false;
+    panelPositionieren(a);
     schliessenBtn.focus();
 
     document.addEventListener("keydown", aufEscapeHoeren);
+    window.addEventListener("resize", aufResizeHoeren);
   }
 
   function schliessen() {
@@ -49,11 +98,16 @@
     panel.inert = true;
     aktivenLinkSetzen(null);
     document.removeEventListener("keydown", aufEscapeHoeren);
+    window.removeEventListener("resize", aufResizeHoeren);
     if (letzterFokus) letzterFokus.focus();
   }
 
   function aufEscapeHoeren(event) {
     if (event.key === "Escape") schliessen();
+  }
+
+  function aufResizeHoeren() {
+    if (letzterFokus) panelPositionieren(letzterFokus);
   }
 
   links.forEach((a) => {
