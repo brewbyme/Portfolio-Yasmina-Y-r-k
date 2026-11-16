@@ -93,7 +93,7 @@ img {
    Layout-Grundgerüst: Header, Hauptbereich, Footer
    ========================================================== */
 
-header,
+body > header,
 main,
 footer {
   max-width: var(--inhalt-breite);
@@ -101,7 +101,7 @@ footer {
   padding-inline: var(--rand);
 }
 
-header {
+body > header {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -110,32 +110,32 @@ header {
   padding-block: 1.5rem;
 }
 
-header p {
+body > header p {
   margin: 0;
 }
 
-header > p:first-child {
+body > header > p:first-child {
   font-family: var(--schrift-titel);
   font-size: 1.5rem;
 }
 
-header > p:first-child a {
+body > header > p:first-child a {
   text-decoration: none;
   color: var(--farbe-text);
 }
 
-header > p:nth-child(2) {
+body > header > p:nth-child(2) {
   color: var(--farbe-terrakotta-text);
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-header nav {
+body > header nav {
   width: 100%;
 }
 
-header nav ul {
+body > header nav ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
@@ -144,14 +144,14 @@ header nav ul {
   padding: 0;
 }
 
-header nav a {
+body > header nav a {
   display: inline-block;
   padding: 0.25rem 0;
   text-decoration: none;
   font-size: 0.95rem;
 }
 
-header nav a[aria-current="page"] {
+body > header nav a[aria-current="page"] {
   color: var(--farbe-terrakotta-text);
   font-weight: 600;
 }
@@ -237,16 +237,16 @@ footer p {
 
 /* Ab 600px: Markenname und Tagline nebeneinander, Nav rechtsbündig */
 @media (min-width: 600px) {
-  header {
+  body > header {
     align-items: center;
   }
 
-  header nav {
+  body > header nav {
     width: auto;
     margin-inline-start: auto;
   }
 
-  header nav ul {
+  body > header nav ul {
     margin-top: 0;
   }
 }
@@ -766,8 +766,6 @@ main h3 {
   font-size: 1rem;
   font-weight: 600;
   color: var(--farbe-petrol);
-  text-transform: none;
-  letter-spacing: normal;
 }
 
 .karten-grid--blog article ul {
