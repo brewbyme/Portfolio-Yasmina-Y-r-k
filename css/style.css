@@ -491,11 +491,11 @@ footer p {
 
 .vorschau-panel {
   position: absolute;
-  top: 5%;
-  right: clamp(1.5rem, 5vw, 5rem);
+  top: 4%;
+  right: clamp(1.5rem, 4vw, 4.5rem);
   z-index: 21;
-  width: min(23.75rem, calc(100vw - 3rem));
-  padding: 2.125rem 2.25rem 2.5rem;
+  width: clamp(23.75rem, 40vw, 46rem);
+  padding: clamp(2rem, 2.5vw, 3rem) clamp(2.25rem, 3vw, 3rem) clamp(2rem, 2.5vw, 3rem);
   border: 1.5px solid rgb(255 255 255 / 75%);
   border-radius: 12px;
   background-image:
@@ -537,22 +537,22 @@ footer p {
 .vorschau-eyebrow {
   margin: 0;
   color: var(--farbe-terrakotta-text);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
 .vorschau-titel {
   margin: 0.5rem 0 0.875rem;
-  font-size: clamp(2rem, 3vw, 2.875rem);
-  line-height: 0.98;
+  font-size: clamp(2rem, 3.2vw, 3.5rem);
+  line-height: 1.05;
 }
 
 .vorschau-text {
   margin: 0;
-  max-width: 45ch;
+  max-width: 60ch;
   color: var(--farbe-meer-text);
-  font-size: 0.875rem;
+  font-size: clamp(0.875rem, 1vw, 1rem);
   line-height: 1.65;
   /* Zeilenumbrüche aus data-teaser als Absatzwechsel anzeigen */
   white-space: pre-line;
@@ -563,7 +563,7 @@ footer p {
   flex-wrap: wrap;
   align-items: center;
   gap: 1.25rem;
-  margin-top: 1.5rem;
+  margin-top: clamp(1.25rem, 2vw, 2.5rem);
 }
 
 .vorschau-link {
