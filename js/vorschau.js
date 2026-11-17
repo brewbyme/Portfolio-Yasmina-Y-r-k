@@ -29,7 +29,8 @@
   function oeffnen(a) {
     letzterFokus = a;
     eyebrow.textContent = a.dataset.eyebrow || "";
-    titel.textContent = a.querySelector("span").textContent;
+    // Eigener Panel-Titel (z. B. "Ausgewählte Projekte"), sonst die Beschriftung des Segels
+    titel.textContent = a.dataset.titel || a.querySelector("span").textContent;
     text.textContent = a.dataset.teaser || "";
     link.href = a.getAttribute("href");
     aktivenLinkSetzen(a);

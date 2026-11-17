@@ -554,6 +554,8 @@ footer p {
   color: var(--farbe-meer-text);
   font-size: 0.875rem;
   line-height: 1.65;
+  /* Zeilenumbrüche aus data-teaser als Absatzwechsel anzeigen */
+  white-space: pre-line;
 }
 
 .vorschau-aktionen {
