@@ -310,6 +310,12 @@ footer p {
   text-transform: uppercase;
 }
 
+/* Trennpunkt hinter der Tagline wie im Entwurf, rein dekorativ */
+.hero__wortmarke p::after {
+  content: " ·";
+  content: " ·" / "";
+}
+
 .hero > main {
   max-width: none;
   margin: 0;
