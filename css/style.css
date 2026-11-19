@@ -729,22 +729,10 @@ main h3 {
   margin: 1.75rem 0 0.4rem;
 }
 
-/* Ab 700px: zwei Spalten */
+/* Ab 700px: zwei Spalten (Projekte, Blog, Kartenpaare), wie im Entwurf
+   auch auf großen Bildschirmen – die Karten sind textlastig */
 @media (min-width: 700px) {
   .karten-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Ab 1100px: drei Spalten für die Projektkarten */
-@media (min-width: 1100px) {
-  .karten-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  /* Blogartikel sind textlastiger: bei zwei Spalten bleibt es lesbar */
-  .karten-grid--blog,
-  .karten-grid--zwei {
     grid-template-columns: repeat(2, 1fr);
   }
 }
