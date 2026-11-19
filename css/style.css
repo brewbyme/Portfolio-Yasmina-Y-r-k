@@ -2,10 +2,11 @@
   Basis-Stylesheet (Erarbeitungsphase)
   Farben und Typografie nach dem Tarifa-Konzept.
 
-  Breakpoints (mobile-first, min-width):
-    600px  – schmales Tablet / große Handys quer
-    900px  – Tablet / kleiner Desktop
-    1200px – Desktop
+  Breakpoints (mobile-first; max-width-Abfragen enden knapp darunter,
+  damit sich die Bereiche nicht überschneiden):
+    600px – Kopfzeile einzeilig, Werkzeugliste zweispaltig
+    700px – Karten zweispaltig; Startseite: Panel oben rechts statt Bottom-Sheet
+    900px – höheres Seiten-Banner, mehr Innenabstand
   Geprüft von 360px bis 1920px Breite.
 */
 
@@ -435,7 +436,7 @@ footer p {
 
 /* Unter 700px: Szene etwas vergrößert, damit der Bergkamm zentriert bleibt;
    Windsurfer rücken näher an die Ränder; Koordinaten weichen der Übersicht. */
-@media (max-width: 43.75em) {
+@media (max-width: 699.98px) {
   .hero__szene {
     width: 160%;
     left: -30%;
@@ -587,7 +588,7 @@ footer p {
 
 /* Unter 700px: Bottom-Sheet am unteren Rand. Dort liegt die Karte immer
    über dem dunklen Meer, deshalb dunkler Glas-Hintergrund mit heller Schrift. */
-@media (max-width: 43.75em) {
+@media (max-width: 699.98px) {
   .vorschau-panel {
     top: auto;
     right: 1rem;
@@ -836,7 +837,7 @@ main h3 {
 .werkzeuge-liste li:nth-child(4n+3) .werkzeug-icon { background-color: var(--farbe-meer-text); }
 .werkzeuge-liste li:nth-child(4n+4) .werkzeug-icon { background-color: var(--farbe-tiefsee); }
 
-@media (max-width: 37.5em) {
+@media (max-width: 599.98px) {
   .werkzeuge-liste {
     grid-template-columns: 1fr;
   }
