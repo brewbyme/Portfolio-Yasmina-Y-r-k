@@ -842,3 +842,50 @@ main h3 {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================
+   404-Seite: Surfer weit draußen, große Fehlernummer
+   ========================================================== */
+
+.seiten-banner--fern .seiten-banner__segler {
+  left: 82%;
+  height: 32%;
+  bottom: 18%;
+}
+
+.fehler-karte {
+  text-align: center;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.fehler-karte p {
+  margin-inline: auto;
+}
+
+.fehler-code {
+  margin: 0;
+  font-family: var(--schrift-titel);
+  font-size: clamp(4.5rem, 14vw, 8rem);
+  line-height: 1;
+  color: var(--farbe-meer-text);
+}
+
+.fehler-karte h1 {
+  margin-top: 0.5rem;
+}
+
+.fehler-ziele {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.fehler-ziele a {
+  display: inline-block;
+  padding: 0.5rem 0.25rem;
+  font-weight: 600;
+}
