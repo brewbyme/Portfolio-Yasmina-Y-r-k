@@ -889,3 +889,140 @@ main h3 {
   padding: 0.5rem 0.25rem;
   font-weight: 600;
 }
+
+/* ==========================================================
+   Druckansicht: Inhalte schwarz auf weiß, ohne Dekoration
+   und interaktive Elemente; Linkziele werden ausgeschrieben.
+   ========================================================== */
+
+@media print {
+  @page {
+    margin: 2cm 1.8cm;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .sprunglink,
+  .seiten-banner,
+  body > header nav,
+  .hero__szene,
+  .vorschau-panel,
+  .vorschau-overlay,
+  .segel img {
+    display: none !important;
+  }
+
+  body > header,
+  main,
+  footer {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  a {
+    color: #000;
+  }
+
+  /* Externe Links und E-Mail-Adressen ausschreiben */
+  main a[href^="http"]::after,
+  main a[href^="mailto:"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+
+  main p.lead,
+  .projekt-tag,
+  .projekt-meta,
+  .projekt-fokus,
+  .fehler-code,
+  body > header > p:nth-child(2) {
+    color: #000;
+  }
+
+  .karte,
+  .karten-grid > article {
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    border: 1px solid #999;
+    padding: 1rem 1.25rem;
+    break-inside: avoid;
+  }
+
+  /* Lange Case Study darf umbrechen, sonst bliebe eine leere Seite */
+  .karte-breit {
+    break-inside: auto;
+  }
+
+  .karten-grid {
+    display: block;
+  }
+
+  .karten-grid > * + * {
+    margin-top: 1rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  img {
+    break-inside: avoid;
+  }
+
+  .projekt-bild {
+    max-height: 9cm;
+    width: auto;
+  }
+
+  /* Startseite: Szene entfällt, Inhalte untereinander */
+  .hero {
+    min-height: 0;
+    background: none;
+  }
+
+  .hero__wortmarke,
+  .segel,
+  .hero__intro,
+  .hero__koordinaten {
+    position: static;
+    width: auto;
+  }
+
+  .hero__wortmarke p,
+  .hero__intro,
+  .hero__intro p,
+  .hero__koordinaten {
+    color: #000;
+  }
+
+  .hero__nav ul {
+    margin: 1.5rem 0;
+  }
+
+  .segel a {
+    display: block;
+    color: #000;
+  }
+
+  .segel span {
+    display: inline;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 11pt;
+  }
+
+  footer {
+    border-top: 1px solid #999;
+  }
+}
