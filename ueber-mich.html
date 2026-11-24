@@ -82,11 +82,55 @@
       </section>
     </div>
 
-    <section aria-labelledby="kontakt-titel">
+    <section id="kontakt" class="karte karte-breit kontakt" aria-labelledby="kontakt-titel">
       <h2 id="kontakt-titel">Kontakt und Profile</h2>
-      <ul>
-        <li><a href="https://www.linkedin.com/in/yasmin-yueruek">LinkedIn</a></li>
-      </ul>
+      <p>Du hast eine Projektidee, eine Frage oder Feedback zur Website? Schreib mir über das Formular oder vernetze dich mit mir auf <a href="https://www.linkedin.com/in/yasmin-yueruek">LinkedIn</a>.</p>
+
+      <form class="kontakt-formular" action="mailto:yasmina.yueruek@iu-study.org" method="post" enctype="text/plain">
+        <p class="formular-hinweis">Alle Felder sind Pflichtfelder.</p>
+
+        <div class="feld">
+          <label for="kontakt-name">Name</label>
+          <input id="kontakt-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="kontakt-name-fehler">
+          <p class="feld-fehler" id="kontakt-name-fehler"></p>
+        </div>
+
+        <div class="feld">
+          <label for="kontakt-email">E-Mail</label>
+          <input id="kontakt-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="kontakt-email-fehler">
+          <p class="feld-fehler" id="kontakt-email-fehler"></p>
+        </div>
+
+        <div class="feld feld--breit">
+          <label for="kontakt-anliegen">Anliegen</label>
+          <select id="kontakt-anliegen" name="anliegen" required aria-describedby="kontakt-anliegen-fehler">
+            <option value="">Bitte auswählen</option>
+            <option>Projektanfrage</option>
+            <option>Zusammenarbeit</option>
+            <option>Feedback zur Website</option>
+            <option>Sonstiges</option>
+          </select>
+          <p class="feld-fehler" id="kontakt-anliegen-fehler"></p>
+        </div>
+
+        <div class="feld feld--breit">
+          <label for="kontakt-nachricht">Nachricht</label>
+          <textarea id="kontakt-nachricht" name="nachricht" rows="6" required minlength="20" maxlength="1000" aria-describedby="kontakt-nachricht-zaehler kontakt-nachricht-fehler"></textarea>
+          <p class="feld-zaehler" id="kontakt-nachricht-zaehler">mindestens 20, höchstens 1000 Zeichen</p>
+          <p class="feld-fehler" id="kontakt-nachricht-fehler"></p>
+        </div>
+
+        <div class="feld feld--breit feld--checkbox">
+          <input id="kontakt-einwilligung" name="einwilligung" type="checkbox" required aria-describedby="kontakt-einwilligung-fehler">
+          <label for="kontakt-einwilligung">Ich bin einverstanden, dass meine Angaben nur zur Beantwortung meiner Anfrage verwendet werden.</label>
+          <p class="feld-fehler" id="kontakt-einwilligung-fehler"></p>
+        </div>
+
+        <div class="formular-aktionen feld--breit">
+          <button type="submit" class="knopf">Nachricht senden</button>
+          <p class="formular-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </section>
   </main>
 
@@ -95,5 +139,7 @@
     <p><a href="impressum.html">Impressum</a></p>
     <p><small>© 2026 Yasmina Yürük</small></p>
   </footer>
+
+  <script src="js/kontakt.js"></script>
 </body>
 </html>

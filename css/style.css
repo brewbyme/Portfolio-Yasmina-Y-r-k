@@ -30,6 +30,10 @@
   --farbe-terrakotta-text: #935136;
   --farbe-meer-text: #346c72;
 
+  /* Formulare */
+  --farbe-feld: #fffaf2;
+  --farbe-fehler: #a3261f;
+
   /* Typografie */
   --schrift-titel: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --schrift-text: "Karla", "Segoe UI", Arial, sans-serif;
@@ -1024,5 +1028,159 @@ main h3 {
 
   footer {
     border-top: 1px solid #999;
+  }
+}
+
+/* ==========================================================
+   Kontaktformular (Über mich)
+   ========================================================== */
+
+.kontakt-formular {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.formular-hinweis {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--farbe-meer-text);
+}
+
+.feld {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.feld label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.feld input:not([type="checkbox"]),
+.feld select,
+.feld textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--farbe-meer-text);
+  border-radius: 2px;
+  background-color: var(--farbe-feld);
+  color: var(--farbe-text);
+  font: inherit;
+}
+
+.feld textarea {
+  resize: vertical;
+}
+
+.feld input:focus-visible,
+.feld select:focus-visible,
+.feld textarea:focus-visible {
+  outline: 3px solid var(--farbe-terrakotta);
+  outline-offset: 1px;
+}
+
+.feld--fehler input:not([type="checkbox"]),
+.feld--fehler select,
+.feld--fehler textarea {
+  border: 2px solid var(--farbe-fehler);
+}
+
+.feld-fehler {
+  margin: 0;
+  color: var(--farbe-fehler);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.feld-fehler:empty {
+  display: none;
+}
+
+.feld-zaehler {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--farbe-meer-text);
+}
+
+.feld--checkbox {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: 0.75rem;
+}
+
+.feld--checkbox input {
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--farbe-petrol);
+}
+
+.feld--checkbox label {
+  font-weight: 400;
+}
+
+.feld--checkbox .feld-fehler {
+  grid-column: 2;
+}
+
+.formular-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.knopf {
+  min-height: 2.75rem;
+  padding: 0.7rem 1.6rem;
+  border: none;
+  border-radius: 2px;
+  background-color: var(--farbe-petrol);
+  color: var(--farbe-creme);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.knopf:hover {
+  background-color: var(--farbe-tiefsee);
+}
+
+.knopf:focus-visible {
+  outline: 3px solid var(--farbe-terrakotta);
+  outline-offset: 3px;
+}
+
+.formular-status {
+  margin: 0;
+  font-weight: 600;
+  color: var(--farbe-petrol);
+}
+
+.formular-status--fehler {
+  color: var(--farbe-fehler);
+}
+
+@media (min-width: 700px) {
+  .kontakt-formular {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feld--breit {
+    grid-column: 1 / -1;
+  }
+}
+
+@media print {
+  .kontakt-formular {
+    display: none;
   }
 }
