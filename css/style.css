@@ -34,6 +34,26 @@
   --farbe-feld: #fffaf2;
   --farbe-fehler: #a3261f;
 
+  /* Semantische Farben: werden im dunklen Farbschema umgestellt */
+  --farbe-seite: var(--farbe-himmel);
+  --farbe-akzent: var(--farbe-petrol);
+  --tagline-farbe: var(--farbe-terrakotta-text);
+  --szene-filter: none;
+  --karte-hintergrund: rgb(250 246 236 / 30%);
+  --karte-rand: rgb(31 74 82 / 18%);
+  --karte-schatten: 0 22px 55px rgb(14 55 65 / 16%);
+
+  /* Vorschau-Panel: heller Glas-Look über dem Himmel */
+  --panel-rand: rgb(255 255 255 / 75%);
+  --panel-verlauf:
+    radial-gradient(circle at 18% 12%, rgb(255 255 255 / 60%), transparent 45%),
+    linear-gradient(135deg, rgb(255 255 255 / 32%), rgb(255 255 255 / 4%) 60%);
+  --panel-hintergrund: rgb(250 246 236 / 14%);
+  /* Dunkler Glas-Look: Bottom-Sheet über dem Meer und dunkles Farbschema */
+  --panel-dunkel-verlauf:
+    radial-gradient(circle at 18% 12%, rgb(255 255 255 / 18%), transparent 45%),
+    linear-gradient(135deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 2%) 60%);
+
   /* Typografie */
   --schrift-titel: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --schrift-text: "Karla", "Segoe UI", Arial, sans-serif;
@@ -51,7 +71,7 @@
 
 body {
   margin: 0;
-  background-color: var(--farbe-himmel);
+  background-color: var(--farbe-seite);
   color: var(--farbe-text);
   font-family: var(--schrift-text);
   font-size: 1rem;
@@ -66,7 +86,7 @@ h2 {
 }
 
 a {
-  color: var(--farbe-petrol);
+  color: var(--farbe-akzent);
 }
 
 a:focus-visible {
@@ -185,7 +205,7 @@ main p {
 main p.lead {
   font-weight: 600;
   font-size: 1.15em;
-  color: var(--farbe-petrol);
+  color: var(--farbe-akzent);
 }
 
 /* Seiten-Banner: Ausschnitt der Hero-Illustration als Kopfband auf Unterseiten,
@@ -202,6 +222,7 @@ main p.lead {
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
+  filter: var(--szene-filter);
 }
 
 .seiten-banner__segler {
@@ -285,6 +306,7 @@ footer p {
   width: 100%;
   height: 100%;
   max-width: none;
+  filter: var(--szene-filter);
 }
 
 .hero__wortmarke {
@@ -309,7 +331,7 @@ footer p {
 
 .hero__wortmarke p {
   margin: 0;
-  color: var(--farbe-terrakotta-text);
+  color: var(--tagline-farbe);
   font-size: 0.65625rem;
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -507,12 +529,10 @@ footer p {
   z-index: 21;
   width: clamp(23.75rem, 40vw, 46rem);
   padding: clamp(2rem, 2.5vw, 3rem) clamp(2.25rem, 3vw, 3rem) clamp(2rem, 2.5vw, 3rem);
-  border: 1.5px solid rgb(255 255 255 / 75%);
+  border: 1.5px solid var(--panel-rand);
   border-radius: 12px;
-  background-image:
-    radial-gradient(circle at 18% 12%, rgb(255 255 255 / 60%), transparent 45%),
-    linear-gradient(135deg, rgb(255 255 255 / 32%), rgb(255 255 255 / 4%) 60%);
-  background-color: rgb(250 246 236 / 14%);
+  background-image: var(--panel-verlauf);
+  background-color: var(--panel-hintergrund);
   box-shadow: 0 25px 60px rgb(14 55 65 / 30%), inset 0 1px 0 rgb(255 255 255 / 75%), inset 0 0 40px rgb(255 255 255 / 10%);
   opacity: 0;
   pointer-events: none;
@@ -538,7 +558,7 @@ footer p {
   place-items: center;
   border: none;
   background: transparent;
-  color: var(--farbe-text);
+  color: var(--panel-text, var(--farbe-text));
   font-family: var(--schrift-titel);
   font-size: 1.75rem;
   line-height: 1;
@@ -547,7 +567,7 @@ footer p {
 
 .vorschau-eyebrow {
   margin: 0;
-  color: var(--farbe-terrakotta-text);
+  color: var(--panel-text, var(--farbe-terrakotta-text));
   font-size: 0.6875rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -555,6 +575,7 @@ footer p {
 
 .vorschau-titel {
   margin: 0.5rem 0 0.875rem;
+  color: var(--panel-text, inherit);
   font-size: clamp(2rem, 3.2vw, 3.5rem);
   line-height: 1.05;
 }
@@ -562,7 +583,7 @@ footer p {
 .vorschau-text {
   margin: 0;
   max-width: 60ch;
-  color: var(--farbe-meer-text);
+  color: var(--panel-text, var(--farbe-meer-text));
   font-size: clamp(0.875rem, 1vw, 1rem);
   line-height: 1.65;
   /* Zeilenumbrüche aus data-teaser als Absatzwechsel anzeigen */
@@ -582,8 +603,8 @@ footer p {
   align-items: center;
   gap: 0.625rem;
   padding-bottom: 0.1875rem;
-  border-bottom: 1px solid var(--farbe-terrakotta-text);
-  color: var(--farbe-terrakotta-text);
+  border-bottom: 1px solid currentColor;
+  color: var(--panel-text, var(--farbe-terrakotta-text));
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -598,23 +619,10 @@ footer p {
     right: 1rem;
     bottom: 1.25rem;
     width: calc(100vw - 2rem);
-    background-image:
-      radial-gradient(circle at 18% 12%, rgb(255 255 255 / 18%), transparent 45%),
-      linear-gradient(135deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 2%) 60%);
-    background-color: rgb(22 51 67 / 55%);
-    border-color: rgb(255 255 255 / 25%);
-  }
-
-  .vorschau-eyebrow,
-  .vorschau-titel,
-  .vorschau-text,
-  .vorschau-schliessen,
-  .vorschau-link {
-    color: var(--farbe-creme);
-  }
-
-  .vorschau-link {
-    border-bottom-color: var(--farbe-creme);
+    --panel-verlauf: var(--panel-dunkel-verlauf);
+    --panel-hintergrund: rgb(22 51 67 / 55%);
+    --panel-rand: rgb(255 255 255 / 25%);
+    --panel-text: var(--farbe-creme);
   }
 }
 
@@ -639,13 +647,13 @@ footer p {
    feiner Rahmen in Petrol und weichem, großflächigem Schatten. */
 .karten-grid > article,
 .karte {
-  background-color: rgb(250 246 236 / 30%);
+  background-color: var(--karte-hintergrund);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgb(31 74 82 / 18%);
+  border: 1px solid var(--karte-rand);
   border-radius: 0.125rem;
   padding: 2.125rem 2.25rem 2rem;
-  box-shadow: 0 22px 55px rgb(14 55 65 / 16%);
+  box-shadow: var(--karte-schatten);
 }
 
 .karten-grid > article > :first-child,
@@ -761,7 +769,7 @@ main h3 {
   margin: 0.3rem 0 0.5rem;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--farbe-petrol);
+  color: var(--farbe-akzent);
 }
 
 .karten-grid--blog article ul {
@@ -837,8 +845,8 @@ main h3 {
 }
 
 .werkzeuge-liste li:nth-child(4n+1) .werkzeug-icon { background-color: var(--farbe-petrol); }
-.werkzeuge-liste li:nth-child(4n+2) .werkzeug-icon { background-color: var(--farbe-terrakotta-text); }
-.werkzeuge-liste li:nth-child(4n+3) .werkzeug-icon { background-color: var(--farbe-meer-text); }
+.werkzeuge-liste li:nth-child(4n+2) .werkzeug-icon { background-color: var(--farbe-terrakotta); }
+.werkzeuge-liste li:nth-child(4n+3) .werkzeug-icon { background-color: var(--farbe-meer); }
 .werkzeuge-liste li:nth-child(4n+4) .werkzeug-icon { background-color: var(--farbe-tiefsee); }
 
 @media (max-width: 599.98px) {
@@ -1162,7 +1170,7 @@ main h3 {
 .formular-status {
   margin: 0;
   font-weight: 600;
-  color: var(--farbe-petrol);
+  color: var(--farbe-akzent);
 }
 
 .formular-status--fehler {
