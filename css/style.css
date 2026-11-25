@@ -38,7 +38,7 @@
   --farbe-seite: var(--farbe-himmel);
   --farbe-akzent: var(--farbe-petrol);
   --tagline-farbe: var(--farbe-terrakotta-text);
-  --szene-filter: none;
+  --szene-nacht: transparent;
   --karte-hintergrund: rgb(250 246 236 / 30%);
   --karte-rand: rgb(31 74 82 / 18%);
   --karte-schatten: 0 22px 55px rgb(14 55 65 / 16%);
@@ -57,6 +57,8 @@
   /* Typografie */
   --schrift-titel: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --schrift-text: "Karla", "Segoe UI", Arial, sans-serif;
+
+  color-scheme: light;
 
   /* Layout */
   --inhalt-breite: 72rem;
@@ -222,7 +224,6 @@ main p.lead {
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
-  filter: var(--szene-filter);
 }
 
 .seiten-banner__segler {
@@ -306,7 +307,6 @@ footer p {
   width: 100%;
   height: 100%;
   max-width: none;
-  filter: var(--szene-filter);
 }
 
 .hero__wortmarke {
@@ -852,6 +852,167 @@ main h3 {
 @media (max-width: 599.98px) {
   .werkzeuge-liste {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================
+   Dunkles Farbschema ("Nacht in Tarifa")
+   Gilt bei Systemeinstellung "dunkel", solange keine eigene Wahl
+   gespeichert ist, oder wenn über den Umschalter gewählt
+   (data-theme am <html>-Element, siehe js/farbschema.js).
+   Kontraste gegen #0f222b: Text 12.6:1, Akzente min. 7.9:1.
+   Die Illustrationen werden per Multiplikation mit Nachtblau
+   eingefärbt (Himmel ca. #37516a, Creme-Text darauf ca. 7:1).
+   ========================================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --farbe-seite: #0f222b;
+  --farbe-text: #ece3d3;
+  --farbe-akzent: #9fd8cf;
+  --farbe-terrakotta-text: #eaa784;
+  --farbe-meer-text: #8fc9c1;
+  --farbe-feld: #132c37;
+  --farbe-fehler: #ff8f85;
+  --tagline-farbe: var(--farbe-creme);
+  --szene-nacht: #3a5a80;
+  --karte-hintergrund: rgb(22 51 67 / 55%);
+  --karte-rand: rgb(142 205 196 / 22%);
+  --karte-schatten: 0 22px 55px rgb(0 0 0 / 35%);
+  --panel-verlauf: var(--panel-dunkel-verlauf);
+  --panel-hintergrund: rgb(22 51 67 / 70%);
+  --panel-rand: rgb(255 255 255 / 25%);
+  --panel-text: var(--farbe-creme);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --farbe-seite: #0f222b;
+    --farbe-text: #ece3d3;
+    --farbe-akzent: #9fd8cf;
+    --farbe-terrakotta-text: #eaa784;
+    --farbe-meer-text: #8fc9c1;
+    --farbe-feld: #132c37;
+    --farbe-fehler: #ff8f85;
+    --tagline-farbe: var(--farbe-creme);
+    --szene-nacht: #3a5a80;
+    --karte-hintergrund: rgb(22 51 67 / 55%);
+    --karte-rand: rgb(142 205 196 / 22%);
+    --karte-schatten: 0 22px 55px rgb(0 0 0 / 35%);
+    --panel-verlauf: var(--panel-dunkel-verlauf);
+    --panel-hintergrund: rgb(22 51 67 / 70%);
+    --panel-rand: rgb(255 255 255 / 25%);
+    --panel-text: var(--farbe-creme);
+  }
+}
+
+/* Nachtfärbung über Startseiten-Szene und Seitenbanner */
+.hero::after,
+.seiten-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--szene-nacht);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.hero::after {
+  z-index: -1;
+}
+
+/* Der Banner-Surfer bleibt über der Färbung erkennbar */
+.seiten-banner__segler {
+  z-index: 1;
+}
+
+/* Nur für Screenreader sichtbarer Text */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Umschalter für das Farbschema */
+.farbschema-schalter {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--farbe-text);
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.farbschema-schalter[hidden] {
+  display: none;
+}
+
+.farbschema-schalter:hover {
+  background-color: rgb(127 127 127 / 15%);
+}
+
+.farbschema-schalter:focus-visible {
+  outline: 3px solid var(--farbe-terrakotta);
+  outline-offset: 3px;
+}
+
+/* Mond = dunkel einschalten, Sonne = hell einschalten */
+.farbschema-schalter .symbol-sonne,
+.farbschema-schalter[aria-pressed="true"] .symbol-mond {
+  display: none;
+}
+
+.farbschema-schalter[aria-pressed="true"] .symbol-sonne {
+  display: block;
+}
+
+/* Unterseiten: unter 600px oben rechts neben dem Namen (Tagline rutscht
+   in eine eigene Zeile), ab 600px hinter der Navigation */
+@media (max-width: 599.98px) {
+  body > header {
+    position: relative;
+  }
+
+  body > header > p:nth-child(2) {
+    flex-basis: 100%;
+  }
+
+  body > header .farbschema-schalter {
+    position: absolute;
+    top: 1.2rem;
+    right: var(--rand);
+  }
+}
+
+@media (min-width: 600px) {
+  body > header .farbschema-schalter {
+    order: 1;
+    margin-inline-start: 1.25rem;
+  }
+}
+
+/* Startseite: oben rechts in der Szene */
+.hero > .farbschema-schalter {
+  position: absolute;
+  top: clamp(1.5rem, 4.6vh, 2.875rem);
+  right: clamp(1.5rem, 4.5vw, 4.5rem);
+  z-index: 3;
+  background-color: rgb(250 246 236 / 35%);
+  color: var(--farbe-text);
+}
+
+@media print {
+  .farbschema-schalter {
+    display: none !important;
   }
 }
 
