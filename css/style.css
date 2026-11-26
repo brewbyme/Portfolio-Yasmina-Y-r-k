@@ -1101,15 +1101,15 @@ main h3 {
     color: #000;
   }
 
-  /* Externe Links und E-Mail-Adressen ausschreiben */
-  main a[href^="http"]::after,
-  main a[href^="mailto:"]::after {
+  /* Externe Links ausschreiben (E-Mail-Adressen stehen schon im Linktext) */
+  main a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 0.85em;
     word-break: break-all;
   }
 
   main p.lead,
+  .karten-grid--blog article header p.beitrag-untertitel,
   .projekt-tag,
   .projekt-meta,
   .projekt-fokus,

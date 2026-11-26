@@ -100,7 +100,7 @@ Bei jedem Push auf den Branch `main` veröffentlicht ein GitHub-Actions-Workflow
 - Alternativtexte: dekorative Bilder (`alt=""`, teils zusätzlich `aria-hidden="true"`), aussagekräftige Alternativtexte für alle Inhaltsbilder (Porträtfoto, Projekt-Screenshots)
 - Google Fonts (Cormorant Garamond, Karla) über `<link>`-Einbindung mit `preconnect`
 - Formular-Elemente: `form`, `label`, `input` (text, email, checkbox), `select`, `textarea`, `button`
-- **Druck-Stylesheet** (`@media print`): Banner, Illustration, Navigation, Panel, Umschalter und Formular werden ausgeblendet; schwarz auf weiß ohne Schatten; Karten werden nicht über Seitengrenzen getrennt (`break-inside: avoid`); externe Links und E-Mail-Adressen werden ausgeschrieben (`attr(href)`); die Startseite druckt als einfache Liste
+- **Druck-Stylesheet** (`@media print`): Banner, Illustration, Navigation, Panel, Umschalter und Formular werden ausgeblendet; schwarz auf weiß ohne Schatten; Karten werden nicht über Seitengrenzen getrennt (`break-inside: avoid`); externe Links werden ausgeschrieben (`attr(href)`); die Startseite druckt als einfache Liste
 - **404-Seite** im Stil der Website (Surfer weit draußen auf dem Meer, Links zu allen Bereichen, `noindex`)
 
 **Barrierefreiheit (WCAG 2.1 / WAI-ARIA)**
