@@ -11,10 +11,11 @@ Die Gestaltung ist von Tarifa inspiriert. Windsurfen und die Bewegung der Wellen
 ## Bereiche
 
 - **Startseite** – Vollbild-Wellenszene mit Windsurfer-Navigation
-- **Über mich** – Porträt, Werkzeuge/Apps, Arbeitsweise, Sprachen, persönlicher Bezug zu Tarifa
+- **Über mich** – Porträt, Werkzeuge/Apps, Arbeitsweise, Sprachen, persönlicher Bezug zu Tarifa, Kontaktformular
 - **Projekte** – vier Fallbeispiele aus Produktdesign (u. a. eine ausführliche Case Study) sowie eigene Konzeptprojekte
 - **Blog („Notizen von der Küste“)** – fünf Beiträge zu Produktdesign, Barrierefreiheit und Arbeitsweise
 - **Impressum** – gesetzlich vorgeschriebene Angaben
+- **404-Seite** – eigene Fehlerseite für unbekannte Adressen
 
 ## Projektstruktur
 
@@ -24,10 +25,13 @@ Die Gestaltung ist von Tarifa inspiriert. Windsurfen und die Bewegung der Wellen
 ├── projekte.html       Projekte: Case Study und Konzeptprojekte
 ├── blog.html           Blogbeiträge
 ├── impressum.html      Impressum
+├── 404.html            Fehlerseite (wird von GitHub Pages automatisch ausgeliefert)
 ├── css/
 │   └── style.css       Stylesheet: Variablen, Layout, Breakpoints, Komponenten
 ├── js/
-│   └── vorschau.js     Vorschau-Panel für die Startseiten-Navigation
+│   ├── vorschau.js     Vorschau-Panel für die Startseiten-Navigation
+│   ├── kontakt.js      Validierung des Kontaktformulars
+│   └── farbschema.js   Umschalter für helles/dunkles Farbschema
 ├── assets/
 │   └── img/
 │       ├── *.svg       Illustrationen aus dem Figma-Entwurf (Wellenszene, Windsurfer, Favicon)
@@ -73,6 +77,20 @@ Bei jedem Push auf den Branch `main` veröffentlicht ein GitHub-Actions-Workflow
 - Fokus-Management: Fokus wandert beim Öffnen zum Schließen-Button, beim Schließen zurück zum auslösenden Link; Escape und Klick auf das transparente Overlay schließen das Panel
 - `inert`-Attribut hält das geschlossene Panel aus Tab-Reihenfolge und Screenreader-Baum heraus
 - CSS-Transitions für das Ein-/Ausblenden des Panels (Opacity/Transform) und für Hover-/Fokus-Zustände (Windsurfer heben sich beim Hover an); `prefers-reduced-motion: reduce` deaktiviert die Übergänge
+- **Kontaktformular** (`js/kontakt.js`) auf Über mich: Name, E-Mail, Anliegen (`select`), Nachricht (`textarea`) und Einwilligung (`checkbox`)
+  - HTML-Validierung (`required`, `type="email"`, `minlength`/`maxlength`) als Grundlage; ohne JavaScript greift die Browser-Validierung und das `mailto:`-Formular als Rückfall
+  - Mit JavaScript eigene deutsche Fehlermeldungen pro Feld: Prüfung beim Verlassen eines Feldes, danach live bei jeder Eingabe; zusätzliche Prüfung auf getrimmten Text (nur Leerzeichen zählen nicht)
+  - Fehler werden über `aria-invalid` und `aria-describedby` mit dem Feld verknüpft, eine Statusmeldung (`role="status"`) fasst die Anzahl der Fehler zusammen, der Fokus springt zum ersten fehlerhaften Feld
+  - Zeichenzähler für die Nachricht
+  - Da die Website statisch ist und keinen Server hat, öffnet ein gültiges Formular das E-Mail-Programm mit vorausgefülltem Betreff und Text (`mailto:` mit `encodeURIComponent`)
+  - Der Link „Kontakt aufnehmen“ im Vorschau-Panel führt direkt zum Formular (`ueber-mich.html#kontakt`)
+- **Dunkles Farbschema** (`js/farbschema.js`)
+  - Folgt ohne eigene Wahl der Systemeinstellung (`prefers-color-scheme`)
+  - Umschalter (Mond/Sonne) auf jeder Seite, Zustand per `aria-pressed`; die Wahl wird in `localStorage` gespeichert und als `data-theme` am `<html>`-Element gesetzt
+  - Das Skript steht im `<head>`, damit die Seite beim Laden nicht kurz im falschen Schema aufblitzt; ohne JavaScript bleibt der Umschalter verborgen
+  - Umsetzung über CSS-Variablen: Das dunkle Schema überschreibt nur einen Variablenblock (Seite, Text, Akzente, Karten, Panel), Komponenten bleiben unverändert
+  - „Nacht in Tarifa“: Startseiten-Szene und Seitenbanner werden per `mix-blend-mode: multiply` mit Nachtblau eingefärbt, statt eigene Grafiken zu laden
+  - `color-scheme: dark` färbt auch Formularfelder und Scrollleisten passend
 - Keine externen JS-Bibliotheken – reines Vanilla JavaScript
 
 **HTML- und CSS-Features**
@@ -81,6 +99,9 @@ Bei jedem Push auf den Branch `main` veröffentlicht ein GitHub-Actions-Workflow
 - `aria-label` auf der Navigation, `aria-current="page"` für den aktiven Menüpunkt, `aria-labelledby` zur Verknüpfung von Abschnitten mit ihrer Überschrift
 - Alternativtexte: dekorative Bilder (`alt=""`, teils zusätzlich `aria-hidden="true"`), aussagekräftige Alternativtexte für alle Inhaltsbilder (Porträtfoto, Projekt-Screenshots)
 - Google Fonts (Cormorant Garamond, Karla) über `<link>`-Einbindung mit `preconnect`
+- Formular-Elemente: `form`, `label`, `input` (text, email, checkbox), `select`, `textarea`, `button`
+- **Druck-Stylesheet** (`@media print`): Banner, Illustration, Navigation, Panel, Umschalter und Formular werden ausgeblendet; schwarz auf weiß ohne Schatten; Karten werden nicht über Seitengrenzen getrennt (`break-inside: avoid`); externe Links und E-Mail-Adressen werden ausgeschrieben (`attr(href)`); die Startseite druckt als einfache Liste
+- **404-Seite** im Stil der Website (Surfer weit draußen auf dem Meer, Links zu allen Bereichen, `noindex`)
 
 **Barrierefreiheit (WCAG 2.1 / WAI-ARIA)**
 - Sprunglink mit echtem Fokuswechsel (siehe oben)
@@ -88,12 +109,15 @@ Bei jedem Push auf den Branch `main` veröffentlicht ein GitHub-Actions-Workflow
 - Für das Vorschau-Panel wurde der Kontrast für beide Zustände (Karte über dem hellen Himmel, Bottom-Sheet über dem dunklen Meer) geprüft – daraus entstand die dunkle Bottom-Sheet-Variante mit heller Schrift
 - Sichtbare Fokus-Indikatoren (`:focus-visible`) auf Links, Buttons und dem Vorschau-Panel
 - Vorschau-Panel ist vollständig per Tastatur bedienbar (Tab, Escape) und für Screenreader als Dialog-ähnlicher Bereich mit `aria-hidden`/`inert` korrekt aus- und eingeblendet
+- Kontaktformular: sichtbare Labels, Pflichtfeld-Hinweis, Fehlermeldungen als Text (nicht nur Farbe) und per `aria-describedby` vorgelesen, Touch-Flächen mind. 44 × 44 px
+- Dunkles Farbschema: alle Textfarben gegen den dunklen Hintergrund geprüft (Text 12.6:1, Akzente mind. 7.9:1); Umschalter mit Text für Screenreader und `aria-pressed`
 
 **Refactoring**
 - Startseite wurde nach Rückmeldung vollständig umgebaut: von einer Grid-Navigation unter einem Bild zu absolut positionierten Windsurfern direkt auf der Wellenszene (Figma-genaue Positionswerte), inkl. Neugestaltung des Vorschau-Panels von einer Seitenleiste zu einer schwebenden Karte mit Weichzeichner-Hintergrund
 - Vorschau-Panel mehrfach überarbeitet: erst feste Position oben rechts, dann dynamische Positionierung neben dem angeklickten Windsurfer, schließlich nach dem Abgleich mit dem Entwurf wieder feste Position oben rechts – dadurch entfielen rund 60 Zeilen Positionslogik in JavaScript
 - Kopfzeilen-Stile von `header` auf `body > header` eingeschränkt: Vorher griffen sie auch auf Artikel-Header im Blog und die Wortmarke der Startseite
 - Breakpoints einheitlich in px statt gemischt px/em
+- Farben auf semantische Variablen umgestellt (`--farbe-seite`, `--farbe-akzent`, `--karte-*`, `--panel-*`) als Grundlage für das dunkle Schema; das Bottom-Sheet setzt seitdem nur noch Variablen statt Farben pro Element zu überschreiben
 - Über mich umstrukturiert: tabellarischer Werdegang/Studium/Zertifikate entfernt, Inhalte stattdessen auf thematische Glas-Karten (Foto, Apps, Arbeitsweise, Sprachen, Warum Tarifa) verteilt, nach eigenem Figma-Kartenentwurf
 - Impressum von sechs einzelnen Karten zu einer zusammenhängenden Karte vereinfacht
 - Projekte- und Blog-Seite von Platzhalterinhalten auf vollständige, selbst verfasste Inhalte (vier Projekte inkl. Case Study, fünf Blogartikel) umgestellt, inkl. Bildmaterial
@@ -104,6 +128,9 @@ Bei jedem Push auf den Branch `main` veröffentlicht ein GitHub-Actions-Workflow
 - Manuelles responsives Testen über mehrere feste Breiten (360/375/414/768/900/1200/1440/1920px) sowie volle Seiten-Screenshots zur Kontrolle auf abgeschnittene oder überlappende Inhalte
 - Automatisierte Kontrastprüfung der Textfarben gegen die Hintergrundfarben nach der WCAG-Formel (relative Luminanz, Kontrastverhältnis)
 - Tastatur-Testlauf des Sprunglinks und des Vorschau-Panels (Tab-Reihenfolge, Fokus-Rückgabe, Escape)
+- Formular-Testfälle: leeres Absenden, ungültige E-Mail, zu kurze Nachricht, nur Leerzeichen, gültige Eingabe
+- Breitentest beider Farbschemata (helles und dunkles Schema auf allen Seiten inkl. 404)
+- Druckvorschau aller Seiten (PDF-Export im Browser)
 
 **Externe Bibliotheken**
 - Keine CSS- oder JS-Frameworks/Bibliotheken – nur Google Fonts als externe Ressource
