@@ -994,9 +994,30 @@ main h3 {
 }
 
 @media (min-width: 600px) {
+  /* Kopfzeile bleibt einzeilig: Navigation und Tagline dürfen umbrechen,
+     Name und Umschalter nicht */
+  body > header {
+    flex-wrap: nowrap;
+  }
+
+  body > header > p:first-child {
+    white-space: nowrap;
+  }
+
   body > header .farbschema-schalter {
     order: 1;
+    flex-shrink: 0;
     margin-inline-start: 1.25rem;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899.98px) {
+  body > header {
+    column-gap: 1.25rem;
+  }
+
+  body > header nav ul {
+    column-gap: 1rem;
   }
 }
 
