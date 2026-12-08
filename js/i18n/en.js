@@ -6,6 +6,7 @@ window.UEBERSETZUNGEN.en = {
   "allgemein.sprunglink": "Skip to content",
   "allgemein.farbschema": "Dark color scheme",
   "allgemein.sprache": "Language",
+  "allgemein.heimwind": "Back to home",
   "allgemein.nav": "Main navigation",
   "allgemein.nav.ueber": "About me",
   "allgemein.nav.projekte": "Projects",

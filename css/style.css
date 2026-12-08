@@ -245,6 +245,141 @@ main p.lead {
   }
 }
 
+/* Heimwind: Der Banner-Surfer führt zurück zur Startseite. Links von ihm
+   zieht ein gestrichelter Windstoß über den Himmel davon, daneben
+   ein Schild wie bei den Surfern der Startseite. Maße des Surfers als
+   Variablen, damit der Windstoß direkt an seinem Segel ansetzt. */
+.seiten-banner {
+  --segler-mitte: 50%;
+  --segler-unten: 0%;
+  --segler-hoehe: 4.8rem; /* 60 % von 8rem */
+  --segler-halb: 1.95rem; /* Surfer-Grafiken sind ca. 0,81 : 1 */
+}
+
+@media (min-width: 900px) {
+  .seiten-banner {
+    --segler-hoehe: 7.7rem;
+    --segler-halb: 3.1rem;
+  }
+}
+
+.heimwind {
+  color: var(--farbe-tiefsee);
+  text-decoration: none;
+}
+
+.heimwind__gruppe {
+  position: absolute;
+  z-index: 2;
+  right: calc(100% - var(--segler-mitte) + var(--segler-halb) * 0.55);
+  bottom: calc(var(--segler-unten) + var(--segler-hoehe) * 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.heimwind__label {
+  display: block;
+  padding: 0.3125rem 0.6875rem;
+  border-radius: 2px;
+  background-color: rgb(250 246 236 / 92%);
+  box-shadow: 0 2px 3px rgb(23 65 76 / 7%);
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 240ms ease;
+}
+
+.heimwind__boe {
+  display: block;
+  width: auto;
+  height: calc(var(--segler-hoehe) * 0.5);
+  overflow: visible;
+  fill: none;
+  stroke: var(--farbe-text);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+/* Striche wandern vom Segel weg Richtung Startseite */
+.heimwind__boe path {
+  stroke-dasharray: 44 6 8 6 30 6;
+  animation: heimwind-wehen 7s linear infinite;
+}
+
+.heimwind__boe path:nth-child(2) {
+  animation-duration: 5.5s;
+  opacity: 0.75;
+}
+
+.heimwind__boe path:nth-child(3) {
+  animation-duration: 8.5s;
+}
+
+@keyframes heimwind-wehen {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.heimwind .seiten-banner__segler {
+  z-index: 2;
+  transition: transform 240ms ease, filter 240ms ease;
+}
+
+/* Hover/Fokus: Wind frischt auf, Surfer hebt sich wie auf der Startseite */
+.heimwind:hover .heimwind__boe path,
+.heimwind:focus-visible .heimwind__boe path {
+  animation-duration: 1.4s;
+}
+
+.heimwind:hover .heimwind__label,
+.heimwind:focus-visible .heimwind__label {
+  transform: translateX(-4px);
+}
+
+.heimwind:hover .seiten-banner__segler,
+.heimwind:focus-visible .seiten-banner__segler {
+  filter: drop-shadow(0 8px 7px rgb(10 48 59 / 18%));
+  transform: translateX(-50%) translateY(-6px) rotate(-3deg);
+}
+
+.heimwind:focus-visible {
+  outline: none;
+}
+
+.heimwind:focus-visible .heimwind__label {
+  outline: 2px solid var(--farbe-terrakotta-text);
+  outline-offset: 3px;
+}
+
+/* Ab 700px Schild und Windstoß nebeneinander */
+@media (min-width: 700px) {
+  .heimwind__gruppe {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .heimwind__label {
+    font-size: 0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heimwind__boe path {
+    animation: none;
+  }
+
+  .heimwind__label,
+  .heimwind .seiten-banner__segler {
+    transition: none;
+  }
+}
+
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -1096,6 +1231,26 @@ html.sprache-laedt body {
   left: 82%;
   height: 32%;
   bottom: 18%;
+}
+
+.seiten-banner--fern {
+  --segler-mitte: 82%;
+  --segler-unten: 18%;
+  --segler-hoehe: 2.56rem;
+  --segler-halb: 1.05rem;
+}
+
+@media (min-width: 900px) {
+  .seiten-banner--fern {
+    --segler-hoehe: 3.52rem;
+    --segler-halb: 1.45rem;
+  }
+}
+
+/* Weit draußen ist der Surfer klein: Windstoß nicht kleiner als auf den
+   anderen Seiten */
+.seiten-banner--fern .heimwind__boe {
+  height: 2.4rem;
 }
 
 .fehler-karte {

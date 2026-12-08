@@ -93,6 +93,7 @@ Bei jedem Push auf den Branch `main` veröffentlicht ein GitHub-Actions-Workflow
   - Umsetzung über CSS-Variablen: Das dunkle Schema überschreibt nur einen Variablenblock (Seite, Text, Akzente, Karten, Panel), Komponenten bleiben unverändert
   - „Nacht in Tarifa“: Startseiten-Szene und Seitenbanner werden per `mix-blend-mode: multiply` mit Nachtblau eingefärbt, statt eigene Grafiken zu laden
   - `color-scheme: dark` färbt auch Formularfelder und Scrollleisten passend
+- **Heimwind** (nur CSS): Auf allen Unterseiten führt der Surfer im Seitenbanner zurück zur Startseite. Links von ihm zieht ein gestrichelter Windstoß (Inline-SVG, `stroke-dashoffset`-Animation) mit dem Schild „Zur Startseite“ davon; bei Hover/Fokus frischt der Wind auf und der Surfer hebt sich wie auf der Startseite. Position über CSS-Variablen (`--segler-mitte`, `--segler-hoehe`, `--segler-halb`), damit der Windstoß auch beim weit entfernten Surfer der 404-Seite am Segel ansetzt; `prefers-reduced-motion` stoppt die Animation
 - **Mehrsprachigkeit** (`js/sprache.js`, `js/i18n/`): Deutsch, Englisch, Polnisch, Spanisch
   - Auswahlliste (DE/EN/PL/ES) neben dem Farbschema-Umschalter auf jeder Seite; ohne eigene Wahl gilt die Browsersprache, sonst Deutsch; die Wahl wird in `localStorage` gespeichert
   - Deutsch bleibt der Originaltext im HTML. Übersetzbare Elemente tragen `data-i18n` (Text), `data-i18n-html` (Text mit Auszeichnung) oder `data-i18n-attr` (z. B. `alt`, `aria-label`, `content` der Meta-Beschreibung); fehlt ein Schlüssel, bleibt der deutsche Text stehen

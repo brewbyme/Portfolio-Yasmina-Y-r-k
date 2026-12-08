@@ -6,6 +6,7 @@ window.UEBERSETZUNGEN.es = {
   "allgemein.sprunglink": "Saltar al contenido",
   "allgemein.farbschema": "Modo oscuro",
   "allgemein.sprache": "Idioma",
+  "allgemein.heimwind": "Volver al inicio",
   "allgemein.nav": "Navegación principal",
   "allgemein.nav.ueber": "Sobre mí",
   "allgemein.nav.projekte": "Proyectos",

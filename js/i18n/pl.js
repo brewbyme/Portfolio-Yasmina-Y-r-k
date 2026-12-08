@@ -6,6 +6,7 @@ window.UEBERSETZUNGEN.pl = {
   "allgemein.sprunglink": "Przejdź do treści",
   "allgemein.farbschema": "Ciemny motyw",
   "allgemein.sprache": "Język",
+  "allgemein.heimwind": "Na stronę główną",
   "allgemein.nav": "Nawigacja główna",
   "allgemein.nav.ueber": "O mnie",
   "allgemein.nav.projekte": "Projekty",
