@@ -17,8 +17,12 @@
   window.UEBERSETZUNGEN = window.UEBERSETZUNGEN || {};
 
   // Übersetzungsdateien relativ zu diesem Skript finden
+  // Die Versionsnummer (?v=…) aus dem eigenen Skript-Link wird übernommen,
+  // damit Browser nach einem Update keine veralteten Übersetzungen nutzen
   const eigenesSkript = document.currentScript;
-  const basis = eigenesSkript ? eigenesSkript.src.replace(/sprache\.js(\?.*)?$/, "") : "js/";
+  const treffer = eigenesSkript ? eigenesSkript.src.match(/^(.*)sprache\.js(\?[^#]*)?/) : null;
+  const basis = treffer ? treffer[1] : "js/";
+  const version = treffer && treffer[2] ? treffer[2] : "";
 
   function gespeichert() {
     try {
@@ -50,7 +54,7 @@
     if (sprache === STANDARD || window.UEBERSETZUNGEN[sprache]) return Promise.resolve();
     return new Promise((fertig) => {
       const skript = document.createElement("script");
-      skript.src = basis + "i18n/" + sprache + ".js";
+      skript.src = basis + "i18n/" + sprache + ".js" + version;
       skript.onload = fertig;
       skript.onerror = fertig; // dann bleibt der deutsche Text stehen
       document.head.appendChild(skript);

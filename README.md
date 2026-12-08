@@ -52,6 +52,9 @@ Die Website ist rein statisch, ohne Build-Schritt. Zur Vorschau `index.html` im 
 
 Bei jedem Push auf den Branch `main` veröffentlicht ein GitHub-Actions-Workflow die Website als GitHub Page. Einmalig muss dafür im Repository unter **Settings → Pages → Build and deployment** als Quelle **GitHub Actions** ausgewählt werden.
 
+
+**Nach Änderungen an CSS oder JavaScript** die Versionsnummer `?v=…` in den `<link>`- und `<script>`-Verweisen aller HTML-Seiten erhöhen (z. B. auf das aktuelle Datum). GitHub Pages erlaubt Browsern, Dateien 10 Minuten zwischenzuspeichern; ohne neue Versionsnummer zeigt ein Browser sonst neues HTML mit altem Stylesheet. Die Übersetzungsdateien übernehmen die Versionsnummer automatisch von `js/sprache.js`.
+
 ## Technologien und Methoden
 
 **Breakpoints** (mobile-first, `min-width`; Gegenstücke mit `max-width` enden bei 599.98px bzw. 699.98px, damit sich die Bereiche nicht überschneiden)
