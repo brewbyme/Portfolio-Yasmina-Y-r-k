@@ -213,17 +213,23 @@ main p.lead {
 /* Seiten-Banner: Ausschnitt der Hero-Illustration als Kopfband auf Unterseiten,
    mit dem zur Seite passenden Windsurfer auf der Welle */
 .seiten-banner {
+  --banner-hoehe: 8rem;
   position: relative;
   overflow: hidden;
-  height: 8rem;
+  height: var(--banner-hoehe);
 }
 
+/* Ausschnitt so verschieben, dass der Horizont der Szene (bei 420 von
+   1000 px, also 26.25vw bei voller Breite) bei jeder Fensterbreite auf
+   62 % der Bannerhöhe liegt. Vorher wanderte er mit einem festen
+   Prozentwert bei breiten Fenstern an den unteren Rand und das Meer
+   verschwand. min() verhindert eine Lücke über der Grafik. */
 .seiten-banner__bild {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: 50% min(0px, calc(var(--banner-hoehe) * 0.62 - 26.25vw));
 }
 
 .seiten-banner__segler {
@@ -237,7 +243,7 @@ main p.lead {
 
 @media (min-width: 900px) {
   .seiten-banner {
-    height: 11rem;
+    --banner-hoehe: 11rem;
   }
 
   .seiten-banner__segler {
