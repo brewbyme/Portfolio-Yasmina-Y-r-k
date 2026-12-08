@@ -16,22 +16,37 @@
   // Eigene Fehlermeldungen statt der Browser-Standardtexte
   formular.noValidate = true;
 
+  // Texte in der gewählten Sprache (js/sprache.js), Deutsch als Rückfall.
+  // Platzhalter wie {n} werden ersetzt.
+  function t(schluessel, deutsch, werte) {
+    const text = window.sprache ? window.sprache.t(schluessel, deutsch) : deutsch;
+    return text.replace(/\{(\w+)\}/g, (_, name) => (werte && name in werte ? werte[name] : ""));
+  }
+
   function fehlertext(feld) {
     const v = feld.validity;
     if (v.valid) return "";
     switch (feld.name) {
       case "name":
-        return v.valueMissing ? "Bitte gib deinen Namen ein." : "Der Name muss mindestens 2 Zeichen lang sein.";
+        return v.valueMissing
+          ? t("kontakt.name.leer", "Bitte gib deinen Namen ein.")
+          : t("kontakt.name.kurz", "Der Name muss mindestens 2 Zeichen lang sein.");
       case "email":
-        return v.valueMissing ? "Bitte gib deine E-Mail-Adresse ein." : "Bitte gib eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de.";
+        return v.valueMissing
+          ? t("kontakt.email.leer", "Bitte gib deine E-Mail-Adresse ein.")
+          : t("kontakt.email.ungueltig", "Bitte gib eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de.");
       case "anliegen":
-        return "Bitte wähle ein Anliegen aus.";
+        return t("kontakt.anliegen.leer", "Bitte wähle ein Anliegen aus.");
       case "nachricht":
-        if (v.valueMissing) return "Bitte schreib eine Nachricht.";
-        if (v.tooShort) return `Die Nachricht ist zu kurz: noch ${feld.minLength - feld.value.trim().length} Zeichen.`;
-        return "Die Nachricht ist zu lang.";
+        if (v.valueMissing) return t("kontakt.nachricht.leer", "Bitte schreib eine Nachricht.");
+        if (v.tooShort) {
+          return t("kontakt.nachricht.kurz", "Die Nachricht ist zu kurz: noch {n} Zeichen.", {
+            n: feld.minLength - feld.value.trim().length,
+          });
+        }
+        return t("kontakt.nachricht.lang", "Die Nachricht ist zu lang.");
       case "einwilligung":
-        return "Bitte bestätige die Einwilligung.";
+        return t("kontakt.einwilligung.leer", "Bitte bestätige die Einwilligung.");
       default:
         return feld.validationMessage;
     }
@@ -44,7 +59,7 @@
       return fehlertext({ name: "nachricht", minLength: feld.minLength, value: feld.value, validity: { valid: false, tooShort: true } });
     }
     if (feld.name === "name" && feld.value && feld.value.trim().length < 2) {
-      return "Der Name muss mindestens 2 Zeichen lang sein.";
+      return t("kontakt.name.kurz", "Der Name muss mindestens 2 Zeichen lang sein.");
     }
     return "";
   }
@@ -61,8 +76,11 @@
   function zaehlerAktualisieren() {
     const laenge = nachricht.value.trim().length;
     zaehler.textContent = laenge < nachricht.minLength
-      ? `${laenge} / 1000 Zeichen – noch ${nachricht.minLength - laenge} bis zum Minimum`
-      : `${laenge} / 1000 Zeichen`;
+      ? t("kontakt.zaehler.minimum", "{laenge} / 1000 Zeichen – noch {n} bis zum Minimum", {
+          laenge,
+          n: nachricht.minLength - laenge,
+        })
+      : t("kontakt.zaehler", "{laenge} / 1000 Zeichen", { laenge });
   }
 
   felder.forEach((feld) => {
@@ -79,26 +97,38 @@
   nachricht.addEventListener("input", zaehlerAktualisieren);
   zaehlerAktualisieren();
 
+  // Sprachwechsel: Zähler und sichtbare Fehlermeldungen neu formulieren
+  document.addEventListener("sprachwechsel", () => {
+    zaehlerAktualisieren();
+    felder.forEach((feld) => {
+      if (feld.getAttribute("aria-invalid") === "true") pruefe(feld);
+    });
+    status.textContent = "";
+  });
+
   formular.addEventListener("submit", (event) => {
     event.preventDefault();
     const ungueltig = felder.filter((feld) => !pruefe(feld));
 
     if (ungueltig.length) {
       status.textContent = ungueltig.length === 1
-        ? "Bitte korrigiere das markierte Feld."
-        : `Bitte korrigiere die ${ungueltig.length} markierten Felder.`;
+        ? t("kontakt.status.ein-fehler", "Bitte korrigiere das markierte Feld.")
+        : t("kontakt.status.fehler", "Bitte korrigiere die {n} markierten Felder.", { n: ungueltig.length });
       status.classList.add("formular-status--fehler");
       ungueltig[0].focus();
       return;
     }
 
     const daten = new FormData(formular);
-    const betreff = `${daten.get("anliegen")} – Nachricht über die Website`;
+    const betreff = `${daten.get("anliegen")} – ${t("kontakt.betreff", "Nachricht über die Website")}`;
     const text = `${daten.get("nachricht").trim()}\n\n${daten.get("name").trim()}\n${daten.get("email").trim()}`;
     window.location.href = `mailto:${EMPFAENGER}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text)}`;
 
     status.classList.remove("formular-status--fehler");
-    status.textContent = "Danke! Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht. Du musst sie dort nur noch absenden.";
+    status.textContent = t(
+      "kontakt.status.danke",
+      "Danke! Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht. Du musst sie dort nur noch absenden."
+    );
     formular.reset();
     felder.forEach((feld) => feld.removeAttribute("aria-invalid"));
     zaehlerAktualisieren();

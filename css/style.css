@@ -975,8 +975,8 @@ main h3 {
   display: block;
 }
 
-/* Unterseiten: unter 600px oben rechts neben dem Namen (Tagline rutscht
-   in eine eigene Zeile), ab 600px hinter der Navigation */
+/* Unterseiten: Sprachwahl und Umschalter unter 600px oben rechts neben dem
+   Namen (Tagline rutscht in eine eigene Zeile), ab 600px hinter der Navigation */
 @media (max-width: 599.98px) {
   body > header {
     position: relative;
@@ -986,7 +986,7 @@ main h3 {
     flex-basis: 100%;
   }
 
-  body > header .farbschema-schalter {
+  body > header .kopf-einstellungen {
     position: absolute;
     top: 1.2rem;
     right: var(--rand);
@@ -1004,7 +1004,7 @@ main h3 {
     white-space: nowrap;
   }
 
-  body > header .farbschema-schalter {
+  body > header .kopf-einstellungen {
     order: 1;
     flex-shrink: 0;
     margin-inline-start: 1.25rem;
@@ -1021,18 +1021,69 @@ main h3 {
   }
 }
 
-/* Startseite: oben rechts in der Szene */
-.hero > .farbschema-schalter {
+/* Unterseiten: Sprachwahl und Umschalter nebeneinander */
+.kopf-einstellungen {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Startseite: Sprachwahl und Umschalter oben rechts in der Szene */
+.hero__einstellungen {
   position: absolute;
   top: clamp(1.5rem, 4.6vh, 2.875rem);
   right: clamp(1.5rem, 4.5vw, 4.5rem);
   z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero__einstellungen .farbschema-schalter,
+.hero__einstellungen .sprachwahl select {
   background-color: rgb(250 246 236 / 35%);
   color: var(--farbe-text);
 }
 
+/* Sprachwahl: native Auswahlliste im Stil des Umschalters */
+.sprachwahl[hidden] {
+  display: none;
+}
+
+.sprachwahl select {
+  height: 2.75rem;
+  padding: 0 2rem 0 1rem;
+  border: 1px solid currentColor;
+  border-radius: 1.375rem;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23808080' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  color: var(--farbe-text);
+  font: 600 0.8125rem/1 var(--schrift-text);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 180ms ease;
+}
+
+.sprachwahl select:hover {
+  background-color: rgb(127 127 127 / 15%);
+}
+
+.sprachwahl select:focus-visible {
+  outline: 3px solid var(--farbe-terrakotta);
+  outline-offset: 3px;
+}
+
+/* Bis die Übersetzung geladen ist, kein deutscher Text aufblitzen lassen */
+html.sprache-laedt body {
+  visibility: hidden;
+}
+
 @media print {
-  .farbschema-schalter {
+  .farbschema-schalter,
+  .sprachwahl {
     display: none !important;
   }
 }

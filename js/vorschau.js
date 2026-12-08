@@ -26,13 +26,17 @@
     });
   }
 
-  function oeffnen(a) {
-    letzterFokus = a;
+  function inhalteSetzen(a) {
     eyebrow.textContent = a.dataset.eyebrow || "";
     // Eigener Panel-Titel (z. B. "Ausgewählte Projekte"), sonst die Beschriftung des Segels
     titel.textContent = a.dataset.titel || a.querySelector("span").textContent;
     text.textContent = a.dataset.teaser || "";
     link.href = a.getAttribute("href");
+  }
+
+  function oeffnen(a) {
+    letzterFokus = a;
+    inhalteSetzen(a);
     aktivenLinkSetzen(a);
 
     panel.classList.add("ist-offen");
@@ -63,6 +67,11 @@
       event.preventDefault();
       oeffnen(a);
     });
+  });
+
+  // Sprachwechsel bei offenem Panel: Inhalte in der neuen Sprache neu einsetzen
+  document.addEventListener("sprachwechsel", () => {
+    if (panel.classList.contains("ist-offen") && letzterFokus) inhalteSetzen(letzterFokus);
   });
 
   schliessenBtn.addEventListener("click", schliessen);

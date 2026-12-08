@@ -31,7 +31,9 @@ Die Gestaltung ist von Tarifa inspiriert. Windsurfen und die Bewegung der Wellen
 ├── js/
 │   ├── vorschau.js     Vorschau-Panel für die Startseiten-Navigation
 │   ├── kontakt.js      Validierung des Kontaktformulars
-│   └── farbschema.js   Umschalter für helles/dunkles Farbschema
+│   ├── farbschema.js   Umschalter für helles/dunkles Farbschema
+│   ├── sprache.js      Sprachwahl und Übersetzung der Seiten
+│   └── i18n/           Übersetzungen: en.js, pl.js, es.js (Deutsch steht im HTML)
 ├── assets/
 │   └── img/
 │       ├── *.svg       Illustrationen aus dem Figma-Entwurf (Wellenszene, Windsurfer, Favicon)
@@ -91,6 +93,12 @@ Bei jedem Push auf den Branch `main` veröffentlicht ein GitHub-Actions-Workflow
   - Umsetzung über CSS-Variablen: Das dunkle Schema überschreibt nur einen Variablenblock (Seite, Text, Akzente, Karten, Panel), Komponenten bleiben unverändert
   - „Nacht in Tarifa“: Startseiten-Szene und Seitenbanner werden per `mix-blend-mode: multiply` mit Nachtblau eingefärbt, statt eigene Grafiken zu laden
   - `color-scheme: dark` färbt auch Formularfelder und Scrollleisten passend
+- **Mehrsprachigkeit** (`js/sprache.js`, `js/i18n/`): Deutsch, Englisch, Polnisch, Spanisch
+  - Auswahlliste (DE/EN/PL/ES) neben dem Farbschema-Umschalter auf jeder Seite; ohne eigene Wahl gilt die Browsersprache, sonst Deutsch; die Wahl wird in `localStorage` gespeichert
+  - Deutsch bleibt der Originaltext im HTML. Übersetzbare Elemente tragen `data-i18n` (Text), `data-i18n-html` (Text mit Auszeichnung) oder `data-i18n-attr` (z. B. `alt`, `aria-label`, `content` der Meta-Beschreibung); fehlt ein Schlüssel, bleibt der deutsche Text stehen
+  - Übersetzungen als JavaScript-Dateien statt JSON, damit die Seiten auch direkt per `file://` funktionieren; geladen wird nur die gewählte Sprache
+  - Wechsel ohne Neuladen; `lang` am `<html>`-Element wird mitgesetzt, damit Screenreader die richtige Aussprache wählen. Das Vorschau-Panel und die Meldungen des Kontaktformulars reagieren auf das Ereignis `sprachwechsel`
+  - Damit beim Laden kein deutscher Text aufblitzt, bleibt die Seite unsichtbar, bis die Übersetzung steht (höchstens 2 Sekunden)
 - Keine externen JS-Bibliotheken – reines Vanilla JavaScript
 
 **HTML- und CSS-Features**

@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Impressum der Website von Yasmina Yürük.">
-  <title>Impressum · Yasmina Yürük</title>
+  <meta name="description" data-i18n-attr="content:impressum.beschreibung" content="Impressum der Website von Yasmina Yürük.">
+  <title data-i18n="impressum.titel">Impressum · Yasmina Yürük</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/farbschema.js"></script>
+  <script src="js/sprache.js"></script>
 </head>
 <body>
-  <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+  <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
 
   <div class="seiten-banner">
     <img class="seiten-banner__bild" src="assets/img/la-pena.svg" alt="" aria-hidden="true">
@@ -23,27 +24,39 @@
   <header>
     <p><a href="index.html">Yasmina Yürük</a></p>
     <p>Product Designer</p>
-    <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
-      <span class="visually-hidden">Dunkles Farbschema</span>
-      <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-    <nav aria-label="Hauptnavigation">
+    <div class="kopf-einstellungen">
+      <div class="sprachwahl" hidden>
+        <label class="visually-hidden" for="sprachwahl" data-i18n="allgemein.sprache">Sprache</label>
+        <select id="sprachwahl">
+          <option value="de" lang="de" aria-label="Deutsch">DE</option>
+          <option value="en" lang="en" aria-label="English">EN</option>
+          <option value="pl" lang="pl" aria-label="Polski">PL</option>
+          <option value="es" lang="es" aria-label="Español">ES</option>
+        </select>
+      </div>
+
+      <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
+        <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
       <ul>
-        <li><a href="ueber-mich.html">Über mich</a></li>
-        <li><a href="projekte.html">Projekte</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="impressum.html" aria-current="page">Impressum</a></li>
+        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
+        <li><a href="projekte.html" data-i18n="allgemein.nav.projekte">Projekte</a></li>
+        <li><a href="blog.html" data-i18n="allgemein.nav.blog">Blog</a></li>
+        <li><a href="impressum.html" aria-current="page" data-i18n="allgemein.nav.impressum">Impressum</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="inhalt" tabindex="-1">
-    <h1>Impressum</h1>
+    <h1 data-i18n="impressum.h1-1">Impressum</h1>
 
     <div class="karte karte-breit">
       <section aria-labelledby="angaben-titel">
-        <h2 id="angaben-titel">Angaben gemäß § 5 DDG</h2>
+        <h2 id="angaben-titel" data-i18n="impressum.h2-2">Angaben gemäß § 5 DDG</h2>
         <address>
           Yasmina Yürük<br>
           Schrobenhausener Straße 42<br>
@@ -53,28 +66,28 @@
       </section>
 
       <section aria-labelledby="kontakt-titel">
-        <h2 id="kontakt-titel">Kontakt</h2>
-        <p>E-Mail: <a href="mailto:yasmina.yueruek@iu-study.org">yasmina.yueruek@iu-study.org</a></p>
+        <h2 id="kontakt-titel" data-i18n="impressum.h2-3">Kontakt</h2>
+        <p data-i18n-html="impressum.p-4">E-Mail: <a href="mailto:yasmina.yueruek@iu-study.org">yasmina.yueruek@iu-study.org</a></p>
       </section>
 
       <section aria-labelledby="verantwortlich-titel">
-        <h2 id="verantwortlich-titel">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-        <p>Yasmina Yürük, Anschrift wie oben</p>
+        <h2 id="verantwortlich-titel" data-i18n="impressum.h2-5">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+        <p data-i18n="impressum.p-6">Yasmina Yürük, Anschrift wie oben</p>
       </section>
 
       <section aria-labelledby="studienprojekt-titel">
-        <h2 id="studienprojekt-titel">Hinweis zum Studienprojekt</h2>
-        <p>Diese Website entsteht im Rahmen des Kurses Projekt: Web-Programmierung (DLBUXPWP01) an der IU Internationale Hochschule.</p>
+        <h2 id="studienprojekt-titel" data-i18n="impressum.h2-7">Hinweis zum Studienprojekt</h2>
+        <p data-i18n="impressum.p-8">Diese Website entsteht im Rahmen des Kurses Projekt: Web-Programmierung (DLBUXPWP01) an der IU Internationale Hochschule.</p>
       </section>
 
       <section aria-labelledby="links-titel">
-        <h2 id="links-titel">Haftung für Links</h2>
-        <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.</p>
+        <h2 id="links-titel" data-i18n="impressum.h2-9">Haftung für Links</h2>
+        <p data-i18n="impressum.p-10">Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.</p>
       </section>
 
       <section aria-labelledby="bildnachweis-titel">
-        <h2 id="bildnachweis-titel">Bildnachweis</h2>
-        <p>Alle Grafiken und Illustrationen auf dieser Website wurden selbst erstellt.</p>
+        <h2 id="bildnachweis-titel" data-i18n="impressum.h2-11">Bildnachweis</h2>
+        <p data-i18n="impressum.p-12">Alle Grafiken und Illustrationen auf dieser Website wurden selbst erstellt.</p>
       </section>
     </div>
   </main>

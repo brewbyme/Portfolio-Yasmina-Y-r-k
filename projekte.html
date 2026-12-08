@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ausgewählte Projekte von Yasmina Yürük: Produktdesign bei heliopas.ai sowie eigene Konzepte für App- und Webdesign.">
-  <title>Projekte · Yasmina Yürük</title>
+  <meta name="description" data-i18n-attr="content:projekte.beschreibung" content="Ausgewählte Projekte von Yasmina Yürük: Produktdesign bei heliopas.ai sowie eigene Konzepte für App- und Webdesign.">
+  <title data-i18n="projekte.titel">Projekte · Yasmina Yürük</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/farbschema.js"></script>
+  <script src="js/sprache.js"></script>
 </head>
 <body>
-  <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+  <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
 
   <div class="seiten-banner">
     <img class="seiten-banner__bild" src="assets/img/la-pena.svg" alt="" aria-hidden="true">
@@ -23,99 +24,111 @@
   <header>
     <p><a href="index.html">Yasmina Yürük</a></p>
     <p>Product Designer</p>
-    <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
-      <span class="visually-hidden">Dunkles Farbschema</span>
-      <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-    <nav aria-label="Hauptnavigation">
+    <div class="kopf-einstellungen">
+      <div class="sprachwahl" hidden>
+        <label class="visually-hidden" for="sprachwahl" data-i18n="allgemein.sprache">Sprache</label>
+        <select id="sprachwahl">
+          <option value="de" lang="de" aria-label="Deutsch">DE</option>
+          <option value="en" lang="en" aria-label="English">EN</option>
+          <option value="pl" lang="pl" aria-label="Polski">PL</option>
+          <option value="es" lang="es" aria-label="Español">ES</option>
+        </select>
+      </div>
+
+      <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
+        <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
       <ul>
-        <li><a href="ueber-mich.html">Über mich</a></li>
-        <li><a href="projekte.html" aria-current="page">Projekte</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
+        <li><a href="projekte.html" aria-current="page" data-i18n="allgemein.nav.projekte">Projekte</a></li>
+        <li><a href="blog.html" data-i18n="allgemein.nav.blog">Blog</a></li>
+        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="inhalt" tabindex="-1">
-    <h1>Projekte</h1>
-    <p>Eine Auswahl an Projekten aus meiner beruflichen Praxis und eigenen Konzepten – von der Problemstellung über mein Vorgehen bis zum Ergebnis.</p>
+    <h1 data-i18n="projekte.h1-1">Projekte</h1>
+    <p data-i18n="projekte.p-2">Eine Auswahl an Projekten aus meiner beruflichen Praxis und eigenen Konzepten – von der Problemstellung über mein Vorgehen bis zum Ergebnis.</p>
 
     <article class="karte karte-breit" aria-labelledby="projekt-heliopas">
-      <img class="projekt-bild projekt-bild--gross" src="assets/img/projekte/heliopas-farm.jpg" alt="Landwirt betrachtet die Farm-Management-Ansicht der heliopas.ai-App auf einem Tablet auf einem Maisfeld">
+      <img data-i18n-attr="alt:projekte.bild1" class="projekt-bild projekt-bild--gross" src="assets/img/projekte/heliopas-farm.jpg" alt="Landwirt betrachtet die Farm-Management-Ansicht der heliopas.ai-App auf einem Tablet auf einem Maisfeld">
       <p class="projekt-tag">heliopas.ai GmbH · Product Design · UX/UI · Research · Prototyping</p>
       <h2 id="projekt-heliopas">01 – Building a Farm Management Experience</h2>
       <p class="projekt-meta">Making complex agricultural workflows easier to manage.</p>
 
-      <h3>Die Herausforderung</h3>
-      <p>Landwirtschaftliche Betriebe müssen täglich zahlreiche Informationen, Ressourcen und Arbeitsabläufe koordinieren. Die Herausforderung bestand darin, das bestehende Produkt um einen ganzheitlichen Farm-Management-Bereich zu erweitern, der Landwirt:innen bei der Organisation ihres Betriebs unterstützt.</p>
-      <p>Als Nicht-Landwirtin musste ich mich zunächst intensiv in die Branche einarbeiten, die Besonderheiten des Gemüse- und Obstbaus verstehen und herausfinden, welche digitalen Lösungen im Arbeitsalltag tatsächlich einen Mehrwert schaffen.</p>
+      <h3 data-i18n="projekte.h3-3">Die Herausforderung</h3>
+      <p data-i18n="projekte.p-4">Landwirtschaftliche Betriebe müssen täglich zahlreiche Informationen, Ressourcen und Arbeitsabläufe koordinieren. Die Herausforderung bestand darin, das bestehende Produkt um einen ganzheitlichen Farm-Management-Bereich zu erweitern, der Landwirt:innen bei der Organisation ihres Betriebs unterstützt.</p>
+      <p data-i18n="projekte.p-5">Als Nicht-Landwirtin musste ich mich zunächst intensiv in die Branche einarbeiten, die Besonderheiten des Gemüse- und Obstbaus verstehen und herausfinden, welche digitalen Lösungen im Arbeitsalltag tatsächlich einen Mehrwert schaffen.</p>
 
-      <h3>Meine Rolle</h3>
-      <p>Ich übernahm die eigenständige Konzeption und Gestaltung neuer Produktfunktionen – von der Recherche über Wireframes und Prototyping bis zum User Testing. Meine Schwerpunkte:</p>
+      <h3 data-i18n="projekte.h3-6">Meine Rolle</h3>
+      <p data-i18n="projekte.p-7">Ich übernahm die eigenständige Konzeption und Gestaltung neuer Produktfunktionen – von der Recherche über Wireframes und Prototyping bis zum User Testing. Meine Schwerpunkte:</p>
       <ul>
-        <li>Research und Analyse der Nutzerbedürfnisse</li>
-        <li>Direkte Zusammenarbeit mit Kund:innen</li>
-        <li>Aufbau eines Farm-Management-Bereichs</li>
-        <li>Gestaltung von zwei Ansichten für Betriebsinformationen</li>
-        <li>Erweiterung der Auftragsarten</li>
-        <li>Konzeption und Gestaltung eines Task-Managements</li>
+        <li data-i18n="projekte.li-8">Research und Analyse der Nutzerbedürfnisse</li>
+        <li data-i18n="projekte.li-9">Direkte Zusammenarbeit mit Kund:innen</li>
+        <li data-i18n="projekte.li-10">Aufbau eines Farm-Management-Bereichs</li>
+        <li data-i18n="projekte.li-11">Gestaltung von zwei Ansichten für Betriebsinformationen</li>
+        <li data-i18n="projekte.li-12">Erweiterung der Auftragsarten</li>
+        <li data-i18n="projekte.li-13">Konzeption und Gestaltung eines Task-Managements</li>
       </ul>
 
-      <h3>Nutzerverständnis</h3>
-      <p>Um die Bedürfnisse der Landwirt:innen zu verstehen, beschäftigte ich mich mit verschiedenen Kulturarten, besuchte Fachmessen und tauschte mich intensiv mit Kund:innen aus.</p>
-      <p>In einem kontinuierlichen Austausch wurden Ideen gemeinsam diskutiert, Anforderungen hinterfragt und Funktionen weiterentwickelt. Mein Ziel war es, unterschiedliche Perspektiven zusammenzuführen und daraus sinnvolle Produktlösungen abzuleiten.</p>
+      <h3 data-i18n="projekte.h3-14">Nutzerverständnis</h3>
+      <p data-i18n="projekte.p-15">Um die Bedürfnisse der Landwirt:innen zu verstehen, beschäftigte ich mich mit verschiedenen Kulturarten, besuchte Fachmessen und tauschte mich intensiv mit Kund:innen aus.</p>
+      <p data-i18n="projekte.p-16">In einem kontinuierlichen Austausch wurden Ideen gemeinsam diskutiert, Anforderungen hinterfragt und Funktionen weiterentwickelt. Mein Ziel war es, unterschiedliche Perspektiven zusammenzuführen und daraus sinnvolle Produktlösungen abzuleiten.</p>
 
-      <h3>Die Lösung</h3>
-      <p>Ein neuer Farm-Management-Bereich mit drei zentralen Funktionsbereichen:</p>
-      <p><strong>01 – Farm Information:</strong> Zwei neue Ansichten schaffen einen strukturierten Überblick über wichtige Betriebsinformationen.</p>
-      <p><strong>02 – Order Management:</strong> Zusätzliche Auftragsarten bilden unterschiedliche landwirtschaftliche Tätigkeiten und Anforderungen ab.</p>
-      <p><strong>03 – Task Management:</strong> Eine neue Möglichkeit, Aufgaben zu erstellen, zuzuweisen, zu delegieren und anhand von Fristen und Prioritäten zu organisieren.</p>
-      <p>Die Funktionen wurden von mir eigenständig konzipiert, gestaltet und gemeinsam mit Kund:innen getestet und weiterentwickelt.</p>
+      <h3 data-i18n="projekte.h3-17">Die Lösung</h3>
+      <p data-i18n="projekte.p-18">Ein neuer Farm-Management-Bereich mit drei zentralen Funktionsbereichen:</p>
+      <p data-i18n-html="projekte.p-19"><strong>01 – Farm Information:</strong> Zwei neue Ansichten schaffen einen strukturierten Überblick über wichtige Betriebsinformationen.</p>
+      <p data-i18n-html="projekte.p-20"><strong>02 – Order Management:</strong> Zusätzliche Auftragsarten bilden unterschiedliche landwirtschaftliche Tätigkeiten und Anforderungen ab.</p>
+      <p data-i18n-html="projekte.p-21"><strong>03 – Task Management:</strong> Eine neue Möglichkeit, Aufgaben zu erstellen, zuzuweisen, zu delegieren und anhand von Fristen und Prioritäten zu organisieren.</p>
+      <p data-i18n="projekte.p-22">Die Funktionen wurden von mir eigenständig konzipiert, gestaltet und gemeinsam mit Kund:innen getestet und weiterentwickelt.</p>
 
-      <h3>Das Ergebnis</h3>
-      <p>Das Produkt wurde um einen umfassenden Farm-Management-Bereich erweitert, der betriebliche Informationen, Aufträge und Aufgaben miteinander verbindet. Dadurch erhalten Landwirt:innen bessere Möglichkeiten, ihre Arbeitsabläufe zu organisieren, Aufgaben zu koordinieren und den Überblick über ihren Betrieb zu behalten.</p>
+      <h3 data-i18n="projekte.h3-23">Das Ergebnis</h3>
+      <p data-i18n="projekte.p-24">Das Produkt wurde um einen umfassenden Farm-Management-Bereich erweitert, der betriebliche Informationen, Aufträge und Aufgaben miteinander verbindet. Dadurch erhalten Landwirt:innen bessere Möglichkeiten, ihre Arbeitsabläufe zu organisieren, Aufgaben zu koordinieren und den Überblick über ihren Betrieb zu behalten.</p>
 
-      <h3>Was ich gelernt habe</h3>
-      <p>Das Projekt hat mir gezeigt, wie wichtig es ist, sich in neue Fachgebiete einzuarbeiten, unterschiedliche Perspektiven zu verstehen und komplexe Anforderungen in intuitive Produktlösungen zu übersetzen.</p>
-      <p>Besonders wertvoll war die enge Zusammenarbeit mit den Kund:innen. Sie hat meinen Anspruch bestärkt, Produkte nicht nur für Menschen, sondern gemeinsam mit ihnen zu gestalten.</p>
+      <h3 data-i18n="projekte.h3-25">Was ich gelernt habe</h3>
+      <p data-i18n="projekte.p-26">Das Projekt hat mir gezeigt, wie wichtig es ist, sich in neue Fachgebiete einzuarbeiten, unterschiedliche Perspektiven zu verstehen und komplexe Anforderungen in intuitive Produktlösungen zu übersetzen.</p>
+      <p data-i18n="projekte.p-27">Besonders wertvoll war die enge Zusammenarbeit mit den Kund:innen. Sie hat meinen Anspruch bestärkt, Produkte nicht nur für Menschen, sondern gemeinsam mit ihnen zu gestalten.</p>
     </article>
 
     <div class="karten-grid">
       <article aria-labelledby="projekt-local">
         <div class="projekt-bild-paar">
-          <img class="projekt-bild" src="assets/img/projekte/the-local-feed.jpg" alt="Social-Feed der App „The Local“ mit einem Beitrag eines Cafés aus der Nachbarschaft">
-          <img class="projekt-bild" src="assets/img/projekte/the-local-map.jpg" alt="Kartenansicht der App „The Local“ mit Orten in der Nachbarschaft">
+          <img data-i18n-attr="alt:projekte.bild2" class="projekt-bild" src="assets/img/projekte/the-local-feed.jpg" alt="Social-Feed der App „The Local“ mit einem Beitrag eines Cafés aus der Nachbarschaft">
+          <img data-i18n-attr="alt:projekte.bild3" class="projekt-bild" src="assets/img/projekte/the-local-map.jpg" alt="Kartenansicht der App „The Local“ mit Orten in der Nachbarschaft">
         </div>
         <p class="projekt-tag">Personal Concept · Mobile App · UX/UI Design · Figma</p>
         <h2 id="projekt-local">02 – The Local</h2>
         <p class="projekt-meta">Discover your neighbourhood. Connect with your community.</p>
-        <p>The Local ist ein Konzept für eine lokale Community- und Discovery-App, die Menschen dabei unterstützt, ihre Nachbarschaft neu zu entdecken und sich mit ihrem Umfeld zu verbinden.</p>
-        <p>Im Mittelpunkt steht die Verbindung aus lokalen Empfehlungen, Community-Inhalten und einer interaktiven Kartenansicht. Nutzer:innen können interessante Orte entdecken, Beiträge aus ihrer Umgebung ansehen und lokale Lieblingsorte mit anderen teilen.</p>
-        <p>Bei der Gestaltung lag mein Fokus auf einer intuitiven Navigation und der Verbindung von Social Feed und standortbasierter Entdeckung. Das Interface soll dazu einladen, die eigene Umgebung bewusster wahrzunehmen und neue Orte kennenzulernen.</p>
+        <p data-i18n="projekte.p-28">The Local ist ein Konzept für eine lokale Community- und Discovery-App, die Menschen dabei unterstützt, ihre Nachbarschaft neu zu entdecken und sich mit ihrem Umfeld zu verbinden.</p>
+        <p data-i18n="projekte.p-29">Im Mittelpunkt steht die Verbindung aus lokalen Empfehlungen, Community-Inhalten und einer interaktiven Kartenansicht. Nutzer:innen können interessante Orte entdecken, Beiträge aus ihrer Umgebung ansehen und lokale Lieblingsorte mit anderen teilen.</p>
+        <p data-i18n="projekte.p-30">Bei der Gestaltung lag mein Fokus auf einer intuitiven Navigation und der Verbindung von Social Feed und standortbasierter Entdeckung. Das Interface soll dazu einladen, die eigene Umgebung bewusster wahrzunehmen und neue Orte kennenzulernen.</p>
         <p class="projekt-fokus">Design Focus: Local Discovery · Community · Navigation · Mobile UX</p>
       </article>
 
       <article aria-labelledby="projekt-coffee">
-        <img class="projekt-bild" src="assets/img/projekte/coffee-time.jpg" alt="Landingpage des Café-Konzepts „Coffee Time“ mit der Headline „Discover Art of Perfect Coffee“">
+        <img data-i18n-attr="alt:projekte.bild4" class="projekt-bild" src="assets/img/projekte/coffee-time.jpg" alt="Landingpage des Café-Konzepts „Coffee Time“ mit der Headline „Discover Art of Perfect Coffee“">
         <p class="projekt-tag">Personal Concept · Web Design · UI Design · Figma</p>
         <h2 id="projekt-coffee">03 – Coffee Time</h2>
         <p class="projekt-meta">Discover the art of perfect coffee.</p>
-        <p>Coffee Time ist ein Website-Konzept für ein Café mit einer klaren visuellen Identität und einem modernen digitalen Auftritt.</p>
-        <p>Ziel war es, die Atmosphäre und Leidenschaft rund um Kaffee in ein digitales Erlebnis zu übersetzen. Dafür habe ich mit einer warmen Farbpalette, ausdrucksstarker Typografie und einer starken Bildsprache gearbeitet.</p>
-        <p>Die Landingpage verbindet eine emotionale Markenpräsentation mit einer übersichtlichen Navigation und klaren Handlungsaufforderungen. So entsteht ein Auftritt, der nicht nur informiert, sondern Lust darauf macht, das Café zu entdecken.</p>
+        <p data-i18n="projekte.p-31">Coffee Time ist ein Website-Konzept für ein Café mit einer klaren visuellen Identität und einem modernen digitalen Auftritt.</p>
+        <p data-i18n="projekte.p-32">Ziel war es, die Atmosphäre und Leidenschaft rund um Kaffee in ein digitales Erlebnis zu übersetzen. Dafür habe ich mit einer warmen Farbpalette, ausdrucksstarker Typografie und einer starken Bildsprache gearbeitet.</p>
+        <p data-i18n="projekte.p-33">Die Landingpage verbindet eine emotionale Markenpräsentation mit einer übersichtlichen Navigation und klaren Handlungsaufforderungen. So entsteht ein Auftritt, der nicht nur informiert, sondern Lust darauf macht, das Café zu entdecken.</p>
         <p class="projekt-fokus">Design Focus: Visual Identity · Landing Page · Typography · UI Design</p>
       </article>
 
       <article aria-labelledby="projekt-challenges">
-        <img class="projekt-bild" src="assets/img/projekte/daily-challenges.jpg" alt="Startbildschirm der App „Daily Challenges“ mit aktiven Lese-, Coding- und Figma-Challenges">
+        <img data-i18n-attr="alt:projekte.bild5" class="projekt-bild" src="assets/img/projekte/daily-challenges.jpg" alt="Startbildschirm der App „Daily Challenges“ mit aktiven Lese-, Coding- und Figma-Challenges">
         <p class="projekt-tag">Personal Concept · Mobile App · UI Design · Figma</p>
         <h2 id="projekt-challenges">04 – Daily Challenges</h2>
         <p class="projekt-meta">Small steps. Meaningful progress.</p>
-        <p>Daily Challenges ist ein Konzept für eine App, die Menschen dabei unterstützt, persönliche Ziele zu verfolgen und neue Routinen aufzubauen.</p>
-        <p>Die Idee basiert auf gemeinsamen und individuellen Challenges, bei denen Fortschritte sichtbar werden und Motivation durch kleine tägliche Schritte entsteht.</p>
-        <p>Bei der Gestaltung lag mein Fokus auf einer klaren visuellen Hierarchie, einer motivierenden Fortschrittsdarstellung und einer ruhigen, natürlichen Designsprache. Transparente Oberflächen, sanfte Grüntöne und übersichtliche Fortschrittsanzeigen schaffen ein zusammenhängendes Nutzererlebnis.</p>
+        <p data-i18n="projekte.p-34">Daily Challenges ist ein Konzept für eine App, die Menschen dabei unterstützt, persönliche Ziele zu verfolgen und neue Routinen aufzubauen.</p>
+        <p data-i18n="projekte.p-35">Die Idee basiert auf gemeinsamen und individuellen Challenges, bei denen Fortschritte sichtbar werden und Motivation durch kleine tägliche Schritte entsteht.</p>
+        <p data-i18n="projekte.p-36">Bei der Gestaltung lag mein Fokus auf einer klaren visuellen Hierarchie, einer motivierenden Fortschrittsdarstellung und einer ruhigen, natürlichen Designsprache. Transparente Oberflächen, sanfte Grüntöne und übersichtliche Fortschrittsanzeigen schaffen ein zusammenhängendes Nutzererlebnis.</p>
         <p class="projekt-fokus">Design Focus: Habit Building · Motivation · Progress Tracking · Mobile UI</p>
       </article>
     </div>
@@ -123,7 +136,7 @@
 
   <footer>
     <p>Tarifa · 36.0° N</p>
-    <p><a href="impressum.html">Impressum</a></p>
+    <p><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></p>
     <p><small>© 2026 Yasmina Yürük</small></p>
   </footer>
 </body>

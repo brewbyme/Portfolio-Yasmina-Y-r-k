@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio von Yasmina Yürük, Product Owner und Senior Designerin. Projekte, Blog und Einblicke in Produktdesign.">
+  <meta name="description" data-i18n-attr="content:start.beschreibung" content="Portfolio von Yasmina Yürük, Product Owner und Senior Designerin. Projekte, Blog und Einblicke in Produktdesign.">
   <title>Yasmina Yürük · Product Designer</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,9 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/farbschema.js"></script>
+  <script src="js/sprache.js"></script>
 </head>
 <body>
-  <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+  <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
 
   <div class="hero">
     <img class="hero__szene" src="assets/img/la-pena.svg" alt="" aria-hidden="true" width="1600" height="1000">
@@ -23,73 +24,89 @@
       <p>Product Designer</p>
     </header>
 
-    <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
-      <span class="visually-hidden">Dunkles Farbschema</span>
-      <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
+    <div class="hero__einstellungen">
+      <div class="sprachwahl" hidden>
+        <label class="visually-hidden" for="sprachwahl" data-i18n="allgemein.sprache">Sprache</label>
+        <select id="sprachwahl">
+          <option value="de" lang="de" aria-label="Deutsch">DE</option>
+          <option value="en" lang="en" aria-label="English">EN</option>
+          <option value="pl" lang="pl" aria-label="Polski">PL</option>
+          <option value="es" lang="es" aria-label="Español">ES</option>
+        </select>
+      </div>
+
+      <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
+        <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
 
     <main id="inhalt" tabindex="-1">
-      <nav class="hero__nav" aria-label="Hauptnavigation">
+      <nav class="hero__nav" aria-label="Hauptnavigation" data-i18n-attr="aria-label:start.nav">
         <ul>
           <li class="segel segel--ueber-mich">
             <a href="ueber-mich.html"
+               data-i18n-attr="data-eyebrow:start.ueber.eyebrow, data-titel:start.ueber.titel, data-teaser:start.ueber.teaser"
                data-eyebrow="Product Designer"
                data-titel="Über mich"
                data-teaser="Ich gestalte digitale Produkte an der Schnittstelle von Technologie, Daten und Nutzererlebnis. Dabei mache ich komplexe Zusammenhänge verständlich und entwickle Lösungen, die Menschen wirklich weiterbringen.
 Mit einem Hintergrund in Geoinformation und Medieninformatik verbinde ich analytisches Denken mit nutzerzentriertem Product Design.">
               <img src="assets/img/windsurfer-sand.svg" alt="" width="68" height="84">
-              <span>Über mich</span>
+              <span data-i18n="start.ueber.label">Über mich</span>
             </a>
           </li>
           <li class="segel segel--projekte">
             <a href="projekte.html"
+               data-i18n-attr="data-eyebrow:start.projekte.eyebrow, data-titel:start.projekte.titel, data-teaser:start.projekte.teaser"
                data-eyebrow="Projekte"
                data-titel="Ausgewählte Projekte"
                data-teaser="Eine Auswahl an Produktstrategien, Interfaces und digitalen Erlebnissen – von der ersten Frage bis zum fertigen Produkt.">
               <img src="assets/img/windsurfer-petrol.svg" alt="" width="81" height="100">
-              <span>Projekte</span>
+              <span data-i18n="start.projekte.label">Projekte</span>
             </a>
           </li>
           <li class="segel segel--blog">
             <a href="blog.html"
+               data-i18n-attr="data-eyebrow:start.blog.eyebrow, data-titel:start.blog.titel, data-teaser:start.blog.teaser"
                data-eyebrow="Blog"
                data-titel="Notizen von der Küste"
                data-teaser="Über gutes Produktdesign, kreative Prozesse und die kleinen Beobachtungen, aus denen bessere Ideen entstehen.">
               <img src="assets/img/windsurfer-terrakotta.svg" alt="" width="139" height="172">
-              <span>Blog</span>
+              <span data-i18n="start.blog.label">Blog</span>
             </a>
           </li>
           <li class="segel segel--impressum">
             <a href="impressum.html"
+               data-i18n-attr="data-eyebrow:start.impressum.eyebrow, data-titel:start.impressum.titel, data-teaser:start.impressum.teaser"
                data-eyebrow="Kontakt &amp; Rechtliches"
                data-titel="Impressum"
                data-teaser="Angaben zur Verantwortlichen dieser Website sowie Kontaktmöglichkeiten auf einen Blick.">
               <img src="assets/img/windsurfer-creme.svg" alt="" width="165" height="204">
-              <span>Impressum</span>
+              <span data-i18n="start.impressum.label">Impressum</span>
             </a>
           </li>
         </ul>
       </nav>
 
       <section class="hero__intro" aria-labelledby="intro-titel">
-        <h2 id="intro-titel">Produktdesign zwischen zwei Küsten.</h2>
-        <p>Digitale Produkte, die sich so selbstverständlich anfühlen wie Wind, der von Levante auf Poniente dreht.</p>
+        <h2 id="intro-titel" data-i18n="start.intro.titel">Produktdesign zwischen zwei Küsten.</h2>
+        <p data-i18n="start.intro.text">Digitale Produkte, die sich so selbstverständlich anfühlen wie Wind, der von Levante auf Poniente dreht.</p>
       </section>
 
       <p class="hero__koordinaten">Tarifa · 36.0° N</p>
     </main>
 
     <aside id="vorschau" class="vorschau-panel" aria-hidden="true" aria-labelledby="vorschau-titel" inert>
-      <button type="button" class="vorschau-schliessen" aria-label="Vorschau schließen">
+      <button type="button" class="vorschau-schliessen" aria-label="Vorschau schließen" data-i18n-attr="aria-label:start.vorschau.schliessen">
         <span aria-hidden="true">×</span>
       </button>
       <p class="vorschau-eyebrow"></p>
       <h2 id="vorschau-titel" class="vorschau-titel"></h2>
       <p class="vorschau-text"></p>
       <div class="vorschau-aktionen">
-        <a class="vorschau-link" href="ueber-mich.html#kontakt">Kontakt aufnehmen</a>
-        <a class="vorschau-link vorschau-link--mehr" href="#">Mehr anzeigen <span aria-hidden="true">→</span></a>
+        <a class="vorschau-link" href="ueber-mich.html#kontakt" data-i18n="start.vorschau.kontakt">Kontakt aufnehmen</a>
+        <a class="vorschau-link vorschau-link--mehr" href="#" data-i18n-html="start.vorschau.mehr">Mehr anzeigen <span aria-hidden="true">→</span></a>
       </div>
     </aside>
     <div id="vorschau-overlay" class="vorschau-overlay" hidden></div>

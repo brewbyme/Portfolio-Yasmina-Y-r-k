@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Notizen von der Küste: Ideen, Beobachtungen und Learnings von Yasmina Yürük rund um Produktdesign, Technologie und Barrierefreiheit.">
-  <title>Notizen von der Küste · Yasmina Yürük</title>
+  <meta name="description" data-i18n-attr="content:blog.beschreibung" content="Notizen von der Küste: Ideen, Beobachtungen und Learnings von Yasmina Yürük rund um Produktdesign, Technologie und Barrierefreiheit.">
+  <title data-i18n="blog.titel">Notizen von der Küste · Yasmina Yürük</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/farbschema.js"></script>
+  <script src="js/sprache.js"></script>
 </head>
 <body>
-  <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+  <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
 
   <div class="seiten-banner">
     <img class="seiten-banner__bild" src="assets/img/la-pena.svg" alt="" aria-hidden="true">
@@ -23,86 +24,98 @@
   <header>
     <p><a href="index.html">Yasmina Yürük</a></p>
     <p>Product Designer</p>
-    <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
-      <span class="visually-hidden">Dunkles Farbschema</span>
-      <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-    <nav aria-label="Hauptnavigation">
+    <div class="kopf-einstellungen">
+      <div class="sprachwahl" hidden>
+        <label class="visually-hidden" for="sprachwahl" data-i18n="allgemein.sprache">Sprache</label>
+        <select id="sprachwahl">
+          <option value="de" lang="de" aria-label="Deutsch">DE</option>
+          <option value="en" lang="en" aria-label="English">EN</option>
+          <option value="pl" lang="pl" aria-label="Polski">PL</option>
+          <option value="es" lang="es" aria-label="Español">ES</option>
+        </select>
+      </div>
+
+      <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
+        <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
       <ul>
-        <li><a href="ueber-mich.html">Über mich</a></li>
-        <li><a href="projekte.html">Projekte</a></li>
-        <li><a href="blog.html" aria-current="page">Blog</a></li>
-        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
+        <li><a href="projekte.html" data-i18n="allgemein.nav.projekte">Projekte</a></li>
+        <li><a href="blog.html" aria-current="page" data-i18n="allgemein.nav.blog">Blog</a></li>
+        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="inhalt" tabindex="-1">
-    <h1>Notizen von der Küste</h1>
-    <p>Ideen, Beobachtungen und Learnings rund um Produktdesign, Technologie und alles, was mich darüber hinaus inspiriert. Mal aus meinem Arbeitsalltag, mal aus dem Leben abseits des Bildschirms.</p>
+    <h1 data-i18n="blog.h1-1">Notizen von der Küste</h1>
+    <p data-i18n="blog.p-2">Ideen, Beobachtungen und Learnings rund um Produktdesign, Technologie und alles, was mich darüber hinaus inspiriert. Mal aus meinem Arbeitsalltag, mal aus dem Leben abseits des Bildschirms.</p>
 
     <div class="karten-grid karten-grid--blog">
     <article aria-labelledby="beitrag-windsurfen">
       <header>
-        <h2 id="beitrag-windsurfen">01 – Was Windsurfen mich über Produktdesign gelehrt hat</h2>
-        <p class="beitrag-untertitel">Die Balance zwischen Planung, Anpassung und Loslassen finden.</p>
-        <p>Veröffentlicht am <time datetime="2026-09-05">5. September 2026</time></p>
+        <h2 id="beitrag-windsurfen" data-i18n="blog.h2-3">01 – Was Windsurfen mich über Produktdesign gelehrt hat</h2>
+        <p class="beitrag-untertitel" data-i18n="blog.p-4">Die Balance zwischen Planung, Anpassung und Loslassen finden.</p>
+        <p data-i18n-html="blog.p-5">Veröffentlicht am <time datetime="2026-09-05">5. September 2026</time></p>
       </header>
-      <p>Beim Windsurfen in Tarifa habe ich gelernt: Man kann sich noch so gut vorbereiten – den Wind kann man nicht kontrollieren. Bedingungen ändern sich, Pläne verschieben sich und manchmal muss man spontan die Richtung anpassen.</p>
-      <p>Im Produktdesign sehe ich das ganz ähnlich. Gute Lösungen entstehen selten, indem man einen festen Plan einfach abarbeitet. Sie entwickeln sich durch Beobachtung, Ausprobieren und Feedback. Man braucht eine klare Richtung, aber auch die Flexibilität, auf Veränderungen zu reagieren.</p>
-      <p>Für mich entsteht gutes Design genau dazwischen: zwischen Vorbereitung und Improvisation.</p>
+      <p data-i18n="blog.p-6">Beim Windsurfen in Tarifa habe ich gelernt: Man kann sich noch so gut vorbereiten – den Wind kann man nicht kontrollieren. Bedingungen ändern sich, Pläne verschieben sich und manchmal muss man spontan die Richtung anpassen.</p>
+      <p data-i18n="blog.p-7">Im Produktdesign sehe ich das ganz ähnlich. Gute Lösungen entstehen selten, indem man einen festen Plan einfach abarbeitet. Sie entwickeln sich durch Beobachtung, Ausprobieren und Feedback. Man braucht eine klare Richtung, aber auch die Flexibilität, auf Veränderungen zu reagieren.</p>
+      <p data-i18n="blog.p-8">Für mich entsteht gutes Design genau dazwischen: zwischen Vorbereitung und Improvisation.</p>
     </article>
 
     <article aria-labelledby="beitrag-rollen">
       <header>
-        <h2 id="beitrag-rollen">02 – Produktdesignerin und Product Owner zugleich</h2>
-        <p class="beitrag-untertitel">Warum beide Perspektiven einen Unterschied machen.</p>
-        <p>Veröffentlicht am <time datetime="2026-09-12">12. September 2026</time></p>
+        <h2 id="beitrag-rollen" data-i18n="blog.h2-9">02 – Produktdesignerin und Product Owner zugleich</h2>
+        <p class="beitrag-untertitel" data-i18n="blog.p-10">Warum beide Perspektiven einen Unterschied machen.</p>
+        <p data-i18n-html="blog.p-11">Veröffentlicht am <time datetime="2026-09-12">12. September 2026</time></p>
       </header>
-      <p>Die Verbindung von Product Design und Product Ownership hat meine Sicht auf Produktentwicklung geprägt.</p>
-      <p>Design bedeutet für mich, Menschen zu verstehen und sinnvolle Nutzererlebnisse zu gestalten. Product Ownership bringt eine weitere Perspektive hinzu: Prioritäten, Anforderungen, technische Möglichkeiten und Unternehmensziele.</p>
-      <p>Beide Perspektiven zusammenzubringen hilft mir, das große Ganze im Blick zu behalten. Es geht nicht nur darum, wie etwas funktionieren soll, sondern auch darum, warum es wichtig ist und welchen Mehrwert es schafft. Ich glaube, die besten Produktentscheidungen entstehen, wenn diese Perspektiven von Anfang an zusammenspielen.</p>
+      <p data-i18n="blog.p-12">Die Verbindung von Product Design und Product Ownership hat meine Sicht auf Produktentwicklung geprägt.</p>
+      <p data-i18n="blog.p-13">Design bedeutet für mich, Menschen zu verstehen und sinnvolle Nutzererlebnisse zu gestalten. Product Ownership bringt eine weitere Perspektive hinzu: Prioritäten, Anforderungen, technische Möglichkeiten und Unternehmensziele.</p>
+      <p data-i18n="blog.p-14">Beide Perspektiven zusammenzubringen hilft mir, das große Ganze im Blick zu behalten. Es geht nicht nur darum, wie etwas funktionieren soll, sondern auch darum, warum es wichtig ist und welchen Mehrwert es schafft. Ich glaube, die besten Produktentscheidungen entstehen, wenn diese Perspektiven von Anfang an zusammenspielen.</p>
     </article>
 
     <article aria-labelledby="beitrag-barrierefreiheit">
       <header>
-        <h2 id="beitrag-barrierefreiheit">03 – Barrierefreiheit beginnt vor dem ersten Design</h2>
-        <p class="beitrag-untertitel">Warum inklusives Design von Anfang an mitgedacht werden sollte.</p>
-        <p>Veröffentlicht am <time datetime="2026-09-19">19. September 2026</time></p>
+        <h2 id="beitrag-barrierefreiheit" data-i18n="blog.h2-15">03 – Barrierefreiheit beginnt vor dem ersten Design</h2>
+        <p class="beitrag-untertitel" data-i18n="blog.p-16">Warum inklusives Design von Anfang an mitgedacht werden sollte.</p>
+        <p data-i18n-html="blog.p-17">Veröffentlicht am <time datetime="2026-09-19">19. September 2026</time></p>
       </header>
-      <p>Barrierefreiheit wird oft erst kurz vor dem Release als abschließende Checkliste betrachtet. Dabei sind zu diesem Zeitpunkt viele wichtige Designentscheidungen längst getroffen.</p>
-      <p>Wie wir Informationen strukturieren, Farben einsetzen, Interaktionen gestalten und Rückmeldungen vermitteln, beeinflusst maßgeblich, wie zugänglich ein Produkt ist.</p>
-      <p>Wer Barrierefreiheit von Anfang an mitdenkt, stellt bessere Fragen und entwickelt häufig klarere Lösungen für alle. Für mich ist sie kein zusätzliches Feature, sondern ein selbstverständlicher Teil guten Produktdesigns.</p>
+      <p data-i18n="blog.p-18">Barrierefreiheit wird oft erst kurz vor dem Release als abschließende Checkliste betrachtet. Dabei sind zu diesem Zeitpunkt viele wichtige Designentscheidungen längst getroffen.</p>
+      <p data-i18n="blog.p-19">Wie wir Informationen strukturieren, Farben einsetzen, Interaktionen gestalten und Rückmeldungen vermitteln, beeinflusst maßgeblich, wie zugänglich ein Produkt ist.</p>
+      <p data-i18n="blog.p-20">Wer Barrierefreiheit von Anfang an mitdenkt, stellt bessere Fragen und entwickelt häufig klarere Lösungen für alle. Für mich ist sie kein zusätzliches Feature, sondern ein selbstverständlicher Teil guten Produktdesigns.</p>
     </article>
 
     <article aria-labelledby="beitrag-neugier">
       <header>
-        <h2 id="beitrag-neugier">04 – Für Menschen außerhalb der eigenen Erfahrungswelt gestalten</h2>
-        <p class="beitrag-untertitel">Warum Neugier beim Design komplexer Produkte so wichtig ist.</p>
-        <p>Veröffentlicht am <time datetime="2026-09-26">26. September 2026</time></p>
+        <h2 id="beitrag-neugier" data-i18n="blog.h2-21">04 – Für Menschen außerhalb der eigenen Erfahrungswelt gestalten</h2>
+        <p class="beitrag-untertitel" data-i18n="blog.p-22">Warum Neugier beim Design komplexer Produkte so wichtig ist.</p>
+        <p data-i18n-html="blog.p-23">Veröffentlicht am <time datetime="2026-09-26">26. September 2026</time></p>
       </header>
-      <p>Wenn man für eine Branche gestaltet, die man selbst kaum kennt, können eigene Annahmen schnell zum Hindernis werden.</p>
-      <p>Bei der Arbeit an einem Produkt für die Landwirtschaft musste ich meine eigene Perspektive verlassen. Ich habe mich mit verschiedenen Kulturarten beschäftigt, Arbeitsabläufe kennengelernt und intensiv mit den Menschen gesprochen, die das Produkt tatsächlich nutzen.</p>
-      <p>Dabei wurde mir wieder bewusst: Gutes Design beginnt nicht mit Bildschirmen oder Funktionen. Es beginnt mit Neugier, mit Fragen und mit der Bereitschaft, von anderen zu lernen.</p>
+      <p data-i18n="blog.p-24">Wenn man für eine Branche gestaltet, die man selbst kaum kennt, können eigene Annahmen schnell zum Hindernis werden.</p>
+      <p data-i18n="blog.p-25">Bei der Arbeit an einem Produkt für die Landwirtschaft musste ich meine eigene Perspektive verlassen. Ich habe mich mit verschiedenen Kulturarten beschäftigt, Arbeitsabläufe kennengelernt und intensiv mit den Menschen gesprochen, die das Produkt tatsächlich nutzen.</p>
+      <p data-i18n="blog.p-26">Dabei wurde mir wieder bewusst: Gutes Design beginnt nicht mit Bildschirmen oder Funktionen. Es beginnt mit Neugier, mit Fragen und mit der Bereitschaft, von anderen zu lernen.</p>
     </article>
 
     <article aria-labelledby="beitrag-daten">
       <header>
-        <h2 id="beitrag-daten">05 – Komplexe Daten verständlich gestalten</h2>
-        <p class="beitrag-untertitel">Informationen so aufbereiten, dass Menschen sie wirklich nutzen können.</p>
-        <p>Veröffentlicht am <time datetime="2026-10-03">3. Oktober 2026</time></p>
+        <h2 id="beitrag-daten" data-i18n="blog.h2-27">05 – Komplexe Daten verständlich gestalten</h2>
+        <p class="beitrag-untertitel" data-i18n="blog.p-28">Informationen so aufbereiten, dass Menschen sie wirklich nutzen können.</p>
+        <p data-i18n-html="blog.p-29">Veröffentlicht am <time datetime="2026-10-03">3. Oktober 2026</time></p>
       </header>
-      <p>Daten können unglaublich wertvoll sein – aber nur, wenn Menschen verstehen, was sie bedeuten und was sie damit anfangen können.</p>
-      <p>Eine der spannendsten Herausforderungen im Produktdesign ist für mich, komplexe Informationen in verständliche und hilfreiche Nutzererlebnisse zu übersetzen. Dafür braucht es eine passende Struktur, weniger unnötige Komplexität und den richtigen Kontext.</p>
-      <p>Das Ziel ist nicht, möglichst viele Daten darzustellen. Es geht darum, Menschen dabei zu helfen, auf einer guten Informationsbasis Entscheidungen zu treffen.</p>
+      <p data-i18n="blog.p-30">Daten können unglaublich wertvoll sein – aber nur, wenn Menschen verstehen, was sie bedeuten und was sie damit anfangen können.</p>
+      <p data-i18n="blog.p-31">Eine der spannendsten Herausforderungen im Produktdesign ist für mich, komplexe Informationen in verständliche und hilfreiche Nutzererlebnisse zu übersetzen. Dafür braucht es eine passende Struktur, weniger unnötige Komplexität und den richtigen Kontext.</p>
+      <p data-i18n="blog.p-32">Das Ziel ist nicht, möglichst viele Daten darzustellen. Es geht darum, Menschen dabei zu helfen, auf einer guten Informationsbasis Entscheidungen zu treffen.</p>
     </article>
     </div>
   </main>
 
   <footer>
     <p>Tarifa · 36.0° N</p>
-    <p><a href="impressum.html">Impressum</a></p>
+    <p><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></p>
     <p><small>© 2026 Yasmina Yürük</small></p>
   </footer>
 </body>

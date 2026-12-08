@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Über Yasmina Yürük: Produktdesignerin mit Hintergrund in Geoinformation und Medieninformatik und einer besonderen Verbindung zu Tarifa.">
-  <title>Über mich · Yasmina Yürük</title>
+  <meta name="description" data-i18n-attr="content:ueber.beschreibung" content="Über Yasmina Yürük: Produktdesignerin mit Hintergrund in Geoinformation und Medieninformatik und einer besonderen Verbindung zu Tarifa.">
+  <title data-i18n="ueber.titel">Über mich · Yasmina Yürük</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/farbschema.js"></script>
+  <script src="js/sprache.js"></script>
 </head>
 <body>
-  <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+  <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
 
   <div class="seiten-banner">
     <img class="seiten-banner__bild" src="assets/img/la-pena.svg" alt="" aria-hidden="true">
@@ -23,33 +24,45 @@
   <header>
     <p><a href="index.html">Yasmina Yürük</a></p>
     <p>Product Designer</p>
-    <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
-      <span class="visually-hidden">Dunkles Farbschema</span>
-      <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-    <nav aria-label="Hauptnavigation">
+    <div class="kopf-einstellungen">
+      <div class="sprachwahl" hidden>
+        <label class="visually-hidden" for="sprachwahl" data-i18n="allgemein.sprache">Sprache</label>
+        <select id="sprachwahl">
+          <option value="de" lang="de" aria-label="Deutsch">DE</option>
+          <option value="en" lang="en" aria-label="English">EN</option>
+          <option value="pl" lang="pl" aria-label="Polski">PL</option>
+          <option value="es" lang="es" aria-label="Español">ES</option>
+        </select>
+      </div>
+
+      <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
+        <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
       <ul>
-        <li><a href="ueber-mich.html" aria-current="page">Über mich</a></li>
-        <li><a href="projekte.html">Projekte</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="ueber-mich.html" aria-current="page" data-i18n="allgemein.nav.ueber">Über mich</a></li>
+        <li><a href="projekte.html" data-i18n="allgemein.nav.projekte">Projekte</a></li>
+        <li><a href="blog.html" data-i18n="allgemein.nav.blog">Blog</a></li>
+        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="inhalt" tabindex="-1">
-    <h1>Über mich</h1>
+    <h1 data-i18n="ueber.h1-1">Über mich</h1>
 
     <div class="karten-grid karten-grid--zwei">
       <div class="karte karte-foto">
         <div class="werkzeuge-foto">
-          <img src="assets/img/yasmina-foto.jpg" alt="Porträtfoto von Yasmina Yürük" width="600" height="600">
+          <img data-i18n-attr="alt:ueber.bild1" src="assets/img/yasmina-foto.jpg" alt="Porträtfoto von Yasmina Yürük" width="600" height="600">
         </div>
       </div>
 
       <section class="karte" aria-labelledby="apps-titel">
-        <h2 id="apps-titel">Apps die ich benutze</h2>
+        <h2 id="apps-titel" data-i18n="ueber.h2-2">Apps die ich benutze</h2>
         <ul class="werkzeuge-liste">
           <li><span class="werkzeug-icon" aria-hidden="true">Fi</span><span>Figma</span></li>
           <li><span class="werkzeug-icon" aria-hidden="true">Bl</span><span>Blender</span></li>
@@ -63,77 +76,77 @@
     </div>
 
     <section class="karte karte-breit" aria-labelledby="arbeitsweise-titel">
-      <h2 id="arbeitsweise-titel">Wie ich arbeite</h2>
-      <p class="lead">Ich mache komplexe Zusammenhänge verständlich und entwickle daraus digitale Produkte, die Menschen wirklich weiterbringen.</p>
-      <p>Karten haben mir schon früh gezeigt, wie die Welt funktioniert. Sie haben meine Neugier für Zusammenhänge, räumliches Denken und unterschiedliche Perspektiven geprägt. Heute bringe ich diese Perspektive in meine Arbeit als Product Designerin ein.</p>
-      <p>Mit meinem Hintergrund in Geoinformation und Medieninformatik verbinde ich Daten, Technologie und Nutzerbedürfnisse. Bei heliopas.ai gestalte ich digitale Produkte, die komplexe Umwelt- und Geodaten in intuitive Werkzeuge übersetzen. Dabei übernehme ich Verantwortung für den gesamten Produktprozess – von der ersten Idee über Konzeption und Prototyping bis zur Umsetzung.</p>
-      <p>Ich arbeite eigenständig, denke konzeptionell und verliere dabei weder die Nutzer:innen noch die technischen und wirtschaftlichen Rahmenbedingungen aus dem Blick. Durch direkten Austausch, gezielte Validierung und iteratives Gestalten entwickle ich Lösungen, die nicht nur gut aussehen, sondern im Alltag funktionieren und echten Mehrwert schaffen.</p>
-      <p>Neben meiner täglichen Designarbeit beschäftige ich mich mit neuen Technologien und dem Einsatz von KI. Ich experimentiere gerne, hinterfrage bestehende Ansätze und suche nach neuen Wegen, komplexe Herausforderungen einfacher zu lösen.</p>
-      <p>Was mich antreibt: komplexe Dinge durchdringen, neue Perspektiven entdecken und daraus Produkte gestalten, die einen Unterschied machen.</p>
+      <h2 id="arbeitsweise-titel" data-i18n="ueber.h2-3">Wie ich arbeite</h2>
+      <p class="lead" data-i18n="ueber.p-4">Ich mache komplexe Zusammenhänge verständlich und entwickle daraus digitale Produkte, die Menschen wirklich weiterbringen.</p>
+      <p data-i18n="ueber.p-5">Karten haben mir schon früh gezeigt, wie die Welt funktioniert. Sie haben meine Neugier für Zusammenhänge, räumliches Denken und unterschiedliche Perspektiven geprägt. Heute bringe ich diese Perspektive in meine Arbeit als Product Designerin ein.</p>
+      <p data-i18n="ueber.p-6">Mit meinem Hintergrund in Geoinformation und Medieninformatik verbinde ich Daten, Technologie und Nutzerbedürfnisse. Bei heliopas.ai gestalte ich digitale Produkte, die komplexe Umwelt- und Geodaten in intuitive Werkzeuge übersetzen. Dabei übernehme ich Verantwortung für den gesamten Produktprozess – von der ersten Idee über Konzeption und Prototyping bis zur Umsetzung.</p>
+      <p data-i18n="ueber.p-7">Ich arbeite eigenständig, denke konzeptionell und verliere dabei weder die Nutzer:innen noch die technischen und wirtschaftlichen Rahmenbedingungen aus dem Blick. Durch direkten Austausch, gezielte Validierung und iteratives Gestalten entwickle ich Lösungen, die nicht nur gut aussehen, sondern im Alltag funktionieren und echten Mehrwert schaffen.</p>
+      <p data-i18n="ueber.p-8">Neben meiner täglichen Designarbeit beschäftige ich mich mit neuen Technologien und dem Einsatz von KI. Ich experimentiere gerne, hinterfrage bestehende Ansätze und suche nach neuen Wegen, komplexe Herausforderungen einfacher zu lösen.</p>
+      <p data-i18n="ueber.p-9">Was mich antreibt: komplexe Dinge durchdringen, neue Perspektiven entdecken und daraus Produkte gestalten, die einen Unterschied machen.</p>
     </section>
 
     <div class="karten-grid karten-grid--zwei">
       <section class="karte" aria-labelledby="kenntnisse-titel">
-        <h2 id="kenntnisse-titel">Sprachen</h2>
+        <h2 id="kenntnisse-titel" data-i18n="ueber.h2-10">Sprachen</h2>
         <ul>
-          <li>Deutsch (Muttersprache)</li>
-          <li>Polnisch (Muttersprache)</li>
-          <li>Englisch (verhandlungssicher)</li>
+          <li data-i18n="ueber.li-11">Deutsch (Muttersprache)</li>
+          <li data-i18n="ueber.li-12">Polnisch (Muttersprache)</li>
+          <li data-i18n="ueber.li-13">Englisch (verhandlungssicher)</li>
         </ul>
       </section>
 
       <section class="karte" aria-labelledby="tarifa-titel">
-        <h2 id="tarifa-titel">Warum Tarifa?</h2>
-        <p>Mein Vater hat Tarifa immer seine Heimat genannt und ist immer wieder dorthin zurückgekehrt. Durch ihn ist dieser Ort auch für mich zu einer Heimat geworden. Der Wind, die Windsurfer und die Wellen der Meerenge prägen die Gestaltung dieser Website. Die Wellen stehen für die Verbindung zu meinem Vater.</p>
+        <h2 id="tarifa-titel" data-i18n="ueber.h2-14">Warum Tarifa?</h2>
+        <p data-i18n="ueber.p-15">Mein Vater hat Tarifa immer seine Heimat genannt und ist immer wieder dorthin zurückgekehrt. Durch ihn ist dieser Ort auch für mich zu einer Heimat geworden. Der Wind, die Windsurfer und die Wellen der Meerenge prägen die Gestaltung dieser Website. Die Wellen stehen für die Verbindung zu meinem Vater.</p>
       </section>
     </div>
 
     <section id="kontakt" class="karte karte-breit kontakt" aria-labelledby="kontakt-titel">
-      <h2 id="kontakt-titel">Kontakt und Profile</h2>
-      <p>Du hast eine Projektidee, eine Frage oder Feedback zur Website? Schreib mir über das Formular oder vernetze dich mit mir auf <a href="https://www.linkedin.com/in/yasmin-yueruek">LinkedIn</a>.</p>
+      <h2 id="kontakt-titel" data-i18n="ueber.h2-16">Kontakt und Profile</h2>
+      <p data-i18n-html="ueber.p-17">Du hast eine Projektidee, eine Frage oder Feedback zur Website? Schreib mir über das Formular oder vernetze dich mit mir auf <a href="https://www.linkedin.com/in/yasmin-yueruek">LinkedIn</a>.</p>
 
       <form class="kontakt-formular" action="mailto:yasmina.yueruek@iu-study.org" method="post" enctype="text/plain">
-        <p class="formular-hinweis">Alle Felder sind Pflichtfelder.</p>
+        <p class="formular-hinweis" data-i18n="ueber.p-18">Alle Felder sind Pflichtfelder.</p>
 
         <div class="feld">
-          <label for="kontakt-name">Name</label>
+          <label for="kontakt-name" data-i18n="ueber.label-name">Name</label>
           <input id="kontakt-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="kontakt-name-fehler">
           <p class="feld-fehler" id="kontakt-name-fehler"></p>
         </div>
 
         <div class="feld">
-          <label for="kontakt-email">E-Mail</label>
+          <label for="kontakt-email" data-i18n="ueber.label-19">E-Mail</label>
           <input id="kontakt-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="kontakt-email-fehler">
           <p class="feld-fehler" id="kontakt-email-fehler"></p>
         </div>
 
         <div class="feld feld--breit">
-          <label for="kontakt-anliegen">Anliegen</label>
+          <label for="kontakt-anliegen" data-i18n="ueber.label-20">Anliegen</label>
           <select id="kontakt-anliegen" name="anliegen" required aria-describedby="kontakt-anliegen-fehler">
-            <option value="">Bitte auswählen</option>
-            <option>Projektanfrage</option>
-            <option>Zusammenarbeit</option>
-            <option>Feedback zur Website</option>
-            <option>Sonstiges</option>
+            <option value="" data-i18n="ueber.option-21">Bitte auswählen</option>
+            <option data-i18n="ueber.option-22">Projektanfrage</option>
+            <option data-i18n="ueber.option-23">Zusammenarbeit</option>
+            <option data-i18n="ueber.option-24">Feedback zur Website</option>
+            <option data-i18n="ueber.option-25">Sonstiges</option>
           </select>
           <p class="feld-fehler" id="kontakt-anliegen-fehler"></p>
         </div>
 
         <div class="feld feld--breit">
-          <label for="kontakt-nachricht">Nachricht</label>
+          <label for="kontakt-nachricht" data-i18n="ueber.label-26">Nachricht</label>
           <textarea id="kontakt-nachricht" name="nachricht" rows="6" required minlength="20" maxlength="1000" aria-describedby="kontakt-nachricht-zaehler kontakt-nachricht-fehler"></textarea>
-          <p class="feld-zaehler" id="kontakt-nachricht-zaehler">mindestens 20, höchstens 1000 Zeichen</p>
+          <p class="feld-zaehler" id="kontakt-nachricht-zaehler" data-i18n="ueber.p-27">mindestens 20, höchstens 1000 Zeichen</p>
           <p class="feld-fehler" id="kontakt-nachricht-fehler"></p>
         </div>
 
         <div class="feld feld--breit feld--checkbox">
           <input id="kontakt-einwilligung" name="einwilligung" type="checkbox" required aria-describedby="kontakt-einwilligung-fehler">
-          <label for="kontakt-einwilligung">Ich bin einverstanden, dass meine Angaben nur zur Beantwortung meiner Anfrage verwendet werden.</label>
+          <label for="kontakt-einwilligung" data-i18n="ueber.label-28">Ich bin einverstanden, dass meine Angaben nur zur Beantwortung meiner Anfrage verwendet werden.</label>
           <p class="feld-fehler" id="kontakt-einwilligung-fehler"></p>
         </div>
 
         <div class="formular-aktionen feld--breit">
-          <button type="submit" class="knopf">Nachricht senden</button>
+          <button type="submit" class="knopf" data-i18n="ueber.button-29">Nachricht senden</button>
           <p class="formular-status" role="status" aria-live="polite"></p>
         </div>
       </form>
@@ -142,7 +155,7 @@
 
   <footer>
     <p>Tarifa · 36.0° N</p>
-    <p><a href="impressum.html">Impressum</a></p>
+    <p><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></p>
     <p><small>© 2026 Yasmina Yürük</small></p>
   </footer>
 

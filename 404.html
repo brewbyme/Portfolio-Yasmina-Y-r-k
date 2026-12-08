@@ -4,17 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Diese Seite wurde nicht gefunden.">
-  <title>Seite nicht gefunden · Yasmina Yürük</title>
+  <meta name="description" data-i18n-attr="content:fehler.beschreibung" content="Diese Seite wurde nicht gefunden.">
+  <title data-i18n="fehler.titel">Seite nicht gefunden · Yasmina Yürük</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/farbschema.js"></script>
+  <script src="js/sprache.js"></script>
 </head>
 <body>
-  <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+  <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
 
   <div class="seiten-banner seiten-banner--fern">
     <img class="seiten-banner__bild" src="assets/img/la-pena.svg" alt="" aria-hidden="true">
@@ -24,17 +25,29 @@
   <header>
     <p><a href="index.html">Yasmina Yürük</a></p>
     <p>Product Designer</p>
-    <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
-      <span class="visually-hidden">Dunkles Farbschema</span>
-      <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-    <nav aria-label="Hauptnavigation">
+    <div class="kopf-einstellungen">
+      <div class="sprachwahl" hidden>
+        <label class="visually-hidden" for="sprachwahl" data-i18n="allgemein.sprache">Sprache</label>
+        <select id="sprachwahl">
+          <option value="de" lang="de" aria-label="Deutsch">DE</option>
+          <option value="en" lang="en" aria-label="English">EN</option>
+          <option value="pl" lang="pl" aria-label="Polski">PL</option>
+          <option value="es" lang="es" aria-label="Español">ES</option>
+        </select>
+      </div>
+
+      <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
+        <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
       <ul>
-        <li><a href="ueber-mich.html">Über mich</a></li>
-        <li><a href="projekte.html">Projekte</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
+        <li><a href="projekte.html" data-i18n="allgemein.nav.projekte">Projekte</a></li>
+        <li><a href="blog.html" data-i18n="allgemein.nav.blog">Blog</a></li>
+        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
       </ul>
     </nav>
   </header>
@@ -42,21 +55,21 @@
   <main id="inhalt" tabindex="-1">
     <section class="karte karte-breit fehler-karte" aria-labelledby="fehler-titel">
       <p class="fehler-code" aria-hidden="true">404</p>
-      <h1 id="fehler-titel">Hier ist nur offenes Meer</h1>
-      <p class="lead">Diese Seite ist abgetrieben. Vielleicht wurde sie verschoben, oder in der Adresse steckt ein Tippfehler.</p>
-      <p>Der Wind bringt dich von hier aus zu diesen Zielen:</p>
+      <h1 id="fehler-titel" data-i18n="fehler.h1-1">Hier ist nur offenes Meer</h1>
+      <p class="lead" data-i18n="fehler.p-2">Diese Seite ist abgetrieben. Vielleicht wurde sie verschoben, oder in der Adresse steckt ein Tippfehler.</p>
+      <p data-i18n="fehler.p-3">Der Wind bringt dich von hier aus zu diesen Zielen:</p>
       <ul class="fehler-ziele">
-        <li><a href="index.html">Startseite</a></li>
-        <li><a href="ueber-mich.html">Über mich</a></li>
-        <li><a href="projekte.html">Projekte</a></li>
-        <li><a href="blog.html">Notizen von der Küste</a></li>
+        <li><a href="index.html" data-i18n="fehler.li-4">Startseite</a></li>
+        <li><a href="ueber-mich.html" data-i18n="fehler.li-5">Über mich</a></li>
+        <li><a href="projekte.html" data-i18n="fehler.li-6">Projekte</a></li>
+        <li><a href="blog.html" data-i18n="fehler.li-7">Notizen von der Küste</a></li>
       </ul>
     </section>
   </main>
 
   <footer>
     <p>Tarifa · 36.0° N</p>
-    <p><a href="impressum.html">Impressum</a></p>
+    <p><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></p>
     <p><small>© 2026 Yasmina Yürük</small></p>
   </footer>
 </body>
