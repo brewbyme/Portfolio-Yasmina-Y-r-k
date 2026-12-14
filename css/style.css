@@ -533,12 +533,13 @@ footer p {
 
 .segel span {
   display: block;
-  padding: 0.3125rem 0.6875rem;
+  padding: 0.4375rem 0.75rem;
   border-radius: 2px;
-  background-color: rgb(250 246 236 / 92%);
+  background-color: #faf6ec;
   box-shadow: 0 2px 3px rgb(23 65 76 / 7%);
-  font-size: clamp(0.5625rem, 0.75vw, 0.75rem);
-  letter-spacing: 0.16em;
+  font-size: clamp(0.875rem, 1.1vw, 1.0625rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -1584,5 +1585,685 @@ html.sprache-laedt body {
 @media print {
   .kontakt-formular {
     display: none;
+  }
+}
+
+/* Problem-Lösung-Paare (Case Study The Local) */
+.ps {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.25rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ps__paar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.ps__karte {
+  padding: 0.9rem 1.1rem;
+  background-color: var(--karte-hintergrund);
+  border: 1px solid var(--karte-rand);
+  border-left-width: 4px;
+  border-radius: 0.5rem;
+}
+
+.ps__karte p {
+  margin: 0;
+}
+
+.ps__karte--problem {
+  border-left-color: var(--farbe-terrakotta-text);
+}
+
+.ps__karte--loesung {
+  border-left-color: var(--farbe-meer-text);
+}
+
+.ps__karte p.ps__label {
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ps__karte--problem .ps__label {
+  color: var(--farbe-terrakotta-text);
+}
+
+.ps__karte--loesung .ps__label {
+  color: var(--farbe-meer-text);
+}
+
+@media (min-width: 700px) {
+  .ps__paar {
+    grid-template-columns: 1fr 1.5rem 1fr;
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .ps__paar::before {
+    content: "→";
+    content: "→" / "";
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    text-align: center;
+    color: var(--farbe-meer-text);
+  }
+
+  .ps__karte--problem {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ps__karte--loesung {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media print {
+  .ps__karte {
+    background: none;
+    border-color: #999;
+    break-inside: avoid;
+  }
+}
+
+/* Proto-Persona (Case Study The Local) */
+.persona {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.persona__profil,
+.persona__feld {
+  background-color: var(--karte-hintergrund);
+  border: 1px solid var(--karte-rand);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+}
+
+.persona__profil {
+  text-align: center;
+}
+
+.persona__avatar {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  background-color: var(--farbe-akzent);
+  color: var(--farbe-seite);
+  font-family: var(--schrift-titel);
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.persona__profil p {
+  margin: 0;
+}
+
+.persona__name {
+  font-family: var(--schrift-titel);
+  font-size: 1.5rem;
+  color: var(--farbe-akzent);
+}
+
+.persona__rolle {
+  font-size: 0.85rem;
+  color: var(--farbe-meer-text);
+}
+
+.persona__zitat {
+  margin: 1rem 0 0;
+  font-family: var(--schrift-titel);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.persona__felder {
+  display: grid;
+  gap: 1rem;
+}
+
+.persona__felder > .persona__feld {
+  margin: 0;
+}
+
+.persona__feld h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.persona__feld p,
+.persona__feld ul {
+  margin: 0;
+}
+
+.persona__feld ul {
+  padding-left: 1.25rem;
+}
+
+.persona__feld li + li {
+  margin-top: 0.35rem;
+}
+
+.persona__feld--design {
+  border-color: var(--farbe-terrakotta-text);
+}
+
+@media (min-width: 700px) {
+  .persona {
+    grid-template-columns: 15rem 1fr;
+    align-items: start;
+  }
+}
+
+@media print {
+  .persona__profil,
+  .persona__feld {
+    background: none;
+    border-color: #999;
+    break-inside: avoid;
+  }
+}
+
+/* User-Flow-Diagramm (Case Study The Local): SVG-Flussdiagramm, ab 900px waagerecht, darunter als Schlangenlinie */
+.fluss {
+  margin: 1.5rem 0 2rem;
+}
+
+.fluss__bild {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.fluss__bild--schmal {
+  max-width: 26rem;
+}
+
+.fluss__bild--breit {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .fluss__bild--breit {
+    display: block;
+  }
+
+  .fluss__bild--schmal {
+    display: none;
+  }
+}
+
+.fl-knoten {
+  fill: var(--karte-hintergrund);
+  stroke: var(--farbe-meer-text);
+  stroke-width: 1.5;
+}
+
+.fl-ziel {
+  stroke: var(--farbe-terrakotta-text);
+  stroke-width: 2;
+}
+
+.fl-text {
+  fill: var(--farbe-text);
+  font-family: var(--schrift-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.fl-bahn {
+  fill: var(--farbe-akzent);
+  font-family: var(--schrift-titel);
+  font-size: 22px;
+}
+
+.fl-linie,
+.fl-pause {
+  fill: none;
+  stroke: var(--farbe-meer-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.fl-pause {
+  stroke-dasharray: 2 7;
+}
+
+.fl-spitze {
+  fill: var(--farbe-meer-text);
+  stroke: none;
+}
+
+.fl-notiz {
+  fill: var(--farbe-meer-text);
+  font-family: var(--schrift-titel);
+  font-size: 16px;
+  font-style: italic;
+}
+
+.fluss__hinweis {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--farbe-meer-text);
+}
+
+/* Sitemap (Baumdiagramm) */
+.fl-wurzel {
+  fill: var(--farbe-akzent);
+}
+
+.fl-wurzel-text {
+  fill: var(--farbe-seite);
+  font-family: var(--schrift-titel);
+  font-size: 21px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.fl-ast {
+  fill: none;
+  stroke: var(--farbe-meer-text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fl-kind {
+  fill: var(--karte-hintergrund);
+  stroke: var(--farbe-meer-text);
+  stroke-width: 1;
+}
+
+.fl-kind.fl-ziel {
+  stroke: var(--farbe-terrakotta-text);
+  stroke-width: 1.8;
+}
+
+.fl-text--gross {
+  font-size: 15px;
+}
+
+.fl-text--klein {
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+@media print {
+  .fluss__bild--breit {
+    display: block;
+  }
+
+  .fluss__bild--schmal {
+    display: none;
+  }
+}
+
+/* Inhaltsnavigation (Case Study The Local) */
+.seitennavi {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.karte .seitennavi__titel {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--farbe-terrakotta-text);
+}
+
+.seitennavi ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seitennavi a {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--karte-rand);
+  border-radius: 999px;
+  background-color: var(--karte-hintergrund);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.seitennavi a:hover {
+  border-color: var(--farbe-meer-text);
+}
+
+main h2[id] {
+  scroll-margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media print {
+  .seitennavi {
+    display: none;
+  }
+}
+
+/* ==========================================================
+   Startseite: Projektkarten am Segel „Projekte“
+   Mit Maus und ab 700px als Fächer über dem Segel,
+   sonst als Raster im Vorschau-Panel.
+   ========================================================== */
+
+.faecher,
+.vorschau-projekte {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faecher {
+  display: none;
+}
+
+.segel .faecher a,
+.vorschau-projekte a {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--farbe-creme);
+  color: var(--farbe-tiefsee);
+  text-decoration: none;
+}
+
+.faecher img,
+.vorschau-projekte img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.faecher strong,
+.vorschau-projekte strong {
+  display: block;
+  padding: 0.375rem 0.5rem 0.5rem;
+  font-family: var(--schrift-titel);
+  font-size: 1rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.vorschau-projekte {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.vorschau-projekte[hidden] {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 700px) {
+  .vorschau-projekte {
+    display: none;
+  }
+
+  .segel--projekte:hover,
+  .segel--projekte:focus-within {
+    z-index: 3;
+  }
+
+  /* Der untere Innenabstand überbrückt die Lücke zum Segel,
+     damit der Fächer beim Hinüberfahren offen bleibt */
+  .faecher {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    display: flex;
+    gap: 0.5rem;
+    padding-bottom: 1.5rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, 1rem);
+    transition: opacity 220ms ease, transform 220ms ease, visibility 0s 220ms;
+  }
+
+  .segel--projekte:not(.faecher-aus):hover .faecher,
+  .segel--projekte:not(.faecher-aus):has(a:focus-visible) .faecher {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+  }
+
+  .faecher li {
+    width: clamp(6.5rem, 10vw, 9.5rem);
+  }
+
+  .faecher li:nth-child(1) { transform: translateY(1.25rem) rotate(-8deg); }
+  .faecher li:nth-child(2) { transform: rotate(-3deg); }
+  .faecher li:nth-child(3) { transform: rotate(3deg); }
+  .faecher li:nth-child(4) { transform: translateY(1.25rem) rotate(8deg); }
+
+  .segel .faecher a {
+    box-shadow: 0 10px 24px rgb(5 25 35 / 35%);
+    transform: none;
+    transition: transform 180ms ease;
+  }
+
+  .segel .faecher a:hover,
+  .segel .faecher a:focus-visible {
+    filter: none;
+    transform: translateY(-8px) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faecher,
+  .segel .faecher a {
+    transition: none;
+  }
+}
+
+@media print {
+  .faecher {
+    display: none !important;
+  }
+}
+
+/* Startseite: besser lesbare Textgrößen */
+.hero__wortmarke p {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.hero__intro {
+  width: min(27rem, calc(100vw - 2rem));
+}
+
+.hero__intro h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.875rem;
+}
+
+.hero__intro p {
+  color: var(--farbe-creme);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.hero__koordinaten {
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 699.98px) {
+  .hero__intro {
+    bottom: 3%;
+    width: calc(100vw - 2.25rem);
+  }
+
+  .hero__intro h2 {
+    font-size: 1.5rem;
+  }
+
+  .hero__intro p {
+    font-size: 1rem;
+  }
+
+  .segel--ueber-mich {
+    top: 36%;
+  }
+
+  .segel--projekte {
+    top: 38%;
+  }
+
+  .segel--blog {
+    top: 52%;
+  }
+
+  .segel--impressum {
+    top: 53%;
+  }
+}
+
+/* Projektkarten im Postkarten-Stil */
+.segel .faecher a,
+.vorschau-projekte a {
+  padding: 0.375rem 0.375rem 0;
+  border-radius: 6px;
+}
+
+.faecher img,
+.vorschau-projekte img {
+  border-radius: 3px;
+}
+
+.faecher small,
+.vorschau-projekte small {
+  display: block;
+  padding-bottom: 0.5rem;
+  color: #935136;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.faecher strong,
+.vorschau-projekte strong {
+  padding-bottom: 0.125rem;
+  font-size: 1.125rem;
+}
+
+/* Bildausschnitt je Projekt */
+[href="projekt-heliopas.html"] img { object-position: 35% 50%; }
+[href="projekt-the-local.html"] img { object-position: 50% 0; }
+[href="projekt-coffee-time.html"] img { object-fit: contain; background-color: #3b2314; }
+
+@media (hover: hover) and (min-width: 700px) {
+  .faecher li {
+    width: min(clamp(6.5rem, 12vw, 11rem), 20vh);
+    opacity: 0;
+    translate: 0 1.5rem;
+    transition: opacity 200ms ease, translate 260ms ease;
+  }
+
+  .faecher img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .segel--projekte:not(.faecher-aus):hover .faecher li,
+  .segel--projekte:not(.faecher-aus):has(a:focus-visible) .faecher li {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .segel--projekte:hover .faecher li:nth-child(2) { transition-delay: 60ms; }
+  .segel--projekte:hover .faecher li:nth-child(3) { transition-delay: 120ms; }
+  .segel--projekte:hover .faecher li:nth-child(4) { transition-delay: 180ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faecher li {
+    transition: none !important;
+  }
+}
+
+/* Echte Postkarte: Querformat und Briefmarke */
+.segel .faecher a,
+.vorschau-projekte a {
+  position: relative;
+  padding: 0.5rem 0.5rem 0;
+  border-radius: 3px;
+  background-color: #fbf5e8;
+}
+
+.faecher img,
+.vorschau-projekte img {
+  border-radius: 0;
+}
+
+/* Briefmarke mit gezacktem Rand */
+.faecher a::after,
+.vorschau-projekte a::after {
+  content: "";
+  position: absolute;
+  top: 0.125rem;
+  right: 0.125rem;
+  width: 2rem;
+  height: 2.5rem;
+  border: 3px dotted #fbf5e8;
+  background: #8ecdc4 url("../assets/img/windsurfer-terrakotta.svg") center / 70% no-repeat;
+  box-shadow: 0 1px 3px rgb(5 25 35 / 35%);
+  transform: rotate(4deg);
+}
+
+.faecher strong,
+.vorschau-projekte strong {
+  padding-top: 0.375rem;
+  font-style: italic;
+  text-align: left;
+}
+
+.faecher small,
+.vorschau-projekte small {
+  margin-top: 0.125rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid rgb(22 51 67 / 25%);
+  text-align: left;
+}
+
+@media (hover: hover) and (min-width: 700px) {
+  .faecher li {
+    width: min(clamp(7rem, 13vw, 12.5rem), 26vh);
+  }
+
+  .faecher img {
+    aspect-ratio: 3 / 2;
   }
 }

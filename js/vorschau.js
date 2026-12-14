@@ -8,7 +8,7 @@
   const overlay = document.getElementById("vorschau-overlay");
   if (!hero || !panel || !overlay) return;
 
-  const links = document.querySelectorAll(".hero__nav a");
+  const links = document.querySelectorAll(".segel > a");
   const schliessenBtn = panel.querySelector(".vorschau-schliessen");
   const eyebrow = panel.querySelector(".vorschau-eyebrow");
   const titel = panel.querySelector(".vorschau-titel");
@@ -16,6 +16,24 @@
   const link = panel.querySelector(".vorschau-link--mehr");
 
   let letzterFokus = null;
+
+  // Projektkarten: dieselben wie im Fächer am Segel, für Touch und schmale Fenster
+  const faecher = document.querySelector(".faecher");
+  const projektListe = panel.querySelector(".vorschau-projekte");
+  if (faecher && projektListe) {
+    projektListe.append(...faecher.cloneNode(true).children);
+
+    // Fächer mit Escape ausblenden, bis Maus oder Fokus das Segel verlassen
+    const segel = faecher.parentElement;
+    const zuruecksetzen = () => segel.classList.remove("faecher-aus");
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") segel.classList.add("faecher-aus");
+    });
+    segel.addEventListener("mouseleave", zuruecksetzen);
+    segel.addEventListener("focusout", (event) => {
+      if (!segel.contains(event.relatedTarget)) zuruecksetzen();
+    });
+  }
 
   function aktivenLinkSetzen(aktiv) {
     links.forEach((a) => {
@@ -32,6 +50,7 @@
     titel.textContent = a.dataset.titel || a.querySelector("span").textContent;
     text.textContent = a.dataset.teaser || "";
     link.href = a.getAttribute("href");
+    if (projektListe) projektListe.hidden = !a.parentElement.classList.contains("segel--projekte");
   }
 
   function oeffnen(a) {

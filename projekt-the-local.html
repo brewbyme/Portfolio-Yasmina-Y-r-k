@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" data-i18n-attr="content:local.beschreibung" content="Case Study „The Local“: ein Konzept für eine Nachbarschafts-App, die Menschen den ersten Schritt aus der Komfortzone erleichtert.">
+  <title data-i18n="local.titel">The Local · Yasmina Yürük</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-14o">
+  <script src="js/farbschema.js?v=2026-12-14o"></script>
+  <script src="js/sprache.js?v=2026-12-14o"></script>
+</head>
+<body>
+  <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
+
+  <div class="seiten-banner">
+    <img class="seiten-banner__bild" src="assets/img/la-pena.svg" alt="" aria-hidden="true">
+    <a class="heimwind" href="index.html" aria-label="Zur Startseite" data-i18n-attr="aria-label:allgemein.heimwind">
+      <span class="heimwind__gruppe">
+        <span class="heimwind__label" data-i18n="allgemein.heimwind">Zur Startseite</span>
+        <svg class="heimwind__boe" viewBox="0 0 160 66" aria-hidden="true" focusable="false">
+          <path pathLength="100" d="M156 18 C120 18 70 20 34 18 C22 17 16 10 20 5 C24 0 33 3 31 10"/>
+          <path pathLength="100" d="M146 34 C110 34 60 33 14 34"/>
+          <path pathLength="100" d="M152 50 C116 50 80 48 46 50 C34 51 28 58 33 62 C38 65 43 59 38 56"/>
+        </svg>
+      </span>
+      <img class="seiten-banner__segler" src="assets/img/windsurfer-petrol.svg" alt="" aria-hidden="true">
+    </a>
+  </div>
+
+  <header>
+    <p><a href="index.html">Yasmina Yürük</a></p>
+    <p>Product Designer</p>
+    <div class="kopf-einstellungen">
+      <div class="sprachwahl" hidden>
+        <label class="visually-hidden" for="sprachwahl" data-i18n="allgemein.sprache">Sprache</label>
+        <select id="sprachwahl">
+          <option value="de" lang="de" aria-label="Deutsch">DE</option>
+          <option value="en" lang="en" aria-label="English">EN</option>
+          <option value="pl" lang="pl" aria-label="Polski">PL</option>
+          <option value="es" lang="es" aria-label="Español">ES</option>
+        </select>
+      </div>
+
+      <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
+        <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
+      <ul>
+        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
+        <li><a href="projekte.html" aria-current="page" data-i18n="allgemein.nav.projekte">Projekte</a></li>
+        <li><a href="blog.html" data-i18n="allgemein.nav.blog">Blog</a></li>
+        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="inhalt" tabindex="-1">
+    <p><a href="projekte.html" data-i18n="local.zurueck">← Alle Projekte</a></p>
+
+    <article class="karte karte-breit" aria-labelledby="local-titel">
+      <div class="projekt-bild-paar">
+        <img data-i18n-attr="alt:projekte.bild2" class="projekt-bild" src="assets/img/projekte/the-local-feed.jpg" alt="Social-Feed der App „The Local“ mit einem Beitrag eines Cafés aus der Nachbarschaft">
+        <img data-i18n-attr="alt:projekte.bild3" class="projekt-bild" src="assets/img/projekte/the-local-map.jpg" alt="Kartenansicht der App „The Local“ mit Orten in der Nachbarschaft">
+      </div>
+      <p class="projekt-tag">Personal Concept · Mobile App · UX/UI Design · Figma</p>
+      <h1 id="local-titel">The Local</h1>
+      <p class="projekt-meta">Discover your neighbourhood. Connect with your community.</p>
+
+      <nav class="seitennavi" aria-labelledby="seitennavi-titel">
+        <p id="seitennavi-titel" class="seitennavi__titel" data-i18n="local.toc">Auf dieser Seite</p>
+        <ul>
+          <li><a href="#idee" data-i18n="local.h2-idee">Die Ausgangsidee</a></li>
+          <li><a href="#probleme" data-i18n="local.h2-ps">Probleme und Lösungen</a></li>
+          <li><a href="#zielgruppe" data-i18n="local.h2-ziel">Für wen ich gestaltet habe</a></li>
+          <li><a href="#persona" data-i18n="local.h2-persona">Meine Proto-Persona</a></li>
+          <li><a href="#leitfrage" data-i18n="local.h2-frage">Die Leitfrage</a></li>
+          <li><a href="#sitemap" data-i18n="local.h2-sitemap">Die Struktur der App</a></li>
+          <li><a href="#userflow" data-i18n="local.h2-flow">Der Weg durch die App</a></li>
+          <li><a href="#entscheidungen" data-i18n="local.h2-entscheidungen">Meine Designentscheidungen</a></li>
+          <li><a href="#stand" data-i18n="local.h2-stand">Stand und nächste Schritte</a></li>
+          <li><a href="#lernen" data-i18n="local.h2-lernen">Was ich mitnehme</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="idee" data-i18n="local.h2-idee">Die Ausgangsidee</h2>
+      <p data-i18n="local.p-idee1">Viele Menschen leben seit Jahren in einem Viertel und kennen dort kaum jemanden. Wer neu in der Stadt ist, viel allein arbeitet oder eher zurückhaltend ist, empfindet den ersten Schritt auf andere zu schnell als zu groß: ein Event besuchen, ein neues Café ausprobieren, jemanden ansprechen.</p>
+      <p data-i18n="local.p-idee2">The Local ist mein Konzept für eine App, die diese Hürde senkt. Die Nachbarschaft wird zum Ort, den man zuerst in Ruhe beobachten und dann in kleinen Schritten mitgestalten kann.</p>
+      <p data-i18n="local.p-idee3">Dabei soll The Local zwei Seiten verbinden: Menschen teilen Momente aus ihrem Viertel, und lokale Unternehmen können Werbung machen und Events bewerben. So entsteht über Social Media Kontakt, der Menschen aus der Komfortzone holt und das Lokale unterstützt, ohne im endlosen Scrollen zu enden.</p>
+
+      <h2 id="probleme" data-i18n="local.h2-ps">Probleme und Lösungen</h2>
+      <p data-i18n="local.ps-lead">Fünf Probleme, die ich bei meiner Zielgruppe annehme, und wie The Local jeweils darauf antwortet.</p>
+      <ul class="ps">
+        <li class="ps__paar">
+          <div class="ps__karte ps__karte--problem">
+            <p class="ps__label" data-i18n="local.ps-label-p">Problem</p>
+            <p data-i18n="local.ps1-p">Der erste Schritt fühlt sich zu groß an: Man weiß nicht, wie man anfangen soll.</p>
+          </div>
+          <div class="ps__karte ps__karte--loesung">
+            <p class="ps__label" data-i18n="local.ps-label-l">Lösung</p>
+            <p data-i18n="local.ps1-l">Erst zuschauen dürfen: Feed und Stories lassen sich ohne Pflicht zum Mitmachen ansehen, kleine Reaktionen kommen später.</p>
+          </div>
+        </li>
+        <li class="ps__paar">
+          <div class="ps__karte ps__karte--problem">
+            <p class="ps__label" data-i18n="local.ps-label-p">Problem</p>
+            <p data-i18n="local.ps2-p">Social Media zieht in endloses Scrollen und lässt einen eher einsamer zurück.</p>
+          </div>
+          <div class="ps__karte ps__karte--loesung">
+            <p class="ps__label" data-i18n="local.ps-label-l">Lösung</p>
+            <p data-i18n="local.ps2-l">Ein lokaler, auf die Nachbarschaft begrenzter Feed, der Lust macht, rauszugehen.</p>
+          </div>
+        </li>
+        <li class="ps__paar">
+          <div class="ps__karte ps__karte--problem">
+            <p class="ps__label" data-i18n="local.ps-label-p">Problem</p>
+            <p data-i18n="local.ps3-p">Man weiß nicht, was in der eigenen Umgebung los ist.</p>
+          </div>
+          <div class="ps__karte ps__karte--loesung">
+            <p class="ps__label" data-i18n="local.ps-label-l">Lösung</p>
+            <p data-i18n="local.ps3-l">Eine Karte mit Interessen-Filtern zeigt Orte, Angebote und Events in Gehweite.</p>
+          </div>
+        </li>
+        <li class="ps__paar">
+          <div class="ps__karte ps__karte--problem">
+            <p class="ps__label" data-i18n="local.ps-label-p">Problem</p>
+            <p data-i18n="local.ps4-p">Lokale Unternehmen erreichen ihre Nachbarschaft nur schwer.</p>
+          </div>
+          <div class="ps__karte ps__karte--loesung">
+            <p class="ps__label" data-i18n="local.ps-label-l">Lösung</p>
+            <p data-i18n="local.ps4-l">Unternehmensprofile mit Beiträgen und Event-Promotion machen sie im Viertel sichtbar.</p>
+          </div>
+        </li>
+        <li class="ps__paar">
+          <div class="ps__karte ps__karte--problem">
+            <p class="ps__label" data-i18n="local.ps-label-p">Problem</p>
+            <p data-i18n="local.ps5-p">Sorge um die eigene Privatsphäre, wenn man sich zeigt.</p>
+          </div>
+          <div class="ps__karte ps__karte--loesung">
+            <p class="ps__label" data-i18n="local.ps-label-l">Lösung</p>
+            <p data-i18n="local.ps5-l">Personen erscheinen nur als ungefähre Fläche, nie als exakter Punkt.</p>
+          </div>
+        </li>
+      </ul>
+
+      <h2 id="zielgruppe" data-i18n="local.h2-ziel">Für wen ich gestaltet habe</h2>
+      <p data-i18n="local.p-ziel">Für Menschen, denen es schwerfällt, aus ihrer Komfortzone zu gehen, Kontakte zu knüpfen oder Neues auszuprobieren. Sie wollen nicht sofort mitten in einer Gruppe stehen, sondern einen unverbindlichen Einstieg, der sich sicher anfühlt. Die zweite Zielgruppe sind lokale Unternehmen, die ihre Nachbarschaft erreichen und Events bekannt machen möchten.</p>
+
+      <h2 id="persona" data-i18n="local.h2-persona">Meine Proto-Persona</h2>
+      <p data-i18n="local.persona-lead">Diese Persona ist eine Annahme auf Basis meiner Idee, keine Auswertung von Interviews. Sie hilft mir, Entscheidungen aus Sicht einer konkreten Person zu treffen.</p>
+      <div class="persona">
+        <div class="persona__profil">
+          <div class="persona__avatar" aria-hidden="true">M</div>
+          <p class="persona__name" data-i18n="local.persona-name">Mara, 29</p>
+          <p class="persona__rolle" data-i18n="local.persona-rolle">Remote-Designerin, Berlin-Kreuzberg</p>
+          <blockquote class="persona__zitat" data-i18n="local.persona-zitat">„Ich würde gern öfter raus und Leute kennenlernen. Aber allein irgendwohin zu gehen, fühlt sich komisch an.“</blockquote>
+        </div>
+        <div class="persona__felder">
+          <section class="persona__feld">
+            <h3 data-i18n="local.persona-h-hintergrund">Hintergrund</h3>
+            <p data-i18n="local.persona-p-hintergrund">Mara ist vor acht Monaten für einen Job nach Berlin gezogen und arbeitet meist von zu Hause. Ihre Kolleg:innen kennt sie fast nur online, ihre Nachbarschaft kaum.</p>
+          </section>
+          <section class="persona__feld">
+            <h3 data-i18n="local.persona-h-ziele">Ziele</h3>
+            <ul>
+              <li data-i18n="local.persona-z1">Neue Orte und Menschen in der Nähe kennenlernen, ohne sich festzulegen.</li>
+              <li data-i18n="local.persona-z2">Kleine Schritte machen, die sich machbar anfühlen.</li>
+              <li data-i18n="local.persona-z3">Lokale Läden und Cafés unterstützen.</li>
+            </ul>
+          </section>
+          <section class="persona__feld">
+            <h3 data-i18n="local.persona-h-frust">Frustrationen</h3>
+            <ul>
+              <li data-i18n="local.persona-f1">Social Media zieht sie ins endlose Scrollen, danach fühlt sie sich eher einsamer.</li>
+              <li data-i18n="local.persona-f2">Meetups wirken wie eine große Hürde: „Ich kenne dort ja niemanden.“</li>
+              <li data-i18n="local.persona-f3">Sie weiß nicht, was in ihrer Straße los ist.</li>
+            </ul>
+          </section>
+          <section class="persona__feld persona__feld--design">
+            <h3 data-i18n="local.persona-h-design">Was das für das Design bedeutet</h3>
+            <ul>
+              <li data-i18n="local.persona-d1">Erst zuschauen dürfen, ohne etwas tun zu müssen (Feed, Stories).</li>
+              <li data-i18n="local.persona-d2">Einstieg über Interessen statt über Menschen (Karte mit Filtern).</li>
+              <li data-i18n="local.persona-d3">Ein begrenzter, lokaler Feed statt endlosem Scrollen.</li>
+              <li data-i18n="local.persona-d4">Privatsphäre: Personen nur als ungefähre Fläche sichtbar.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <h2 id="leitfrage" data-i18n="local.h2-frage">Die Leitfrage</h2>
+      <p class="lead" data-i18n="local.p-frage">Wie macht man den ersten Schritt so klein, dass Neugier stärker wird als Zurückhaltung?</p>
+
+      <h2 id="sitemap" data-i18n="local.h2-sitemap">Die Struktur der App</h2>
+      <p data-i18n="local.sitemap-lead">Die Sitemap zeigt, wie ich The Local in fünf Hauptbereiche gegliedert habe. Sie entsprechen der Tab-Leiste, darunter liegen die Funktionen, die dort erreichbar sind.</p>
+      <figure class="fluss">
+        <svg class="fluss__bild fluss__bild--breit" viewBox="0 0 960 384" aria-hidden="true" focusable="false"><rect class="fl-wurzel" x="384.0" y="8" width="160" height="44" rx="22"/><text class="fl-wurzel-text" x="464" y="30.0">The Local</text><path class="fl-ast" d="M464 52 V76 M88 96 V76 H840 V96 M88 76 V96 M276 76 V96 M464 76 V96 M652 76 V96 M840 76 V96 "/><rect class="fl-knoten" x="18" y="96" width="140" height="44" rx="22"/><text class="fl-text fl-text--gross" x="88" y="118">Home</text><path class="fl-ast" d="M36 140 V298 M36 194 H54 M36 246 H54 M36 298 H54 "/><rect class="fl-kind" x="54" y="176" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="127" y="194">Stories</text><rect class="fl-kind" x="54" y="228" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="127" y="246">Your week locally</text><rect class="fl-kind" x="54" y="280" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="127" y="298">Local feed</text><rect class="fl-knoten" x="206" y="96" width="140" height="44" rx="22"/><text class="fl-text fl-text--gross" x="276" y="118">Explore</text><path class="fl-ast" d="M224 140 V246 M224 194 H242 M224 246 H242 "/><rect class="fl-kind" x="242" y="176" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="315" y="194">Search</text><rect class="fl-kind" x="242" y="228" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="315" y="246">Interests</text><rect class="fl-knoten" x="394" y="96" width="140" height="44" rx="22"/><text class="fl-text fl-text--gross" x="464" y="118">Map</text><path class="fl-ast" d="M412 140 V298 M412 194 H430 M412 246 H430 M412 298 H430 "/><rect class="fl-kind" x="430" y="176" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="503" y="194">Interest filters</text><rect class="fl-kind" x="430" y="228" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="503" y="246">Place details</text><rect class="fl-kind" x="430" y="280" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="503" y="298">People (area only)</text><rect class="fl-knoten" x="582" y="96" width="140" height="44" rx="22"/><text class="fl-text fl-text--gross" x="652" y="118">Create</text><path class="fl-ast" d="M600 140 V246 M600 194 H618 M600 246 H618 "/><rect class="fl-kind" x="618" y="176" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="691" y="194">New moment</text><rect class="fl-kind fl-ziel" x="618" y="228" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="691" y="246">Promote event</text><rect class="fl-knoten" x="770" y="96" width="140" height="44" rx="22"/><text class="fl-text fl-text--gross" x="840" y="118">Profile</text><path class="fl-ast" d="M788 140 V350 M788 194 H806 M788 246 H806 M788 298 H806 M788 350 H806 "/><rect class="fl-kind" x="806" y="176" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="879" y="194">My moments</text><rect class="fl-kind" x="806" y="228" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="879" y="246">Saved</text><rect class="fl-kind" x="806" y="280" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="879" y="298">Privacy</text><rect class="fl-kind fl-ziel" x="806" y="332" width="146" height="36" rx="18"/><text class="fl-text fl-text--klein" x="879" y="350">Business profile</text></svg>
+        <svg class="fluss__bild fluss__bild--schmal" viewBox="0 0 320 818" aria-hidden="true" focusable="false"><rect class="fl-wurzel" x="0" y="6" width="140" height="36" rx="18"/><text class="fl-wurzel-text" x="70" y="24">The Local</text><path class="fl-ast" d="M18 42 V647 M18 79 H30 M18 239 H30 M18 363 H30 M18 523 H30 M18 647 H30 "/><rect class="fl-knoten" x="30" y="62" width="170" height="34" rx="17"/><text class="fl-text fl-text--gross" x="115" y="79">Home</text><path class="fl-ast" d="M48 96 V192 M48 120 H60 M48 156 H60 M48 192 H60 "/><rect class="fl-kind" x="60" y="106" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="120">Stories</text><rect class="fl-kind" x="60" y="142" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="156">Your week locally</text><rect class="fl-kind" x="60" y="178" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="192">Local feed</text><rect class="fl-knoten" x="30" y="222" width="170" height="34" rx="17"/><text class="fl-text fl-text--gross" x="115" y="239">Explore</text><path class="fl-ast" d="M48 256 V316 M48 280 H60 M48 316 H60 "/><rect class="fl-kind" x="60" y="266" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="280">Search</text><rect class="fl-kind" x="60" y="302" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="316">Interests</text><rect class="fl-knoten" x="30" y="346" width="170" height="34" rx="17"/><text class="fl-text fl-text--gross" x="115" y="363">Map</text><path class="fl-ast" d="M48 380 V476 M48 404 H60 M48 440 H60 M48 476 H60 "/><rect class="fl-kind" x="60" y="390" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="404">Interest filters</text><rect class="fl-kind" x="60" y="426" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="440">Place details</text><rect class="fl-kind" x="60" y="462" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="476">People (area only)</text><rect class="fl-knoten" x="30" y="506" width="170" height="34" rx="17"/><text class="fl-text fl-text--gross" x="115" y="523">Create</text><path class="fl-ast" d="M48 540 V600 M48 564 H60 M48 600 H60 "/><rect class="fl-kind" x="60" y="550" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="564">New moment</text><rect class="fl-kind fl-ziel" x="60" y="586" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="600">Promote event</text><rect class="fl-knoten" x="30" y="630" width="170" height="34" rx="17"/><text class="fl-text fl-text--gross" x="115" y="647">Profile</text><path class="fl-ast" d="M48 664 V796 M48 688 H60 M48 724 H60 M48 760 H60 M48 796 H60 "/><rect class="fl-kind" x="60" y="674" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="688">My moments</text><rect class="fl-kind" x="60" y="710" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="724">Saved</text><rect class="fl-kind" x="60" y="746" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="760">Privacy</text><rect class="fl-kind fl-ziel" x="60" y="782" width="200" height="28" rx="14"/><text class="fl-text fl-text--klein" x="160" y="796">Business profile</text></svg>
+        <figcaption class="visually-hidden"><span data-i18n="local.sitemap-cap">Sitemap von The Local: fünf Hauptbereiche (Home, Explore, Map, Create, Profile) mit ihren Unterpunkten.</span><ul><li>Home: Stories, Your week locally, Local feed</li><li>Explore: Search, Interests</li><li>Map: Interest filters, Place details, People (area only)</li><li>Create: New moment, Promote event</li><li>Profile: My moments, Saved, Privacy, Business profile</li></ul></figcaption>
+        <p class="fluss__hinweis" data-i18n="local.sitemap-hinweis">Terrakotta umrandet: Funktionen für lokale Unternehmen.</p>
+      </figure>
+
+      <h2 id="userflow" data-i18n="local.h2-flow">Der Weg durch die App</h2>
+      <p data-i18n="local.flow-lead">Mein User Flow zeigt, wie aus Zuschauen Schritt für Schritt Mitmachen wird. Jeder Schritt ist freiwillig: Man kann an jeder Stelle pausieren und später weitermachen.</p>
+      <figure class="fluss">
+        <svg class="fluss__bild fluss__bild--breit" viewBox="0 0 960 290" aria-hidden="true" focusable="false"><defs><marker id="pfeilD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fl-spitze" d="M1 1 L9 5 L1 9 Z"/></marker></defs><image href="assets/img/windsurfer-terrakotta.svg" x="30" y="10" width="22" height="27"/><text class="fl-bahn" x="60" y="30" data-i18n="local.h3-bahn1">Nutzer:in</text><rect class="fl-knoten" x="30" y="50" width="124" height="52" rx="26"/><text class="fl-text" x="92.0" y="76.0" data-i18n="local.f1-t">Öffnen</text><path class="fl-linie" d="M158 76 H181" marker-end="url(#pfeilD)"/><rect class="fl-knoten" x="186" y="50" width="124" height="52" rx="26"/><text class="fl-text" x="248.0" y="76.0" data-i18n="local.f2-t">Zuschauen</text><path class="fl-linie" d="M314 76 H337" marker-end="url(#pfeilD)"/><rect class="fl-knoten" x="342" y="50" width="124" height="52" rx="26"/><text class="fl-text" x="404.0" y="76.0" data-i18n="local.f3-t">Kleine Reaktion</text><path class="fl-linie" d="M470 76 H493" marker-end="url(#pfeilD)"/><rect class="fl-knoten" x="498" y="50" width="124" height="52" rx="26"/><text class="fl-text" x="560.0" y="76.0" data-i18n="local.f4-t">Entdecken</text><path class="fl-linie" d="M626 76 H649" marker-end="url(#pfeilD)"/><rect class="fl-knoten" x="654" y="50" width="124" height="52" rx="26"/><text class="fl-text" x="716.0" y="76.0" data-i18n="local.f5-t">Hingehen</text><path class="fl-linie" d="M782 76 H805" marker-end="url(#pfeilD)"/><rect class="fl-knoten fl-ziel" x="810" y="50" width="124" height="52" rx="26"/><text class="fl-text" x="872.0" y="76.0" data-i18n="local.f6-t">Teilen</text><path class="fl-pause" d="M248.0 106 V120 Q248.0 134 262.0 134 H702.0 Q716.0 134 716.0 120 V106"/><text class="fl-notiz" x="482.0" y="156" text-anchor="middle" data-i18n="local.flow-pause">Jederzeit pausieren, später weitermachen</text><image href="assets/img/windsurfer-terrakotta.svg" x="30" y="182" width="22" height="27"/><text class="fl-bahn" x="60" y="202" data-i18n="local.h3-bahn2">Lokales Unternehmen</text><rect class="fl-knoten" x="30" y="222" width="124" height="52" rx="26"/><text class="fl-text" x="92.0" y="248.0" data-i18n="local.g1-t">Profil</text><path class="fl-linie" d="M158 248 H181" marker-end="url(#pfeilD)"/><rect class="fl-knoten" x="186" y="222" width="124" height="52" rx="26"/><text class="fl-text" x="248.0" y="248.0" data-i18n="local.g2-t">Veröffentlichen</text><path class="fl-linie" d="M314 248 H337" marker-end="url(#pfeilD)"/><rect class="fl-knoten" x="342" y="222" width="124" height="52" rx="26"/><text class="fl-text" x="404.0" y="248.0" data-i18n="local.g3-t">Sichtbar werden</text><path class="fl-linie" d="M470 248 H493" marker-end="url(#pfeilD)"/><rect class="fl-knoten fl-ziel" x="498" y="222" width="124" height="52" rx="26"/><text class="fl-text" x="560.0" y="248.0" data-i18n="local.g4-t">Gäste begrüßen</text></svg>
+        <svg class="fluss__bild fluss__bild--schmal" viewBox="0 0 320 462" aria-hidden="true" focusable="false"><defs><marker id="pfeilM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fl-spitze" d="M1 1 L9 5 L1 9 Z"/></marker></defs><image href="assets/img/windsurfer-terrakotta.svg" x="10" y="8" width="22" height="27"/><text class="fl-bahn" x="40" y="28" data-i18n="local.h3-bahn1">Nutzer:in</text><rect class="fl-knoten" x="10" y="48" width="128" height="46" rx="23"/><text class="fl-text" x="74.0" y="71.0" data-i18n="local.f1-t">Öffnen</text><rect class="fl-knoten" x="182" y="48" width="128" height="46" rx="23"/><text class="fl-text" x="246.0" y="71.0" data-i18n="local.f2-t">Zuschauen</text><rect class="fl-knoten" x="182" y="124" width="128" height="46" rx="23"/><text class="fl-text" x="246.0" y="147.0" data-i18n="local.f3-t">Kleine Reaktion</text><rect class="fl-knoten" x="10" y="124" width="128" height="46" rx="23"/><text class="fl-text" x="74.0" y="147.0" data-i18n="local.f4-t">Entdecken</text><rect class="fl-knoten" x="10" y="200" width="128" height="46" rx="23"/><text class="fl-text" x="74.0" y="223.0" data-i18n="local.f5-t">Hingehen</text><rect class="fl-knoten fl-ziel" x="182" y="200" width="128" height="46" rx="23"/><text class="fl-text" x="246.0" y="223.0" data-i18n="local.f6-t">Teilen</text><path class="fl-linie" d="M142 71 H177" marker-end="url(#pfeilM)"/><path class="fl-linie" d="M246 98 V119" marker-end="url(#pfeilM)"/><path class="fl-linie" d="M178 147 H143" marker-end="url(#pfeilM)"/><path class="fl-linie" d="M74 174 V195" marker-end="url(#pfeilM)"/><path class="fl-linie" d="M142 223 H177" marker-end="url(#pfeilM)"/><text class="fl-notiz" x="160" y="272" text-anchor="middle" data-i18n="local.flow-pause">Jederzeit pausieren, später weitermachen</text><image href="assets/img/windsurfer-terrakotta.svg" x="10" y="292" width="22" height="27"/><text class="fl-bahn" x="40" y="312" data-i18n="local.h3-bahn2">Lokales Unternehmen</text><rect class="fl-knoten" x="10" y="332" width="128" height="46" rx="23"/><text class="fl-text" x="74.0" y="355.0" data-i18n="local.g1-t">Profil</text><rect class="fl-knoten" x="182" y="332" width="128" height="46" rx="23"/><text class="fl-text" x="246.0" y="355.0" data-i18n="local.g2-t">Veröffentlichen</text><rect class="fl-knoten" x="182" y="408" width="128" height="46" rx="23"/><text class="fl-text" x="246.0" y="431.0" data-i18n="local.g3-t">Sichtbar werden</text><rect class="fl-knoten fl-ziel" x="10" y="408" width="128" height="46" rx="23"/><text class="fl-text" x="74.0" y="431.0" data-i18n="local.g4-t">Gäste begrüßen</text><path class="fl-linie" d="M142 355 H177" marker-end="url(#pfeilM)"/><path class="fl-linie" d="M246 382 V403" marker-end="url(#pfeilM)"/><path class="fl-linie" d="M178 431 H143" marker-end="url(#pfeilM)"/></svg>
+        <figcaption class="visually-hidden"><span data-i18n="local.flow-cap">User Flow von The Local: Weg einer Nutzerin oder eines Nutzers vom ersten Öffnen bis zum eigenen Beitrag und Weg eines Unternehmens vom Profil bis zu den ersten Gästen.</span>
+          <h3 data-i18n="local.h3-bahn1">Nutzer:in</h3>
+          <ol>
+            <li><span data-i18n="local.f1-t">Öffnen</span>: <span data-i18n="local.f1-d">Der Feed zeigt Beiträge aus der Nähe.</span></li>
+            <li><span data-i18n="local.f2-t">Zuschauen</span>: <span data-i18n="local.f2-d">Stories und Beiträge ansehen, ohne etwas tun zu müssen.</span></li>
+            <li><span data-i18n="local.f3-t">Kleine Reaktion</span>: <span data-i18n="local.f3-d">Liken, speichern oder kommentieren.</span></li>
+            <li><span data-i18n="local.f4-t">Entdecken</span>: <span data-i18n="local.f4-d">Auf der Karte nach Interessen filtern und einen Ort wählen.</span></li>
+            <li><span data-i18n="local.f5-t">Hingehen</span>: <span data-i18n="local.f5-d">Café, Laden oder Event vor Ort besuchen.</span></li>
+            <li><span data-i18n="local.f6-t">Teilen</span>: <span data-i18n="local.f6-d">Mit dem Plus-Button den eigenen Moment posten.</span></li>
+          </ol>
+          <h3 data-i18n="local.h3-bahn2">Lokales Unternehmen</h3>
+          <ol>
+            <li><span data-i18n="local.g1-t">Profil</span>: <span data-i18n="local.g1-d">Als Unternehmen anlegen und als Ort markieren.</span></li>
+            <li><span data-i18n="local.g2-t">Veröffentlichen</span>: <span data-i18n="local.g2-d">Angebot oder Event als Beitrag erstellen.</span></li>
+            <li><span data-i18n="local.g3-t">Sichtbar werden</span>: <span data-i18n="local.g3-d">Erscheint im Feed und auf der Karte der Umgebung.</span></li>
+            <li><span data-i18n="local.g4-t">Gäste begrüßen</span>: <span data-i18n="local.g4-d">Nachbar:innen kommen vorbei und teilen ihre Momente.</span></li>
+          </ol>
+        </figcaption>
+        <p class="fluss__hinweis" data-i18n="local.flow-hinweis">Die Beiträge der Gäste erscheinen wieder im Feed der Nachbarschaft. Damit schließt sich der Kreis.</p>
+      </figure>
+
+      <h2 id="entscheidungen" data-i18n="local.h2-entscheidungen">Meine Designentscheidungen</h2>
+
+      <h3 data-i18n="local.h3-0">Vertraut wie Instagram</h3>
+      <p data-i18n="local.p-0">Stories, Feed, Likes und Tab-Leiste folgen bewusst bekannten Mustern. Wer ohnehin Instagram nutzt, muss nichts lernen und fühlt sich sofort zurecht. Für Menschen mit Hemmschwelle ist Vertrautes ein Stück Sicherheit.</p>
+
+      <h3 data-i18n="local.h3-1">Erst zuschauen, dann mitmachen</h3>
+      <p data-i18n="local.p-1">Der Feed zeigt Beiträge von Cafés und Läden in Gehweite, jeweils mit Entfernung. Man kann ohne Druck mitlesen. Liken, Kommentieren und Speichern sind kleine, abgestufte Schritte vor dem eigenen Beitrag.</p>
+
+      <h3 data-i18n="local.h3-2">Entdecken über Interessen statt über Menschen</h3>
+      <p data-i18n="local.p-2">Auf der Karte filtern Kategorien wie Coffee, Bakery, Wellness oder Books die Orte. Der Einstieg läuft über ein Thema, das man ohnehin mag, nicht über das Ansprechen Fremder.</p>
+
+      <h3 data-i18n="local.h3-3">Privatsphäre als Gestaltungsprinzip</h3>
+      <p data-i18n="local.p-3">Die Legende trennt Orte (Business) von Personen (Person, area). Personen erscheinen nur als ungefähre Fläche, nicht als exakter Punkt. So bleibt der genaue Aufenthaltsort privat.</p>
+
+      <h3 data-i18n="local.h3-4">Fortschritt ohne Vergleich</h3>
+      <p data-i18n="local.p-4">Die Karte „Your week locally“ fasst zusammen, wie viele Momente man gesehen und wo man mitgemacht hat. Sie macht kleine Schritte sichtbar, ohne Ranglisten oder Streaks.</p>
+
+      <h3 data-i18n="local.h3-6">Momente teilen, ohne zu doomscrollen</h3>
+      <p data-i18n="local.p-6">Der Inhalt ist auf die Nachbarschaft begrenzt und auf echte Orte ausgerichtet. Ziel ist, dass Beiträge Lust machen, rauszugehen, statt Menschen am Bildschirm zu halten.</p>
+
+      <h3 data-i18n="local.h3-7">Lokale Unternehmen unterstützen</h3>
+      <p data-i18n="local.p-7">Unternehmen erscheinen als markierte Orte im Feed und auf der Karte und können Angebote und Events promoten. Nutzer:innen unterstützen so, was in ihrem Viertel wirklich zählt, und treffen dort andere Menschen.</p>
+
+      <h3 data-i18n="local.h3-5">Beitragen ist immer einen Tap entfernt</h3>
+      <p data-i18n="local.p-5">Die Navigation hat vier Bereiche (Home, Explore, Map, Profile) und in der Mitte einen hervorgehobenen Plus-Button. So ist das Mitmachen jederzeit erreichbar, ohne das Entdecken zu verdrängen.</p>
+
+      <h2 id="stand" data-i18n="local.h2-stand">Stand und nächste Schritte</h2>
+      <p data-i18n="local.p-stand">The Local ist ein Konzept in Figma. Es ist weder umgesetzt noch mit Nutzer:innen getestet. Als Nächstes würde ich mit einem klickbaren Prototyp prüfen:</p>
+      <ul>
+        <li data-i18n="local.li-1">ob Menschen mit Hemmschwelle den Feed tatsächlich als Einstieg nutzen und danach den nächsten Schritt wagen,</li>
+        <li data-i18n="local.li-2">ob die ungefähre Fläche statt eines Punktes als sicher empfunden wird,</li>
+        <li data-i18n="local.li-4">ob lokale Unternehmen in Beiträgen und Events einen echten Nutzen sehen,</li>
+        <li data-i18n="local.li-5">ob Beiträge Menschen tatsächlich nach draußen führen, statt nur mehr Bildschirmzeit zu erzeugen,</li>
+        <li data-i18n="local.li-3">ob „Your week locally“ motiviert oder unbewusst unter Druck setzt.</li>
+      </ul>
+
+      <h2 id="lernen" data-i18n="local.h2-lernen">Was ich mitnehme</h2>
+      <p data-i18n="local.p-lernen">Bei Produkten, die Menschen zu etwas Neuem bewegen sollen, entscheidet die Größe des ersten Schritts. Und Datenschutz gehört von Anfang an in die Gestaltung, nicht erst in die Einstellungen.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>Tarifa · 36.0° N</p>
+    <p><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></p>
+    <p><small>© 2026 Yasmina Yürük</small></p>
+  </footer>
+</body>
+</html>

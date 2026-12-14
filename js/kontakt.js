@@ -7,7 +7,7 @@
   const formular = document.querySelector(".kontakt-formular");
   if (!formular) return;
 
-  const EMPFAENGER = "yasmina.yueruek@iu-study.org";
+  const EMPFAENGER = "yas.yueruek@gmail.com";
   const status = formular.querySelector(".formular-status");
   const nachricht = formular.querySelector("#kontakt-nachricht");
   const zaehler = formular.querySelector("#kontakt-nachricht-zaehler");
