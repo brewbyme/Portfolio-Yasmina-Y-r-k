@@ -2246,3 +2246,20 @@ main h2[id] {
   .faecher li:nth-child(2):nth-last-child(2) { transform: rotate(0deg); }
   .faecher li:nth-child(3):nth-last-child(1) { transform: translateY(1rem) rotate(6deg); }
 }
+
+/* Prototyp-Screens (Bildstreifen) */
+.screens {
+  margin: 1.5rem 0 2rem;
+}
+
+.screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(31, 42, 72, 0.12);
+}
+
+.screens--schmal img {
+  max-width: 34rem;
+}
