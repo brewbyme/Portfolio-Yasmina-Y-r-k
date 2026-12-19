@@ -2263,3 +2263,36 @@ main h2[id] {
 .screens--schmal img {
   max-width: 34rem;
 }
+
+/* Case-Study-Kopf: Fakten und Hero-Bild */
+.fakten {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.35);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.fakten dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--farbe-meer-text);
+}
+
+.fakten dd {
+  margin: 0.2rem 0 0;
+  font-size: 1rem;
+}
+
+@media (min-width: 700px) {
+  .fakten {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.screens--hero {
+  margin-top: 0;
+}

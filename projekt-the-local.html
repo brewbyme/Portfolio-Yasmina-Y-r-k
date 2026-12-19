@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-18d">
-  <script src="js/farbschema.js?v=2026-12-18d"></script>
-  <script src="js/sprache.js?v=2026-12-18d"></script>
+  <link rel="stylesheet" href="css/style.css?v=2026-12-18e">
+  <script src="js/farbschema.js?v=2026-12-18e"></script>
+  <script src="js/sprache.js?v=2026-12-18e"></script>
 </head>
 <body>
   <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
@@ -65,21 +65,29 @@
     <p><a href="projekte.html" data-i18n="local.zurueck">← Alle Projekte</a></p>
 
     <article class="karte karte-breit" aria-labelledby="local-titel">
-      <div class="projekt-bild-paar">
-        <img data-i18n-attr="alt:projekte.bild2" class="projekt-bild" src="assets/img/projekte/the-local-feed.jpg" alt="Social-Feed der App „The Local“ mit einem Beitrag eines Cafés aus der Nachbarschaft">
-        <img data-i18n-attr="alt:projekte.bild3" class="projekt-bild" src="assets/img/projekte/the-local-map.jpg" alt="Kartenansicht der App „The Local“ mit Orten in der Nachbarschaft">
-      </div>
       <p class="projekt-tag">Personal Concept · Mobile App · UX/UI Design · Figma</p>
       <h1 id="local-titel">The Local</h1>
       <p class="projekt-meta">Discover your neighbourhood. Connect with your community.</p>
+
+      <dl class="fakten">
+        <div><dt data-i18n="local.fakt-rolle">Rolle</dt><dd data-i18n="local.fakt-rolle-v">Konzept und UX/UI-Design</dd></div>
+        <div><dt data-i18n="local.fakt-art">Art</dt><dd data-i18n="local.fakt-art-v">Persönliches Konzept, Mobile App</dd></div>
+        <div><dt data-i18n="local.fakt-tools">Tools</dt><dd>Figma, Figma Make</dd></div>
+        <div><dt data-i18n="local.fakt-stand">Stand</dt><dd data-i18n="local.fakt-stand-v">Klickbarer Prototyp, ungetestet</dd></div>
+      </dl>
+
+      <figure class="screens screens--hero">
+        <img data-i18n-attr="alt:local.hero-alt" src="assets/img/projekte/the-local-hero.jpg" alt="Drei Screens von The Local: Feed mit Stories, Karte mit Personenkarte und der Schritt „Wo und wer“ beim Angebot erstellen." width="1560" height="1180">
+        <figcaption class="fluss__hinweis">Map: © GeoBasis-DE / BKG, CC BY 4.0</figcaption>
+      </figure>
 
       <nav class="seitennavi" aria-labelledby="seitennavi-titel">
         <p id="seitennavi-titel" class="seitennavi__titel" data-i18n="local.toc">Auf dieser Seite</p>
         <ul>
           <li><a href="#idee" data-i18n="local.h2-idee">Die Ausgangsidee</a></li>
+          <li><a href="#leitfrage" data-i18n="local.h2-frage">Die Leitfrage</a></li>
           <li><a href="#probleme" data-i18n="local.h2-ps">Probleme und Lösungen</a></li>
           <li><a href="#persona" data-i18n="local.h2-persona">Meine Proto-Persona</a></li>
-          <li><a href="#leitfrage" data-i18n="local.h2-frage">Die Leitfrage</a></li>
           <li><a href="#sitemap" data-i18n="local.h2-sitemap">Die Struktur der App</a></li>
           <li><a href="#userflow" data-i18n="local.h2-flow">Der Weg durch die App</a></li>
           <li><a href="#treffen" data-i18n="local.h2-treffen">Vom Angebot zum Treffen</a></li>
@@ -91,6 +99,9 @@
 
       <h2 id="idee" data-i18n="local.h2-idee">Die Ausgangsidee</h2>
       <p data-i18n="local.p-idee">Viele kennen ihr Viertel kaum. The Local senkt die Hürde: erst zuschauen, dann in kleinen Schritten mitmachen. Menschen teilen Momente, lokale Unternehmen bewerben Angebote und Events.</p>
+
+      <h2 id="leitfrage" data-i18n="local.h2-frage">Die Leitfrage</h2>
+      <p class="lead" data-i18n="local.p-frage">Wie macht man den ersten Schritt so klein, dass Neugier stärker wird als Zurückhaltung?</p>
 
       <h2 id="probleme" data-i18n="local.h2-ps">Probleme und Lösungen</h2>
       <ul class="ps">
@@ -179,9 +190,6 @@
           </section>
         </div>
       </div>
-
-      <h2 id="leitfrage" data-i18n="local.h2-frage">Die Leitfrage</h2>
-      <p class="lead" data-i18n="local.p-frage">Wie macht man den ersten Schritt so klein, dass Neugier stärker wird als Zurückhaltung?</p>
 
       <h2 id="sitemap" data-i18n="local.h2-sitemap">Die Struktur der App</h2>
       <figure class="fluss">
