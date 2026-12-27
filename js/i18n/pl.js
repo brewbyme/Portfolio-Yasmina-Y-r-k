@@ -134,6 +134,7 @@ window.UEBERSETZUNGEN.pl = {
   "ueber.li-11": "Niemiecki (język ojczysty)",
   "ueber.li-12": "Polski (język ojczysty)",
   "ueber.li-13": "Angielski (biegle w kontekście zawodowym)",
+  "ueber.li-spanisch": "Hiszpański (poziom początkujący)",
   "ueber.h2-14": "Dlaczego Tarifa?",
   "ueber.p-15": "Mój tata zawsze nazywał Tarifę swoim domem i wciąż do niej wracał. Dzięki niemu to miejsce stało się domem także dla mnie. Wiatr, windsurferzy i fale cieśniny kształtują wygląd tej strony. Fale symbolizują moją więź z tatą.",
   "ueber.h2-16": "Kontakt i profile",

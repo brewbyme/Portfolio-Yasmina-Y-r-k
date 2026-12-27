@@ -3896,8 +3896,9 @@ body .hero--seite .hero__menue li a[aria-current] {
   translate: -50% -50%;
 }
 
+/* Gipfel laut Vermessungspunkt 107754 des IGN: 36,0731° N, 5,6581° W */
 .landkarte__ort--pena {
-  top: 17%;
+  top: 21.7%;
   left: 54.4%;
   translate: -50% -50%;
 }

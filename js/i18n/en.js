@@ -134,6 +134,7 @@ window.UEBERSETZUNGEN.en = {
   "ueber.li-11": "German (native)",
   "ueber.li-12": "Polish (native)",
   "ueber.li-13": "English (business fluent)",
+  "ueber.li-spanisch": "Spanish (beginner)",
   "ueber.h2-14": "Why Tarifa?",
   "ueber.p-15": "My father always called Tarifa his home and kept returning there. Through him, this place has become a home for me too. The wind, the windsurfers and the waves of the Strait shape the design of this website. The waves stand for my connection to my father.",
   "ueber.h2-16": "Contact and profiles",

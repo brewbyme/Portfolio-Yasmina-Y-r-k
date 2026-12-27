@@ -134,6 +134,7 @@ window.UEBERSETZUNGEN.es = {
   "ueber.li-11": "Alemán (lengua materna)",
   "ueber.li-12": "Polaco (lengua materna)",
   "ueber.li-13": "Inglés (nivel profesional)",
+  "ueber.li-spanisch": "Español (nivel principiante)",
   "ueber.h2-14": "¿Por qué Tarifa?",
   "ueber.p-15": "Mi padre siempre llamó a Tarifa su hogar y volvía allí una y otra vez. Gracias a él, este lugar se ha convertido también en mi hogar. El viento, los windsurfistas y las olas del Estrecho inspiran el diseño de esta web. Las olas representan mi vínculo con mi padre.",
   "ueber.h2-16": "Contacto y perfiles",
