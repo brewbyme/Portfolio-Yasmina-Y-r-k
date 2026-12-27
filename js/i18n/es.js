@@ -297,7 +297,7 @@ window.UEBERSETZUNGEN.es = {
   "daily.h2-idee": "De qué se trata",
   "daily.p-idee1": "Los buenos propósitos suelen ser demasiado grandes. Daily Challenges los convierte en un pequeño paso al día: leer diez páginas, caminar un cuarto de hora, hacer un boceto. Después anotas brevemente cómo fue.",
   "daily.knopf": "Prueba la app",
-  "daily.knopf-hinweis": "En inglés, con datos de ejemplo o tus propios retos. Sin cuenta.",
+  "daily.knopf-hinweis": "En inglés o alemán, con datos de ejemplo o tus propios retos. Sin cuenta.",
   "daily.h2-frage": "La pregunta guía",
   "daily.p-frage": "¿Cómo seguir adelante sin presión, rankings ni culpa?",
   "daily.h2-entscheidungen": "Mis decisiones de diseño",

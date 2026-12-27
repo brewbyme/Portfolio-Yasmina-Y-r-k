@@ -297,7 +297,7 @@ window.UEBERSETZUNGEN.en = {
   "daily.h2-idee": "What it’s about",
   "daily.p-idee1": "Good intentions are often too big. Daily Challenges turns them into one small step a day: read ten pages, walk for fifteen minutes, draw a sketch. Afterwards you briefly note how it went.",
   "daily.knopf": "Try the app",
-  "daily.knopf-hinweis": "With sample data or your own challenges. No account needed.",
+  "daily.knopf-hinweis": "In English or German, with sample data or your own challenges. No account needed.",
   "daily.h2-frage": "The guiding question",
   "daily.p-frage": "How do you keep going without pressure, rankings or guilt?",
   "daily.h2-entscheidungen": "My design decisions",

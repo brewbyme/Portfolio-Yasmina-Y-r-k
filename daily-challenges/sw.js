@@ -1,8 +1,15 @@
 // Offline-Speicher: Mit Netz gilt immer die aktuelle Fassung, ohne Netz die zuletzt geladene.
 // Nummer zusammen mit ?v=… in index.html erhöhen, dann werden alte Dateien gelöscht.
-var SPEICHER = "daily-challenges-2";
+var NR = 4;
+var SPEICHER = "daily-challenges-" + NR;
+// Gleich beim ersten Besuch laden, damit die App danach sofort ohne Netz startet.
+var DATEIEN = ["./", "index.html", "manifest.webmanifest", "img/icon.svg"].concat(
+  ["app.css", "js/symbole.js", "js/deutsch.js", "js/sprache.js", "js/daten.js", "js/speicher.js", "js/ansichten.js", "js/einstellungen.js", "js/app.js"].map(function (d) { return d + "?v=" + NR; }));
 
-self.addEventListener("install", function () { self.skipWaiting(); });
+self.addEventListener("install", function (ev) {
+  self.skipWaiting();
+  ev.waitUntil(caches.open(SPEICHER).then(function (c) { return c.addAll(DATEIEN); }).catch(function () { /* füllt sich dann beim Benutzen */ }));
+});
 self.addEventListener("activate", function (ev) {
   ev.waitUntil(caches.keys().then(function (namen) {
     // Nur eigene alte Speicher löschen, auf der Adresse liegt auch das Portfolio.

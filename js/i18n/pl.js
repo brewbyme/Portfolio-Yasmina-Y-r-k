@@ -297,7 +297,7 @@ window.UEBERSETZUNGEN.pl = {
   "daily.h2-idee": "O co chodzi",
   "daily.p-idee1": "Dobre postanowienia są często za duże. Daily Challenges zamienia je w jeden mały krok dziennie: dziesięć stron książki, kwadrans spaceru, jeden szkic. Potem krótko notujesz, jak było.",
   "daily.knopf": "Wypróbuj aplikację",
-  "daily.knopf-hinweis": "Po angielsku, z przykładowymi danymi lub własnymi wyzwaniami. Bez konta.",
+  "daily.knopf-hinweis": "Po angielsku lub niemiecku, z przykładowymi danymi lub własnymi wyzwaniami. Bez konta.",
   "daily.h2-frage": "Pytanie przewodnie",
   "daily.p-frage": "Jak wytrwać bez presji, rankingów i poczucia winy?",
   "daily.h2-entscheidungen": "Moje decyzje projektowe",
