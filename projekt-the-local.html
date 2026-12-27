@@ -121,7 +121,7 @@
         </div>
       </section>
 
-      <section class="kapitel kapitel--breit">
+      <section class="kapitel kapitel--breit kapitel--demo">
         <h2 id="demo" data-i18n="local.demo-h2">So funktioniert die App</h2>
         <div class="kapitel__inhalt">
         <figure class="demo">
@@ -140,15 +140,17 @@
           <img class="demo__bild" src="assets/img/projekte/demo/chat.jpg" data-eingang="rechts" alt="" width="430" height="932" data-kapitel="3">
         </div>
         <figcaption class="demo__text">
-          <span data-i18n="local.demo-k1">Ein Angebot erstellen</span>
-          <span data-i18n="local.demo-k2" hidden>Menschen und Orte auf der Karte finden</span>
-          <span data-i18n="local.demo-k3" hidden>Anfragen in den Aktivitäten sehen</span>
-          <span data-i18n="local.demo-k4" hidden>Mit Nachbar:innen chatten</span>
+          <ol class="demo__schritte">
+            <li><button type="button" aria-current="step"><span data-i18n="local.demo-k1">Ein Angebot erstellen</span></button></li>
+            <li><button type="button"><span data-i18n="local.demo-k2">Menschen und Orte auf der Karte finden</span></button></li>
+            <li><button type="button"><span data-i18n="local.demo-k3">Anfragen in den Aktivitäten sehen</span></button></li>
+            <li><button type="button"><span data-i18n="local.demo-k4">Mit Nachbar:innen chatten</span></button></li>
+          </ol>
+          <button type="button" class="laeufer__knopf demo__knopf" hidden>
+            <span class="demo__pause" data-i18n="local.demo-pause">Pause</span>
+            <span class="demo__play" data-i18n="local.demo-play" hidden>Abspielen</span>
+          </button>
         </figcaption>
-        <button type="button" class="demo__knopf" hidden>
-          <span class="demo__pause" data-i18n="local.demo-pause">Pause</span>
-          <span class="demo__play" data-i18n="local.demo-play" hidden>Abspielen</span>
-        </button>
       </figure>
         </div>
       </section>

@@ -1786,9 +1786,7 @@ main h2[id] {
 
 /* App-Vorführung */
 .demo {
-  margin: 1.25rem auto 2rem;
-  max-width: 18rem;
-  text-align: center;
+  margin: 0;
 }
 
 .demo__geraet {
@@ -1838,21 +1836,6 @@ main h2[id] {
 
 @keyframes demo-unten {
   from { transform: translateY(100%); }
-}
-
-.demo__text {
-  min-height: 3.2em;
-  margin-top: 0.75rem;
-}
-
-.demo__knopf {
-  padding: 0.4rem 1.1rem;
-  border: 1px solid currentColor;
-  border-radius: 2rem;
-  background: transparent;
-  color: var(--farbe-meer-text);
-  font: inherit;
-  cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4553,5 +4536,106 @@ main.tief {
   .kenntnisse:has(> :nth-child(3)) {
     grid-template-columns: 1.3fr 1.1fr 0.8fr;
     gap: 2.5rem;
+  }
+}
+
+/* App-Vorführung: großes Handy, daneben die vier Schritte */
+.tief .demo {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2rem;
+  max-width: none;
+}
+
+.tief .demo__geraet {
+  width: min(76vw, 20rem);
+  margin-inline: auto;
+  border: clamp(0.3rem, 0.5vw, 0.45rem) solid #081a1b;
+  border-radius: clamp(1.75rem, 2.8vw, 2.75rem);
+  box-shadow: 0 0 0 1px rgb(169 218 211 / 34%), 0 2rem 4rem rgb(0 20 22 / 45%);
+}
+
+.demo__schritte {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo__schritte button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.75rem 0;
+  border: 0;
+  background: none;
+  color: rgb(255 255 255 / 66%);
+  font: inherit;
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: color 300ms ease;
+}
+
+.demo__schritte button:is(:hover, [aria-current]) {
+  color: #ffffff;
+}
+
+.demo__schritte button[aria-current] {
+  font-weight: 700;
+}
+
+.demo__schritte button::before,
+.demo__schritte button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: rgb(169 218 211 / 26%);
+}
+
+.demo__schritte button::after {
+  height: 3px;
+  background: #ff6f55;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.demo__schritte button[aria-current]::after {
+  transform: scaleX(var(--anteil, 0));
+  transition: transform var(--dauer, 0ms) linear;
+}
+
+.demo__knopf {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 860px) {
+  .kapitel--demo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(3rem, 7vw, 8rem);
+  }
+
+  .kapitel--demo > .kapitel__inhalt,
+  .tief .kapitel--demo .demo {
+    display: contents;
+  }
+
+  .tief .demo__geraet {
+    grid-area: 1 / 2 / span 2;
+    width: min(25rem, (100svh - 8rem) * 0.4614);
+    min-width: 17rem;
+  }
+
+  .demo__text {
+    grid-area: 2 / 1;
+    align-self: center;
+  }
+
+  .demo__schritte button {
+    padding: 1.25rem 0;
+    font-size: clamp(1.5rem, 2.1vw, 2.25rem);
   }
 }
