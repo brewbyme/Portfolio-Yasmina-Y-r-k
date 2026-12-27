@@ -12,26 +12,26 @@
 
 :root {
   /* Himmel und Sand */
-  --farbe-himmel: #f4e6d4;
-  --farbe-sand: #e3a46f;
-  --farbe-creme: #f6efe2;
+  --farbe-himmel: #eaf7f4;
+  --farbe-sand: #ff6242;
+  --farbe-creme: #ffffff;
 
   /* Meer, von hell nach dunkel */
-  --farbe-meer-hell: #8ecdc4;
-  --farbe-meer: #3d7f86;
-  --farbe-petrol: #1f5a68;
-  --farbe-tiefsee: #163343;
+  --farbe-meer-hell: #8fe0d3;
+  --farbe-meer: #00857c;
+  --farbe-petrol: #00635c;
+  --farbe-tiefsee: #121716;
 
   /* Akzente und Text */
-  --farbe-terrakotta: #a35a3c;
-  --farbe-text: #1d3b47;
+  --farbe-terrakotta: #f04e30;
+  --farbe-text: #121716;
 
   /* Abgedunkelte Varianten für kleine/normale Schrift (WCAG AA, min. 4.5:1) */
-  --farbe-terrakotta-text: #935136;
-  --farbe-meer-text: #346c72;
+  --farbe-terrakotta-text: #b92c14;
+  --farbe-meer-text: #3d5a57;
 
   /* Formulare */
-  --farbe-feld: #fffaf2;
+  --farbe-feld: #ffffff;
   --farbe-fehler: #a3261f;
 
   /* Semantische Farben: werden im dunklen Farbschema umgestellt */
@@ -39,24 +39,26 @@
   --farbe-akzent: var(--farbe-petrol);
   --tagline-farbe: var(--farbe-terrakotta-text);
   --szene-nacht: transparent;
-  --karte-hintergrund: rgb(250 246 236 / 30%);
-  --karte-rand: rgb(31 74 82 / 18%);
-  --karte-schatten: 0 22px 55px rgb(14 55 65 / 16%);
+  --karte-hintergrund: rgb(250 252 252 / 30%);
+  --karte-rand: rgb(44 69 67 / 18%);
+  --karte-schatten: 0 22px 55px rgb(27 52 50 / 16%);
 
   /* Vorschau-Panel: heller Glas-Look über dem Himmel */
   --panel-rand: rgb(255 255 255 / 75%);
   --panel-verlauf:
     radial-gradient(circle at 18% 12%, rgb(255 255 255 / 60%), transparent 45%),
     linear-gradient(135deg, rgb(255 255 255 / 32%), rgb(255 255 255 / 4%) 60%);
-  --panel-hintergrund: rgb(250 246 236 / 14%);
+  --panel-hintergrund: rgb(250 252 252 / 14%);
   /* Dunkler Glas-Look: Bottom-Sheet über dem Meer und dunkles Farbschema */
   --panel-dunkel-verlauf:
     radial-gradient(circle at 18% 12%, rgb(255 255 255 / 18%), transparent 45%),
     linear-gradient(135deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 2%) 60%);
 
   /* Typografie */
-  --schrift-titel: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --schrift-text: "Karla", "Segoe UI", Arial, sans-serif;
+  --schrift-titel: "Schibsted Grotesk", "Segoe UI", Arial, sans-serif;
+  --titel-staerke: 600;
+  --titel-abstand: -0.02em;
+  --schrift-text: "Sofia Sans Semi Condensed", "Segoe UI", Arial, sans-serif;
 
   color-scheme: light;
 
@@ -76,14 +78,14 @@ body {
   background-color: var(--farbe-seite);
   color: var(--farbe-text);
   font-family: var(--schrift-text);
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.6;
 }
 
 h1,
 h2 {
   font-family: var(--schrift-titel);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.2;
 }
 
@@ -180,7 +182,7 @@ body > header nav a {
 
 body > header nav a[aria-current="page"] {
   color: var(--farbe-terrakotta-text);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 main {
@@ -205,7 +207,7 @@ main p {
 
 /* Hervorgehobene Einleitungszeile (z. B. Über mich) */
 main p.lead {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.15em;
   color: var(--farbe-akzent);
 }
@@ -229,7 +231,14 @@ main p.lead {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% min(0px, calc(var(--banner-hoehe) * 0.62 - 26.25vw));
+  object-position: 50% min(0px, calc(var(--banner-hoehe) * 0.62 - 24.5vw));
+}
+
+/* Schmale Fenster zeigen nur einen Ausschnitt: La Peña bleibt im Bild */
+@media (max-width: 699.98px) {
+  .seiten-banner__bild {
+    object-position: 12% 0;
+  }
 }
 
 .seiten-banner__segler {
@@ -289,46 +298,13 @@ main p.lead {
   display: block;
   padding: 0.3125rem 0.6875rem;
   border-radius: 2px;
-  background-color: rgb(250 246 236 / 92%);
-  box-shadow: 0 2px 3px rgb(23 65 76 / 7%);
+  background-color: rgb(250 252 252 / 92%);
+  box-shadow: 0 2px 3px rgb(36 63 60 / 7%);
   font-size: 0.5625rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
   transition: transform 240ms ease;
-}
-
-.heimwind__boe {
-  display: block;
-  width: auto;
-  height: calc(var(--segler-hoehe) * 0.5);
-  overflow: visible;
-  fill: none;
-  stroke: var(--farbe-text);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  opacity: 0.7;
-}
-
-/* Striche wandern vom Segel weg Richtung Startseite */
-.heimwind__boe path {
-  stroke-dasharray: 44 6 8 6 30 6;
-  animation: heimwind-wehen 7s linear infinite;
-}
-
-.heimwind__boe path:nth-child(2) {
-  animation-duration: 5.5s;
-  opacity: 0.75;
-}
-
-.heimwind__boe path:nth-child(3) {
-  animation-duration: 8.5s;
-}
-
-@keyframes heimwind-wehen {
-  to {
-    stroke-dashoffset: -100;
-  }
 }
 
 .heimwind .seiten-banner__segler {
@@ -337,10 +313,6 @@ main p.lead {
 }
 
 /* Hover/Fokus: Wind frischt auf, Surfer hebt sich wie auf der Startseite */
-.heimwind:hover .heimwind__boe path,
-.heimwind:focus-visible .heimwind__boe path {
-  animation-duration: 1.4s;
-}
 
 .heimwind:hover .heimwind__label,
 .heimwind:focus-visible .heimwind__label {
@@ -349,7 +321,7 @@ main p.lead {
 
 .heimwind:hover .seiten-banner__segler,
 .heimwind:focus-visible .seiten-banner__segler {
-  filter: drop-shadow(0 8px 7px rgb(10 48 59 / 18%));
+  filter: drop-shadow(0 8px 7px rgb(22 47 44 / 18%));
   transform: translateX(-50%) translateY(-6px) rotate(-3deg);
 }
 
@@ -376,9 +348,6 @@ main p.lead {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heimwind__boe path {
-    animation: none;
-  }
 
   .heimwind__label,
   .heimwind .seiten-banner__segler {
@@ -490,84 +459,6 @@ footer p {
   padding: 0;
 }
 
-.hero__nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.segel {
-  position: absolute;
-}
-
-.segel a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(0.5rem, 1vh, 0.875rem);
-  color: var(--farbe-tiefsee);
-  text-decoration: none;
-  transform: translateY(0);
-  transition: transform 240ms ease, filter 240ms ease;
-}
-
-.segel a:hover,
-.segel a:focus-visible,
-.segel a.ist-aktiv {
-  z-index: 2;
-  filter: drop-shadow(0 8px 7px rgb(10 48 59 / 18%));
-  transform: translateY(-9px);
-}
-
-.segel a:focus-visible span {
-  outline: 2px solid var(--farbe-terrakotta-text);
-  outline-offset: 3px;
-}
-
-.segel img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: none;
-}
-
-.segel span {
-  display: block;
-  padding: 0.4375rem 0.75rem;
-  border-radius: 2px;
-  background-color: #faf6ec;
-  box-shadow: 0 2px 3px rgb(23 65 76 / 7%);
-  font-size: clamp(0.875rem, 1.1vw, 1.0625rem);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.segel--ueber-mich {
-  top: 41%;
-  left: 38.125%;
-  width: clamp(2.8125rem, 4.234vw, 4.234rem);
-}
-
-.segel--projekte {
-  top: 45%;
-  left: 65.125%;
-  width: clamp(3.375rem, 5.04vw, 5.041rem);
-}
-
-.segel--blog {
-  top: 57%;
-  left: 25.125%;
-  width: clamp(5.25rem, 8.67vw, 8.669rem);
-}
-
-.segel--impressum {
-  top: 66%;
-  left: 76.125%;
-  width: clamp(6.25rem, 10.283vw, 10.283rem);
-}
-
 .hero__intro {
   position: absolute;
   bottom: calc(7% + 0.375rem);
@@ -578,7 +469,6 @@ footer p {
 
 .hero__intro h2 {
   margin: 0 0 1.3125rem;
-  font-style: italic;
   font-size: 1.5rem;
   line-height: 1.25;
 }
@@ -586,46 +476,17 @@ footer p {
 .hero__intro p {
   margin: 0;
   max-width: none;
-  color: #eadfd0;
+  color: #e5efee;
   font-size: 0.78125rem;
   line-height: 1.6;
 }
 
-.hero__koordinaten {
-  position: absolute;
-  right: clamp(1.125rem, 4.4vw, 4.375rem);
-  bottom: 1.1%;
-  margin: 0;
-  color: #eadfd0;
-  font-size: 0.65625rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-/* Unter 700px: Szene etwas vergrößert, damit der Bergkamm zentriert bleibt;
+/* Unter 700px: Szene breiter als das Fenster, links bleibt La Peña im Bild;
    Windsurfer rücken näher an die Ränder; Koordinaten weichen der Übersicht. */
 @media (max-width: 699.98px) {
   .hero__szene {
-    width: 160%;
-    left: -30%;
-  }
-
-  .segel--ueber-mich {
-    left: 34%;
-  }
-
-  .segel--projekte {
-    left: 68%;
-  }
-
-  .segel--blog {
-    left: 9%;
-  }
-
-  .segel--impressum {
-    top: 58%;
-    left: auto;
-    right: 6%;
+    width: 130%;
+    left: 0;
   }
 
   .hero__intro {
@@ -640,140 +501,12 @@ footer p {
   .hero__intro p {
     font-size: 0.71875rem;
   }
-
-  .hero__koordinaten {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .segel a {
-    transition: none;
-  }
 }
 
 /* ==========================================================
-   Vorschau-Panel (Startseite)
-   ========================================================== */
-
-/* Unsichtbare Klickfläche zum Schließen bei Klick außerhalb des Panels */
-.vorschau-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  background: transparent;
-}
-
-.vorschau-panel {
-  position: absolute;
-  top: 4%;
-  right: clamp(1.5rem, 4vw, 4.5rem);
-  z-index: 21;
-  width: clamp(23.75rem, 40vw, 46rem);
-  padding: clamp(2rem, 2.5vw, 3rem) clamp(2.25rem, 3vw, 3rem) clamp(2rem, 2.5vw, 3rem);
-  border: 1.5px solid var(--panel-rand);
-  border-radius: 12px;
-  background-image: var(--panel-verlauf);
-  background-color: var(--panel-hintergrund);
-  box-shadow: 0 25px 60px rgb(14 55 65 / 30%), inset 0 1px 0 rgb(255 255 255 / 75%), inset 0 0 40px rgb(255 255 255 / 10%);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(0.75rem);
-  transition: opacity 220ms ease, transform 220ms ease;
-  backdrop-filter: blur(36px) saturate(200%);
-  -webkit-backdrop-filter: blur(36px) saturate(200%);
-}
-
-.vorschau-panel.ist-offen {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.vorschau-schliessen {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.875rem;
-  width: 2rem;
-  height: 2rem;
-  display: grid;
-  place-items: center;
-  border: none;
-  background: transparent;
-  color: var(--panel-text, var(--farbe-text));
-  font-family: var(--schrift-titel);
-  font-size: 1.75rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.vorschau-eyebrow {
-  margin: 0;
-  color: var(--panel-text, var(--farbe-terrakotta-text));
-  font-size: 0.6875rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.vorschau-titel {
-  margin: 0.5rem 0 0.875rem;
-  color: var(--panel-text, inherit);
-  font-size: clamp(2rem, 3.2vw, 3.5rem);
-  line-height: 1.05;
-}
-
-.vorschau-text {
-  margin: 0;
-  max-width: 60ch;
-  color: var(--panel-text, var(--farbe-meer-text));
-  font-size: clamp(0.875rem, 1vw, 1rem);
-  line-height: 1.65;
-  /* Zeilenumbrüche aus data-teaser als Absatzwechsel anzeigen */
-  white-space: pre-line;
-}
-
-.vorschau-aktionen {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.25rem;
-  margin-top: clamp(1.25rem, 2vw, 2.5rem);
-}
-
-.vorschau-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding-bottom: 0.1875rem;
-  border-bottom: 1px solid currentColor;
-  color: var(--panel-text, var(--farbe-terrakotta-text));
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
 
 /* Unter 700px: Bottom-Sheet am unteren Rand. Dort liegt die Karte immer
    über dem dunklen Meer, deshalb dunkler Glas-Hintergrund mit heller Schrift. */
-@media (max-width: 699.98px) {
-  .vorschau-panel {
-    top: auto;
-    right: 1rem;
-    bottom: 1.25rem;
-    width: calc(100vw - 2rem);
-    --panel-verlauf: var(--panel-dunkel-verlauf);
-    --panel-hintergrund: rgb(22 51 67 / 55%);
-    --panel-rand: rgb(255 255 255 / 25%);
-    --panel-text: var(--farbe-creme);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vorschau-panel {
-    transition: none;
-  }
-}
-
 /* ==========================================================
    Karten-Grid (Projekte, Blog)
    ========================================================== */
@@ -880,7 +613,7 @@ footer p {
 
 main h3 {
   font-family: var(--schrift-titel);
-  font-weight: 500;
+  font-weight: 400;
   margin: 1.75rem 0 0.4rem;
 }
 
@@ -910,7 +643,7 @@ main h3 {
 .karten-grid--blog article header p.beitrag-untertitel {
   margin: 0.3rem 0 0.5rem;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--farbe-akzent);
 }
 
@@ -1002,27 +735,27 @@ main h3 {
    Gilt bei Systemeinstellung "dunkel", solange keine eigene Wahl
    gespeichert ist, oder wenn über den Umschalter gewählt
    (data-theme am <html>-Element, siehe js/farbschema.js).
-   Kontraste gegen #0f222b: Text 12.6:1, Akzente min. 7.9:1.
+   Kontraste gegen #0d1211: Text 16.8:1, Akzente min. 6.4:1.
    Die Illustrationen werden per Multiplikation mit Nachtblau
-   eingefärbt (Himmel ca. #37516a, Creme-Text darauf ca. 7:1).
+   eingefärbt (Himmel ca. #3b6662, Creme-Text darauf ca. 7:1).
    ========================================================== */
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --farbe-seite: #0f222b;
-  --farbe-text: #ece3d3;
-  --farbe-akzent: #9fd8cf;
-  --farbe-terrakotta-text: #eaa784;
-  --farbe-meer-text: #8fc9c1;
-  --farbe-feld: #132c37;
+  --farbe-seite: #0d1211;
+  --farbe-text: #eef3f1;
+  --farbe-akzent: #6fe0d0;
+  --farbe-terrakotta-text: #ff6242;
+  --farbe-meer-text: #9fcfc8;
+  --farbe-feld: #182120;
   --farbe-fehler: #ff8f85;
   --tagline-farbe: var(--farbe-creme);
-  --szene-nacht: #3a5a80;
-  --karte-hintergrund: rgb(22 51 67 / 55%);
-  --karte-rand: rgb(142 205 196 / 22%);
+  --szene-nacht: #3a5f66;
+  --karte-hintergrund: rgb(33 56 54 / 55%);
+  --karte-rand: rgb(146 201 195 / 22%);
   --karte-schatten: 0 22px 55px rgb(0 0 0 / 35%);
   --panel-verlauf: var(--panel-dunkel-verlauf);
-  --panel-hintergrund: rgb(22 51 67 / 70%);
+  --panel-hintergrund: rgb(33 56 54 / 70%);
   --panel-rand: rgb(255 255 255 / 25%);
   --panel-text: var(--farbe-creme);
 }
@@ -1030,20 +763,20 @@ main h3 {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --farbe-seite: #0f222b;
-    --farbe-text: #ece3d3;
-    --farbe-akzent: #9fd8cf;
-    --farbe-terrakotta-text: #eaa784;
-    --farbe-meer-text: #8fc9c1;
-    --farbe-feld: #132c37;
+    --farbe-seite: #0d1211;
+    --farbe-text: #eef3f1;
+    --farbe-akzent: #6fe0d0;
+    --farbe-terrakotta-text: #ff6242;
+    --farbe-meer-text: #9fcfc8;
+    --farbe-feld: #182120;
     --farbe-fehler: #ff8f85;
     --tagline-farbe: var(--farbe-creme);
-    --szene-nacht: #3a5a80;
-    --karte-hintergrund: rgb(22 51 67 / 55%);
-    --karte-rand: rgb(142 205 196 / 22%);
+    --szene-nacht: #3a5f66;
+    --karte-hintergrund: rgb(33 56 54 / 55%);
+    --karte-rand: rgb(146 201 195 / 22%);
     --karte-schatten: 0 22px 55px rgb(0 0 0 / 35%);
     --panel-verlauf: var(--panel-dunkel-verlauf);
-    --panel-hintergrund: rgb(22 51 67 / 70%);
+    --panel-hintergrund: rgb(33 56 54 / 70%);
     --panel-rand: rgb(255 255 255 / 25%);
     --panel-text: var(--farbe-creme);
   }
@@ -1183,7 +916,7 @@ main h3 {
 
 .hero__einstellungen .farbschema-schalter,
 .hero__einstellungen .sprachwahl select {
-  background-color: rgb(250 246 236 / 35%);
+  background-color: rgb(250 252 252 / 35%);
   color: var(--farbe-text);
 }
 
@@ -1202,7 +935,7 @@ main h3 {
   background-repeat: no-repeat;
   background-position: right 0.875rem center;
   color: var(--farbe-text);
-  font: 600 0.8125rem/1 var(--schrift-text);
+  font: 700 0.8125rem/1 var(--schrift-text);
   letter-spacing: 0.08em;
   cursor: pointer;
   appearance: none;
@@ -1255,10 +988,6 @@ html.sprache-laedt body {
 }
 
 /* Weit draußen ist der Surfer klein: Windstoß nicht kleiner als auf den
-   anderen Seiten */
-.seiten-banner--fern .heimwind__boe {
-  height: 2.4rem;
-}
 
 .fehler-karte {
   text-align: center;
@@ -1294,7 +1023,7 @@ html.sprache-laedt body {
 .fehler-ziele a {
   display: inline-block;
   padding: 0.5rem 0.25rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* ==========================================================
@@ -1317,10 +1046,7 @@ html.sprache-laedt body {
   .sprunglink,
   .seiten-banner,
   body > header nav,
-  .hero__szene,
-  .vorschau-panel,
-  .vorschau-overlay,
-  .segel img {
+  .hero__szene {
     display: none !important;
   }
 
@@ -1398,35 +1124,15 @@ html.sprache-laedt body {
   }
 
   .hero__wortmarke,
-  .segel,
-  .hero__intro,
-  .hero__koordinaten {
+  .hero__intro {
     position: static;
     width: auto;
   }
 
   .hero__wortmarke p,
   .hero__intro,
-  .hero__intro p,
-  .hero__koordinaten {
+  .hero__intro p {
     color: #000;
-  }
-
-  .hero__nav ul {
-    margin: 1.5rem 0;
-  }
-
-  .segel a {
-    display: block;
-    color: #000;
-  }
-
-  .segel span {
-    display: inline;
-    padding: 0;
-    background: none;
-    box-shadow: none;
-    font-size: 11pt;
   }
 
   footer {
@@ -1459,7 +1165,7 @@ html.sprache-laedt body {
 }
 
 .feld label {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
 }
 
@@ -1497,7 +1203,7 @@ html.sprache-laedt body {
   margin: 0;
   color: var(--farbe-fehler);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .feld-fehler:empty {
@@ -1547,7 +1253,7 @@ html.sprache-laedt body {
   background-color: var(--farbe-petrol);
   color: var(--farbe-creme);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: background-color 180ms ease;
@@ -1564,7 +1270,7 @@ html.sprache-laedt body {
 
 .formular-status {
   margin: 0;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--farbe-akzent);
 }
 
@@ -1706,7 +1412,7 @@ html.sprache-laedt body {
   color: var(--farbe-seite);
   font-family: var(--schrift-titel);
   font-size: 2.75rem;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1;
 }
 
@@ -1729,7 +1435,6 @@ html.sprache-laedt body {
   margin: 1rem 0 0;
   font-family: var(--schrift-titel);
   font-size: 1.1rem;
-  font-style: italic;
   line-height: 1.4;
 }
 
@@ -1825,7 +1530,7 @@ html.sprache-laedt body {
   fill: var(--farbe-text);
   font-family: var(--schrift-text);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   text-anchor: middle;
   dominant-baseline: central;
 }
@@ -1856,8 +1561,7 @@ html.sprache-laedt body {
 .fl-notiz {
   fill: var(--farbe-meer-text);
   font-family: var(--schrift-titel);
-  font-size: 16px;
-  font-style: italic;
+  font-size: 14px;
 }
 
 .fluss__hinweis {
@@ -1876,7 +1580,7 @@ html.sprache-laedt body {
   fill: var(--farbe-seite);
   font-family: var(--schrift-titel);
   font-size: 21px;
-  font-weight: 600;
+  font-weight: 400;
   text-anchor: middle;
   dominant-baseline: central;
 }
@@ -1976,111 +1680,16 @@ main h2[id] {
    Als Fächer über dem Segel bei Hover und Tastaturfokus.
    ========================================================== */
 
-.faecher {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.faecher {
-  display: none;
-}
-
-.segel .faecher a {
-  display: block;
-  overflow: hidden;
-  border-radius: 8px;
-  background-color: var(--farbe-creme);
-  color: var(--farbe-tiefsee);
-  text-decoration: none;
-}
-
-.faecher img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.faecher strong {
-  display: block;
-  padding: 0.375rem 0.5rem 0.5rem;
-  font-family: var(--schrift-titel);
-  font-size: 1rem;
-  line-height: 1.1;
-  text-align: center;
-}
-
-
 @media (hover: hover) and (min-width: 700px) {
-
-  .segel--projekte:hover,
-  .segel--projekte:focus-within {
-    z-index: 3;
-  }
 
   /* Der untere Innenabstand überbrückt die Lücke zum Segel,
      damit der Fächer beim Hinüberfahren offen bleibt */
-  .faecher {
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    display: flex;
-    gap: 0.5rem;
-    padding-bottom: 1.5rem;
-    visibility: hidden;
-    opacity: 0;
-    transform: translate(-50%, 1rem);
-    transition: opacity 220ms ease, transform 220ms ease, visibility 0s 220ms;
-  }
-
-  .segel--projekte:not(.faecher-aus):hover .faecher,
-  .segel--projekte:not(.faecher-aus):has(a:focus-visible) .faecher {
-    visibility: visible;
-    opacity: 1;
-    transform: translate(-50%, 0);
-    transition-delay: 0s;
-  }
-
-  .faecher li {
-    width: clamp(6.5rem, 10vw, 9.5rem);
-  }
-
-  .faecher li:nth-child(1) { transform: translateY(1.25rem) rotate(-8deg); }
-  .faecher li:nth-child(2) { transform: rotate(-3deg); }
-  .faecher li:nth-child(3) { transform: rotate(3deg); }
-  .faecher li:nth-child(4) { transform: translateY(1.25rem) rotate(8deg); }
-
-  .segel .faecher a {
-    box-shadow: 0 10px 24px rgb(5 25 35 / 35%);
-    transform: none;
-    transition: transform 180ms ease;
-  }
-
-  .segel .faecher a:hover,
-  .segel .faecher a:focus-visible {
-    filter: none;
-    transform: translateY(-8px) scale(1.06);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .faecher,
-  .segel .faecher a {
-    transition: none;
-  }
-}
-
-@media print {
-  .faecher {
-    display: none !important;
-  }
 }
 
 /* Startseite: besser lesbare Textgrößen */
 .hero__wortmarke p {
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.12em;
 }
 
@@ -2099,10 +1708,6 @@ main h2[id] {
   line-height: 1.55;
 }
 
-.hero__koordinaten {
-  font-size: 0.8125rem;
-}
-
 @media (max-width: 699.98px) {
   .hero__intro {
     bottom: 3%;
@@ -2116,137 +1721,19 @@ main h2[id] {
   .hero__intro p {
     font-size: 1rem;
   }
-
-  .segel--ueber-mich {
-    top: 36%;
-  }
-
-  .segel--projekte {
-    top: 38%;
-  }
-
-  .segel--blog {
-    top: 52%;
-  }
-
-  .segel--impressum {
-    top: 53%;
-  }
 }
 
 /* Projektkarten im Postkarten-Stil */
-.segel .faecher a {
-  padding: 0.375rem 0.375rem 0;
-  border-radius: 6px;
-}
-
-.faecher img {
-  border-radius: 3px;
-}
-
-.faecher small {
-  display: block;
-  padding-bottom: 0.5rem;
-  color: #935136;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-.faecher strong {
-  padding-bottom: 0.125rem;
-  font-size: 1.125rem;
-}
 
 /* Bildausschnitt je Projekt */
 [href="projekt-heliopas.html"] img { object-position: 35% 50%; }
 [href="projekt-the-local.html"] img { object-position: 50% 0; }
 
-@media (hover: hover) and (min-width: 700px) {
-  .faecher li {
-    width: min(clamp(6.5rem, 12vw, 11rem), 20vh);
-    opacity: 0;
-    translate: 0 1.5rem;
-    transition: opacity 200ms ease, translate 260ms ease;
-  }
-
-  .faecher img {
-    aspect-ratio: 4 / 5;
-  }
-
-  .segel--projekte:not(.faecher-aus):hover .faecher li,
-  .segel--projekte:not(.faecher-aus):has(a:focus-visible) .faecher li {
-    opacity: 1;
-    translate: 0 0;
-  }
-
-  .segel--projekte:hover .faecher li:nth-child(2) { transition-delay: 60ms; }
-  .segel--projekte:hover .faecher li:nth-child(3) { transition-delay: 120ms; }
-  .segel--projekte:hover .faecher li:nth-child(4) { transition-delay: 180ms; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .faecher li {
-    transition: none !important;
-  }
-}
-
 /* Echte Postkarte: Querformat und Briefmarke */
-.segel .faecher a {
-  position: relative;
-  padding: 0.5rem 0.5rem 0;
-  border-radius: 3px;
-  background-color: #fbf5e8;
-}
-
-.faecher img {
-  border-radius: 0;
-}
 
 /* Briefmarke mit gezacktem Rand */
-.faecher a::after {
-  content: "";
-  position: absolute;
-  top: 0.125rem;
-  right: 0.125rem;
-  width: 2rem;
-  height: 2.5rem;
-  border: 3px dotted #fbf5e8;
-  background: #8ecdc4 url("../assets/img/windsurfer-terrakotta.svg") center / 70% no-repeat;
-  box-shadow: 0 1px 3px rgb(5 25 35 / 35%);
-  transform: rotate(4deg);
-}
-
-.faecher strong {
-  padding-top: 0.375rem;
-  font-style: italic;
-  text-align: left;
-}
-
-.faecher small {
-  margin-top: 0.125rem;
-  padding-top: 0.25rem;
-  border-top: 1px solid rgb(22 51 67 / 25%);
-  text-align: left;
-}
-
-@media (hover: hover) and (min-width: 700px) {
-  .faecher li {
-    width: min(clamp(7rem, 13vw, 12.5rem), 26vh);
-  }
-
-  .faecher img {
-    aspect-ratio: 3 / 2;
-  }
-}
 
 /* Fächer mit drei Karten */
-@media (hover: hover) and (min-width: 700px) {
-  .faecher li:nth-child(1):nth-last-child(3) { transform: translateY(1rem) rotate(-6deg); }
-  .faecher li:nth-child(2):nth-last-child(2) { transform: rotate(0deg); }
-  .faecher li:nth-child(3):nth-last-child(1) { transform: translateY(1rem) rotate(6deg); }
-}
-
 /* Prototyp-Screens (Bildstreifen) */
 .screens {
   margin: 1.5rem 0 2rem;
@@ -2295,4 +1782,2654 @@ main h2[id] {
 
 .screens--hero {
   margin-top: 0;
+}
+
+/* App-Vorführung */
+.demo {
+  margin: 1.25rem auto 2rem;
+  max-width: 18rem;
+  text-align: center;
+}
+
+.demo__geraet {
+  position: relative;
+  aspect-ratio: 430 / 932;
+  overflow: hidden;
+  border: 0.5rem solid #232a29;
+  border-radius: 2rem;
+  background: #fafcfb;
+}
+
+.demo__bild {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.demo__bild.war-aktiv {
+  opacity: 1;
+  z-index: 1;
+}
+
+.demo__bild.ist-aktiv {
+  opacity: 1;
+  z-index: 2;
+  animation: demo-weich 0.8s ease both;
+}
+
+.demo__bild.ist-aktiv[data-eingang="rechts"] {
+  animation: demo-rechts 0.65s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.demo__bild.ist-aktiv[data-eingang="unten"] {
+  animation: demo-unten 0.7s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes demo-weich {
+  from { opacity: 0; }
+}
+
+@keyframes demo-rechts {
+  from { transform: translateX(100%); }
+}
+
+@keyframes demo-unten {
+  from { transform: translateY(100%); }
+}
+
+.demo__text {
+  min-height: 3.2em;
+  margin-top: 0.75rem;
+}
+
+.demo__knopf {
+  padding: 0.4rem 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--farbe-meer-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo__bild.demo__bild.ist-aktiv {
+    animation: none;
+  }
+}
+
+@media print {
+  .demo__knopf {
+    display: none;
+  }
+}
+
+/* ==========================================================
+   Startseite: bewegtes Meer (js/meer.js) über der Illustration
+   ========================================================== */
+
+.hero {
+  --sonne-x: 88%;
+  --sonne-y: 32%;
+}
+
+.hero__meer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__meer[hidden] {
+  display: none;
+}
+
+/* Tief stehende Sonne, im dunklen Farbschema der Mond */
+.hero__sonne {
+  position: absolute;
+  top: var(--sonne-y);
+  left: var(--sonne-x);
+  width: clamp(3.5rem, 6vw, 6rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #ff6242;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .hero__sonne {
+  background-color: #eaf7f4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero__sonne {
+    background-color: #eaf7f4;
+  }
+}
+
+.meer-schalter {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background-color: rgb(250 252 252 / 35%);
+  color: var(--farbe-text);
+  cursor: pointer;
+}
+
+.meer-schalter[hidden],
+.meer-schalter .symbol-play,
+.meer-schalter[aria-pressed="true"] .symbol-pause {
+  display: none;
+}
+
+.meer-schalter[aria-pressed="true"] .symbol-play {
+  display: block;
+}
+
+.meer-schalter:focus-visible {
+  outline: 3px solid var(--farbe-terrakotta);
+  outline-offset: 3px;
+}
+
+/* Name groß wie auf einem Reiseplakat */
+.hero__wortmarke h1 {
+  font-size: clamp(2.25rem, 6.2vw, 6.25rem);
+  letter-spacing: -0.02em;
+}
+
+/* Surfer gleiten beim Laden ins Bild */
+@keyframes segel-rein {
+  from {
+    opacity: 0;
+    translate: -8vw 0;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .hero {
+    --sonne-x: 88%;
+    --sonne-y: 17%;
+  }
+
+  .hero__wortmarke {
+    top: 6.25rem;
+  }
+}
+
+@media print {
+  .hero__meer,
+  .hero__sonne,
+  .meer-schalter {
+    display: none !important;
+  }
+}
+
+/* Einleitung und Blog-Segel mit Abstand zueinander */
+.hero__intro h2 {
+  font-size: 1.5rem;
+}
+
+@media (min-width: 700px) {
+  .hero__intro {
+    bottom: 4%;
+    left: clamp(1.5rem, 4.5vw, 4.5rem);
+    width: 22rem;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .hero__intro h2 {
+    font-size: 1.3125rem;
+  }
+}
+
+/* ==========================================================
+   Unterseiten: Tauchgang (js/meer.js im Banner,
+   unten der Grund.
+   Text außerhalb der Karten ist deshalb in beiden Schemata hell.
+   ========================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+.unterwasser {
+  --tiefe-oben: #00635c;
+  --karte-hintergrund: #ffffff;
+  --karte-schatten: 0 24px 60px rgb(10 21 20 / 38%);
+  position: relative;
+  background: linear-gradient(#00635c, #25413e 25%, #1c3633 60%, #10211f);
+}
+
+:root[data-theme="dark"] .unterwasser {
+  --tiefe-oben: #203936;
+  --karte-hintergrund: #182a28;
+  background: linear-gradient(#203936, #192e2c 30%, #122220 65%, #091312);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .unterwasser {
+    --tiefe-oben: #203936;
+    --karte-hintergrund: #182a28;
+    background: linear-gradient(#203936, #192e2c 30%, #122220 65%, #091312);
+  }
+}
+
+.unterwasser > header,
+.unterwasser > header > p:nth-child(n),
+.unterwasser > header > p:first-child a,
+.unterwasser > header a,
+.unterwasser > header nav a[aria-current="page"],
+.unterwasser > main > :is(h1, p),
+.unterwasser > main > p a,
+.unterwasser > footer,
+.unterwasser > footer a {
+  color: var(--auf-wasser);
+}
+
+.unterwasser > header nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.45em;
+}
+
+.unterwasser > header :is(.farbschema-schalter, .meer-schalter, .sprachwahl select) {
+  background-color: rgb(255 255 255 / 8%);
+  color: var(--auf-wasser);
+}
+
+.unterwasser > header .sprachwahl option {
+  color: #121716;
+}
+
+.unterwasser :is(.karte, .karten-grid > article) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 10px;
+}
+
+.unterwasser > main h1 {
+  font-size: clamp(2.25rem, 6vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+/* Banner: höher, damit das 3D-Meer Platz hat */
+.seiten-banner {
+  --banner-hoehe: 11rem;
+  --segler-hoehe: 7rem;
+  --segler-halb: 2.83rem;
+  --segler-unten: 14%;
+  isolation: isolate;
+}
+
+.seiten-banner .hero__sonne {
+  z-index: 1;
+  width: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.seiten-banner {
+  --sonne-x: 84%;
+  --sonne-y: 34%;
+}
+
+.seiten-banner .hero__meer {
+  z-index: 0;
+}
+
+.seiten-banner__segler,
+.seiten-banner--fern .seiten-banner__segler {
+  bottom: var(--segler-unten);
+  left: var(--segler-mitte);
+  height: var(--segler-hoehe);
+  margin-left: calc(var(--segler-halb) * -1);
+  transform: none;
+  transform-origin: 50% 94%;
+  view-transition-name: seglerin;
+}
+
+.heimwind:hover .seiten-banner__segler,
+.heimwind:focus-visible .seiten-banner__segler {
+  transform: translateY(-6px);
+}
+
+@media (min-width: 900px) {
+  .seiten-banner {
+    --banner-hoehe: 17rem;
+    --segler-hoehe: 11rem;
+    --segler-halb: 4.44rem;
+  }
+}
+
+.seiten-banner--fern {
+  --segler-mitte: 74%;
+  --segler-hoehe: 4rem;
+  --segler-halb: 1.62rem;
+  --segler-unten: 24%;
+}
+
+.unterwasser > footer {
+  margin-top: 4rem;
+  border-top-color: rgb(146 201 195 / 35%);
+}
+
+/* Karten treiben beim Scrollen herauf */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .unterwasser :is(.karte, .karten-grid > article) {
+      animation: auftauchen linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 260px;
+    }
+  }
+}
+
+@keyframes auftauchen {
+  from { translate: 0 70px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+}
+
+@media (max-width: 599.98px) {
+  .unterwasser > header .kopf-einstellungen {
+    gap: 0.375rem;
+  }
+}
+
+@media print {
+  .unterwasser {
+    background: #fff !important;
+  }
+
+  .unterwasser > :is(header, main, footer) :is(h1, p, a) {
+    color: #000 !important;
+  }
+
+}
+
+/* Ruhige, klare Überschriften */
+h1,
+h2,
+main h3 {
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+.hero__wortmarke h1 {
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.unterwasser > main h1 {
+  letter-spacing: -0.015em;
+}
+
+/* Sonne mit weichem Schein statt flacher Scheibe */
+.hero__sonne {
+  background: radial-gradient(circle, #ff8468 0 30%, #ff7a5c 62%, #ff6242 100%);
+  box-shadow: 0 0 3rem 1rem rgb(255 98 66 / 65%), 0 0 9rem 4rem rgb(255 98 66 / 40%);
+}
+
+:root[data-theme="dark"] .hero__sonne {
+  background: radial-gradient(circle, #f9fcfc, #dfeae9);
+  box-shadow: 0 0 4rem 1rem rgb(202 233 230 / 25%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero__sonne {
+    background: radial-gradient(circle, #f9fcfc, #dfeae9);
+    box-shadow: 0 0 4rem 1rem rgb(202 233 230 / 25%);
+  }
+}
+
+/* Das Banner-Meer geht weich in die Tiefe der Seite über */
+.seiten-banner::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 30%;
+  background: linear-gradient(transparent, var(--tiefe-oben));
+  pointer-events: none;
+}
+
+.unterwasser :is(.karte, .karten-grid > article) {
+  border-radius: 4px;
+}
+
+/* Alegreya Sans hat kleine Kleinbuchstaben: Texte etwas größer setzen */
+.hero__intro h2 {
+  font-size: 1.75rem;
+}
+
+.hero__intro p {
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+
+.hero__intro p,
+main p {
+  text-wrap: pretty;
+}
+
+.heimwind__label {
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+}
+
+.unterwasser {
+  overflow-x: clip;
+}
+
+.unterwasser > header nav a {
+  font-size: 1.125rem;
+}
+
+.unterwasser :is(.projekt-meta, .fluss__hinweis, .feld label) {
+  font-size: 1.125rem;
+}
+
+.unterwasser :is(.projekt-tag, .projekt-fokus, .fakten dt, .formular-hinweis),
+.unterwasser > footer,
+.unterwasser > footer small {
+  font-size: 1rem;
+}
+
+@media (max-width: 699.98px) {
+
+  .hero__sonne {
+    opacity: 0.95;
+  }
+}
+
+/* ==========================================================
+   Magazin-Layout der Textseiten
+   Titel stehen groß im Wasser, darunter liegt der Text auf Papier:
+   links die Überschrift (läuft mit), rechts der Inhalt.
+   ========================================================== */
+
+.magazin {
+  --papier: #ffffff;
+  --linie: rgb(44 69 67 / 25%);
+  --innen: max(var(--rand), calc((100% - 78rem) / 2));
+}
+
+:root[data-theme="dark"] .magazin {
+  --papier: #121817;
+  --linie: rgb(146 201 195 / 28%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .magazin {
+    --papier: #121817;
+    --linie: rgb(146 201 195 / 28%);
+  }
+}
+
+.magazin > header,
+.magazin > footer {
+  max-width: none;
+  padding-inline: var(--innen);
+}
+
+.magazin > footer {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.magazin > main {
+  max-width: none;
+  padding: 0;
+}
+
+.magazin > main > :is(h1, p, .fall > header),
+.fall__kopf,
+.vorstellung {
+  padding-inline: var(--innen);
+}
+
+.magazin > main h1 {
+  margin: clamp(2.5rem, 7vw, 6rem) 0 1.5rem;
+  color: var(--auf-wasser);
+  font-size: clamp(3.25rem, 11vw, 9.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.magazin > main > p:not(.zurueck) {
+  max-width: none;
+  margin: 0 0 clamp(3rem, 7vw, 6rem);
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  line-height: 1.35;
+}
+
+.magazin > main > p:not(.zurueck)::after {
+  content: none;
+}
+
+@media (min-width: 900px) {
+  .magazin > main > p:not(.zurueck) {
+    padding-right: max(30%, var(--innen));
+  }
+}
+
+.zurueck {
+  margin: 1.5rem 0 0;
+}
+
+/* Kopf der Case Studies */
+.fall__kopf h1#heliopas-titel {
+  font-size: clamp(2.75rem, 7.5vw, 6.5rem);
+}
+
+.fall__kopf .projekt-tag,
+.fall__kopf .projekt-meta,
+.fall__kopf .fakten :is(dt, dd) {
+  color: var(--auf-wasser);
+}
+
+.fall__kopf .projekt-tag {
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.fall__kopf .projekt-tag + h1 {
+  margin-top: 1rem;
+}
+
+.fall__kopf .projekt-meta {
+  max-width: 30ch;
+  margin-bottom: 2.5rem;
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+  line-height: 1.25;
+}
+
+.fall__kopf .fakten {
+  border-color: rgb(246 251 250 / 35%);
+}
+
+.fall__kopf .fakten dd {
+  font-size: 1.25rem;
+}
+
+.fall > figure {
+  position: relative;
+  margin: clamp(2rem, 5vw, 4rem) 0 0;
+  padding-inline: var(--innen);
+}
+
+/* Papier beginnt hinter der unteren Bildhälfte */
+.fall > figure::before {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: var(--papier);
+}
+
+.fall > figure > * {
+  position: relative;
+}
+
+.fall > figure img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  max-height: 88vh;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.fall > .screens--hero img {
+  max-height: none;
+}
+
+/* Kapitelleiste: läuft oben mit */
+.fall .seitennavi {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin: 0;
+  padding: 0 var(--innen);
+  background: var(--papier);
+  border-bottom: 1px solid var(--linie);
+}
+
+.fall .seitennavi__titel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.fall .seitennavi ul {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.fall .seitennavi a {
+  display: block;
+  padding: 1.125rem 0 1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--farbe-text);
+  font-size: 1.0625rem;
+  white-space: nowrap;
+}
+
+.fall .seitennavi a:hover,
+.fall .seitennavi a[aria-current] {
+  border-bottom-color: var(--farbe-terrakotta-text);
+  background: none;
+}
+
+.fall .seitennavi a[aria-current] {
+  font-weight: 700;
+}
+
+.fall .seitennavi a:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Papier und Kapitel */
+.blatt {
+  background: var(--papier);
+}
+
+.fall:not(:has(.seitennavi)) .blatt {
+  padding-top: 2rem;
+}
+
+.blatt__hinweis {
+  margin: 0;
+  padding: 1.5rem var(--innen) 0;
+}
+
+.kapitel {
+  margin: 0;
+  padding: clamp(3.5rem, 8vw, 7.5rem) var(--innen);
+}
+
+.kapitel + .kapitel:not(.kapitel--frage) {
+  position: relative;
+}
+
+.kapitel + .kapitel:not(.kapitel--frage)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: var(--innen);
+  left: var(--innen);
+  border-top: 1px solid var(--linie);
+}
+
+.kapitel--frage + .kapitel::before {
+  display: none;
+}
+
+.kapitel > h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.05;
+  scroll-margin-top: 6rem;
+  text-wrap: balance;
+}
+
+.kapitel__inhalt > :first-child {
+  margin-top: 0;
+}
+
+.kapitel__inhalt > :last-child {
+  margin-bottom: 0;
+}
+
+.kapitel__inhalt > :is(p, ul:not([class])) {
+  max-width: 62ch;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.kapitel__inhalt > .fluss__hinweis {
+  font-size: 1.125rem;
+}
+
+.kapitel__inhalt > ul:not([class]) {
+  padding: 0;
+  list-style: none;
+}
+
+.kapitel__inhalt > ul:not([class]) > li {
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--linie);
+}
+
+.kapitel__inhalt > ul:not([class]) > li:last-child {
+  border-bottom: 1px solid var(--linie);
+}
+
+@media (min-width: 900px) {
+  .kapitel:not(.kapitel--breit, .kapitel--frage) {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: 4rem;
+  }
+
+  .kapitel:not(.kapitel--breit, .kapitel--frage) > h2 {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+}
+
+/* Auftakt und Schluss sprechen lauter als der Rest */
+.kapitel--auftakt .kapitel__inhalt > p:first-child,
+.kapitel--schluss .kapitel__inhalt > p:first-child,
+.kapitel--spalten .kapitel__inhalt > p:first-child {
+  max-width: 34ch;
+  font-size: clamp(1.625rem, 2.9vw, 2.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+}
+
+/* Leitfrage: volle Breite, der Satz füllt sich beim Scrollen */
+.kapitel--frage {
+  padding-block: clamp(5rem, 14vw, 12rem);
+  background: #00635c;
+  color: var(--farbe-creme);
+}
+
+.kapitel--frage > h2 {
+  margin-bottom: 1.5rem;
+  color: #ff6242;
+  font-size: 1.375rem;
+}
+
+.kapitel--frage .kapitel__inhalt > p.lead {
+  max-width: 22ch;
+  margin: 0;
+  color: var(--farbe-creme);
+  font-size: clamp(2.25rem, 6.2vw, 5.75rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: initial;
+}
+
+.fall[aria-labelledby="daily-titel"] .kapitel--frage p.lead,
+.vorstellung ~ .blatt .kapitel--frage p.lead {
+  max-width: 36ch;
+  font-size: clamp(1.75rem, 3.9vw, 3.5rem);
+  line-height: 1.14;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (background-clip: text) {
+    .fuellt {
+      background: linear-gradient(#ffffff, #ffffff) 0 0 / 0% 100% no-repeat, linear-gradient(#a83d28, #a83d28);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: fuellen linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 52%;
+    }
+
+    .unterwasser :is(.karte, .karten-grid > article) {
+      animation: none;
+    }
+
+    .punkt,
+    .ps__paar,
+    .notizen > article > header {
+      animation: heran linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 280px;
+    }
+  }
+}
+
+@keyframes fuellen {
+  to { background-size: 100% 100%, 100% 100%; }
+}
+
+@keyframes heran {
+  from { translate: 0 56px; }
+}
+
+/* Entscheidungen und Funktionen als große, nummerierte Punkte */
+.kapitel--punkte .kapitel__inhalt {
+  counter-reset: punkt;
+}
+
+.punkt {
+  counter-increment: punkt;
+  display: grid;
+  grid-template-columns: clamp(3rem, 8vw, 6.5rem) minmax(0, 1fr);
+  padding: 2rem 0 2.25rem;
+  border-top: 1px solid var(--linie);
+}
+
+.punkt::before {
+  content: counter(punkt);
+  grid-row: 1 / 3;
+  color: var(--farbe-terrakotta-text);
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 0.8;
+}
+
+.punkt h3 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  line-height: 1.12;
+}
+
+.punkt p {
+  max-width: 56ch;
+  margin: 0;
+  font-size: 1.1875rem;
+}
+
+.kapitel--funktionen p:has(> strong:first-child) {
+  margin: 0;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--linie);
+}
+
+.kapitel--funktionen p > strong:first-child {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+/* Problem und Lösung: Frage klein, Antwort groß, ohne Kästen */
+.magazin .ps__paar {
+  align-items: baseline;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--linie);
+}
+
+.magazin .ps__karte {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.magazin .ps__karte--problem p {
+  font-size: 1.1875rem;
+}
+
+.magazin .ps__karte--loesung p:not(.ps__label) {
+  font-size: clamp(1.375rem, 2.1vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.magazin .ps__karte p.ps__label {
+  font-size: 1rem;
+}
+
+/* Persona ohne Kästen, Zitat groß */
+.magazin :is(.persona, .persona__feld) {
+  border-radius: 0;
+}
+
+.magazin .persona__zitat {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.magazin .persona :is(p, li):not(.persona__name, .persona__zitat *) {
+  font-size: 1.125rem;
+}
+
+.magazin .kapitel--breit > .kapitel__inhalt > h3 {
+  margin-top: 3rem;
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+}
+
+/* Projektübersicht: Bild groß, Text knapp, Seiten im Wechsel */
+
+/* Blog als Heft: Titel links läuft mit, erster Absatz groß */
+.notizen {
+  background: var(--papier);
+}
+
+.notizen > article {
+  padding: clamp(3.5rem, 8vw, 7rem) var(--innen);
+}
+
+.notizen > article + article {
+  border-top: 1px solid var(--linie);
+}
+
+.notizen h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 3.9vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.notizen header p {
+  margin: 0 0 0.75rem;
+  color: var(--farbe-meer-text);
+}
+
+.notizen .beitrag-untertitel {
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.notizen > article > p {
+  max-width: 60ch;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.notizen > article > header + p {
+  max-width: 34ch;
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  line-height: 1.25;
+}
+
+@media (min-width: 900px) {
+  .notizen > article {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    column-gap: 5rem;
+  }
+
+  .notizen > article > header {
+    position: sticky;
+    top: 3rem;
+    grid-row: 1 / 9;
+    align-self: start;
+  }
+
+  .notizen > article > p {
+    grid-column: 2;
+  }
+
+  .notizen > article > header + p {
+    margin-top: 0;
+  }
+}
+
+/* Über mich: Aussage und Porträt nebeneinander */
+.vorstellung {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.vorstellung p.lead {
+  max-width: 24ch;
+  margin: 0;
+  color: var(--auf-wasser);
+  font-size: clamp(1.625rem, 3.1vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.18;
+}
+
+.vorstellung img {
+  width: min(100%, 30rem);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .vorstellung {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 4rem;
+  }
+
+  .vorstellung img {
+    justify-self: end;
+    margin-top: 3rem;
+  }
+}
+
+.grosse-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  max-width: none !important;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grosse-liste li {
+  font-size: clamp(1.75rem, 3.6vw, 3.125rem);
+  line-height: 1.2;
+}
+
+@media print {
+  .fall .seitennavi {
+    display: none;
+  }
+
+  .magazin > main h1,
+  .kapitel--frage p.lead,
+  .fuellt {
+    background: none !important;
+    color: #000 !important;
+    font-size: 20pt !important;
+  }
+
+  .kapitel,
+  .notizen > article {
+    display: block;
+    padding: 0 0 1rem;
+    background: none;
+  }
+}
+
+/* ==========================================================
+   Startseite: Jeder Windsurfer ist ein Projekt.
+   Ein Klick auf Segel oder Karte öffnet die Case Study.
+   ========================================================== */
+
+.hero__wortmarke p::after {
+  content: none;
+}
+
+.hero__menue ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__menue {
+  position: absolute;
+  top: clamp(1.5rem, 4.6vh, 2.875rem);
+  right: calc(clamp(1.5rem, 4.5vw, 4.5rem) + 12.5rem);
+  z-index: 3;
+}
+
+.hero__menue ul {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.hero__menue a {
+  display: block;
+  padding: 0.625rem 0;
+  color: var(--farbe-text);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.35em;
+}
+
+.hero__menue li:first-child a {
+  font-weight: 700;
+}
+
+.hero__menue a:hover {
+  text-decoration-color: currentColor;
+}
+
+.hero__menue a:focus-visible {
+  outline: 3px solid var(--farbe-terrakotta);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1149.98px) and (min-width: 700px) {
+  .hero__menue {
+    top: 5.5rem;
+    right: clamp(1.5rem, 4.5vw, 4.5rem);
+  }
+}
+
+@media (max-width: 699.98px) {
+  .hero {
+    min-height: 51rem;
+  }
+
+  .hero__menue {
+    top: 10.25rem;
+    right: auto;
+    left: 1.125rem;
+  }
+
+  .hero__menue ul {
+    gap: 1.25rem;
+  }
+
+  .hero__menue a {
+    font-size: 1.125rem;
+  }
+}
+
+/* Projektseite: Das erste Projekt ist ohne Scrollen zu sehen */
+.magazin--projekte > main > h1 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: clamp(2.75rem, 5.5vw, 4.75rem);
+}
+
+.magazin--projekte > main > p:not(.zurueck) {
+  margin-bottom: 2.25rem;
+  font-size: 1.25rem;
+}
+
+.magazin .fall__kopf .projekt-meta {
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+}
+
+/* Sprungziele landen unter der Kapitelleiste */
+main .kapitel > h2[id],
+main .erfolg h2[id] {
+  scroll-margin-top: 6rem;
+}
+
+.magazin .ps {
+  max-width: none;
+}
+
+@media (min-width: 700px) {
+  .magazin .ps__paar {
+    grid-template-columns: minmax(0, 5fr) 1.5rem minmax(0, 7fr);
+    column-gap: 2rem;
+  }
+}
+
+/* Handy: Text bleibt auch über Glitzern lesbar */
+@media (max-width: 699.98px) {
+  .hero__intro::before {
+    content: "";
+    position: absolute;
+    inset: -2.5rem -1.125rem -3rem;
+    z-index: -1;
+    background: linear-gradient(transparent, rgb(20 42 40 / 85%) 28%);
+  }
+}
+
+/* ==========================================================
+   Überschriften: ruhig, normale Schreibweise, moderate Größe
+   ========================================================== */
+
+:root:root body :is(h1, h2, h3, .flotte strong) {
+  font-family: var(--schrift-titel);
+  font-weight: var(--titel-staerke);
+  line-height: 1.08;
+  letter-spacing: var(--titel-abstand);
+  text-transform: none;
+}
+
+:root:root body h3 {
+  line-height: 1.2;
+}
+
+.kapitel--frage .kapitel__inhalt > p.lead {
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.875rem, 3.6vw, 3.25rem);
+  font-weight: var(--titel-staerke);
+  line-height: 1.15;
+  letter-spacing: var(--titel-abstand);
+}
+
+.magazin > main h1,
+.magazin.magazin--projekte > main > h1,
+.fall__kopf h1#heliopas-titel {
+  font-size: clamp(2.5rem, 5.6vw, 5rem);
+  line-height: 1.05 !important;
+}
+
+.kapitel > h2,
+.erfolg h2,
+.notizen h2 {
+  font-size: clamp(1.75rem, 2.7vw, 2.375rem);
+}
+
+.kapitel--frage > h2 {
+  font-size: 1.25rem;
+}
+
+.punkt::before {
+  font-family: var(--schrift-titel);
+  font-weight: var(--titel-staerke);
+}
+
+.punkt h3,
+.kapitel--funktionen p > strong:first-child {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+}
+
+.grosse-liste li {
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.5rem, 2.8vw, 2.375rem);
+  font-weight: var(--titel-staerke);
+  line-height: 1.25;
+}
+
+.heimwind__label {
+  translate: -1.5rem 0;
+}
+
+/* ==========================================================
+   Farben: helle und tiefe Meerestöne auf allen Unterseiten,
+   Koralle nur für Sonne und Segel
+   ========================================================== */
+
+.unterwasser {
+  --auf-wasser: #121716;
+  --tiefe-oben: #eaf4f2;
+  background: #eaf4f2;
+}
+
+:root[data-theme="dark"] .unterwasser {
+  --auf-wasser: #ffffff;
+  --tiefe-oben: #0c4a48;
+  background: #0c4a48;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .unterwasser {
+    --auf-wasser: #ffffff;
+    --tiefe-oben: #0c4a48;
+    background: #0c4a48;
+  }
+}
+
+.unterwasser > footer,
+.fall__kopf .fakten {
+  border-color: currentColor;
+}
+
+.kapitel--frage {
+  background: #1c5053;
+}
+
+.kapitel--frage > h2,
+.kapitel--frage .kapitel__inhalt > p.lead {
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (background-clip: text) {
+    .fuellt {
+      background: linear-gradient(#ffffff, #ffffff) 0 0 / 0% 100% no-repeat, linear-gradient(#8fb9b6, #8fb9b6);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+  }
+}
+
+/* ==========================================================
+   RiverFox: Erfolge mit Bild und einem Satz
+   ========================================================== */
+
+.erfolg {
+  padding: clamp(3rem, 6vw, 5.5rem) var(--innen) 0;
+}
+
+.erfolg:last-of-type {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.erfolg__text {
+  display: grid;
+  gap: 0.75rem 3rem;
+  margin-bottom: 1.75rem;
+}
+
+.erfolg h2 {
+  margin: 0;
+  scroll-margin-top: 6rem;
+}
+
+.erfolg__text p {
+  max-width: 44ch;
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.erfolg figure {
+  margin: 0;
+}
+
+.erfolg figure img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--linie);
+}
+
+.erfolg figcaption {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .erfolg__text {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .erfolg__text p {
+    justify-self: end;
+  }
+}
+
+/* Zwei Ansichten zum Umschalten */
+.ansichten {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ansichten__wahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.ansichten__wahl label {
+  position: relative;
+  padding: 0.625rem 1.25rem;
+  border: 2px solid var(--farbe-text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ansichten__wahl input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ansichten__wahl label:has(:checked) {
+  background: var(--farbe-text);
+  color: var(--papier);
+}
+
+.ansichten__wahl label:has(:focus-visible) {
+  outline: 3px solid #ff6242;
+  outline-offset: 3px;
+}
+
+.ansichten__bilder {
+  display: grid;
+}
+
+.ansichten__bilder img {
+  grid-area: 1 / 1;
+  transition: opacity 450ms ease;
+}
+
+.ansichten__bilder img {
+  opacity: 0;
+}
+
+.ansichten:has(label:nth-child(1) :checked) img:nth-child(1),
+.ansichten:has(label:nth-child(2) :checked) img:nth-child(2),
+.ansichten:has(label:nth-child(3) :checked) img:nth-child(3),
+.ansichten:has(label:nth-child(4) :checked) img:nth-child(4) {
+  opacity: 1;
+}
+
+.weiteres {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weiteres li {
+  display: grid;
+  gap: 0 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--linie);
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+
+.weiteres strong {
+  font-family: var(--schrift-titel);
+  font-size: 1.25rem;
+  font-weight: var(--titel-staerke);
+}
+
+@media (min-width: 800px) {
+  .weiteres li {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: baseline;
+  }
+}
+
+/* Blog: Rest des Beitrags auf Wunsch */
+.notizen details {
+  max-width: 60ch;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.notizen summary {
+  width: fit-content;
+  font-weight: 700;
+  text-decoration: underline 3px var(--farbe-terrakotta);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.notizen summary:focus-visible {
+  outline: 3px solid var(--farbe-terrakotta);
+  outline-offset: 4px;
+}
+
+@media (min-width: 900px) {
+  .notizen > article > details {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ansichten__bilder img {
+    transition: none;
+  }
+}
+
+/* ==========================================================
+   Startseite: Der Surfer verwandelt sich in die Projekte (js/buehne.js)
+   Beides zeichnet WebGL; hier stehen Sonne, Berge, Text
+   und der Ersatz ohne WebGL.
+   ========================================================== */
+
+:root {
+  --nacht: 0;
+}
+
+:root[data-theme="dark"] {
+  --nacht: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --nacht: 1;
+  }
+}
+
+.hero {
+  --sonne-x: 64.5%;
+  --sonne-y: 26%;
+  --rand: clamp(1.5rem, 4.5vw, 4.5rem);
+  min-height: max(100svh, 42rem);
+}
+
+.hero > .hero__sonne {
+  z-index: 0;
+  width: clamp(9rem, 19vw, 20rem);
+}
+
+/* Die Berge stehen vor der Sonne */
+.hero > .hero__berge {
+  z-index: 0;
+}
+
+/* Hochformat streckt die Grafik: Berge am Horizont wieder flacher ziehen */
+@media (max-width: 699.98px) {
+  .hero > .hero__berge {
+    transform: scaleY(0.68);
+    transform-origin: 0 40.3%;
+  }
+}
+
+:root[data-theme="dark"] .hero__berge {
+  filter: grayscale(0.7) brightness(0.36);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero__berge {
+    filter: grayscale(0.7) brightness(0.36);
+  }
+}
+
+.hero > .hero__meer {
+  z-index: 0;
+}
+
+.hero :is(.hero__wortmarke, .hero__menue, .hero__einstellungen, .buehne) {
+  z-index: 3;
+}
+
+.hero__wortmarke {
+  top: clamp(1.5rem, 4.6vh, 2.875rem);
+  left: var(--rand);
+}
+
+.hero__wortmarke h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.1 !important;
+  white-space: nowrap;
+}
+
+.hero__wortmarke p {
+  margin: 0;
+  color: var(--farbe-text);
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.buehne {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.buehne::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 14rem;
+  background: linear-gradient(transparent, rgb(0 42 42 / 78%) 70%);
+  pointer-events: none;
+}
+
+.buehne {
+  touch-action: pan-y;
+}
+
+/* Klickfläche über dem schwimmenden Gerät */
+.buehne__geraet {
+  position: absolute;
+}
+
+/* Alle Projekte in einer Zeile, bei vielen bricht sie um */
+.leiste {
+  position: absolute;
+  inset: auto var(--rand) 1.75rem;
+}
+
+.flotte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flotte a {
+  position: relative;
+  display: block;
+  padding: 0.75rem 0;
+  color: rgb(255 255 255 / 80%);
+  text-decoration: none;
+  transition: color 300ms;
+}
+
+.flotte strong {
+  font-size: 1.1875rem;
+  font-weight: 500;
+}
+
+/* Der Strich füllt sich, bis das nächste Projekt kommt */
+.flotte a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.5rem;
+  height: 2px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left;
+}
+
+.flotte .aktiv a::after {
+  scale: var(--fortschritt, 1) 1;
+}
+
+.flotte .aktiv a,
+.flotte a:hover {
+  color: #ffffff;
+}
+
+.flotte a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.buehne__satz,
+.flotte__satz {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  width: max-content;
+  max-width: min(29rem, 100%);
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.3125rem, 1.9vw, 1.75rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.flotte .flotte__satz {
+  animation: auftauchen 700ms 450ms both;
+}
+
+.buehne__satz {
+  opacity: 0;
+  transition: opacity 400ms;
+}
+
+.zeigt-surfer .buehne__satz {
+  opacity: 1;
+  transition: opacity 900ms 500ms;
+}
+
+@keyframes auftauchen {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+.flotte > li:not(.aktiv) :is(.flotte__satz, .flotte__bild) {
+  display: none;
+}
+
+/* Ohne WebGL: Bild des Geräts statt schwimmendem Gerät */
+.flotte__bild {
+  position: absolute;
+  bottom: 6rem;
+  left: 50%;
+  width: auto;
+  max-width: 60vw;
+  height: auto;
+  max-height: 50vh;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.mit-3d .flotte__bild {
+  display: none;
+}
+
+@media (max-width: 1149.98px) and (min-width: 700px) {
+  .hero .hero__menue {
+    top: 5.5rem;
+  }
+}
+
+@media (max-width: 759.98px) {
+  .hero {
+    --rand: 1.125rem;
+  }
+
+  .hero .hero__einstellungen {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .hero__wortmarke {
+    top: 4rem;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .hero__wortmarke h1 {
+    font-size: 2rem;
+  }
+
+  .hero__wortmarke p {
+    font-size: 1.125rem;
+  }
+
+  .hero .hero__menue {
+    top: 5.875rem;
+    right: auto;
+    left: var(--rand);
+  }
+
+  .flotte {
+    gap: 0 1.375rem;
+  }
+
+  .flotte strong {
+    font-size: 1.125rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flotte .flotte__satz {
+    animation: none;
+  }
+}
+
+@media print {
+  .buehne,
+  .leiste,
+  .flotte,
+  .flotte a {
+    position: static !important;
+    color: #000 !important;
+    background: none;
+  }
+}
+
+/* ==========================================================
+   Projektseite: Ein Meereston, der von Projekt zu Projekt tiefer wird.
+   Beim Scrollen läuft die nächste wie eine Welle über die vorige.
+   ========================================================== */
+
+.werke {
+  --welle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 48' preserveAspectRatio='none'%3E%3Cpath d='M0 30C60 30 90 6 150 6S250 34 310 34 400 14 430 18 460 30 480 30V48H0Z'/%3E%3C/svg%3E");
+}
+
+.werke > article {
+  --segel: var(--see-1);
+  --auf-segel: var(--auf-flach);
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  margin-top: -3rem;
+  padding: 5.5rem var(--innen) 6rem;
+  overflow: hidden;
+  background: var(--segel);
+  color: var(--auf-segel);
+  -webkit-mask: var(--welle) 0 0 / 30rem 3rem repeat-x, linear-gradient(#000 0 0) 0 2.8rem / 100% 100% no-repeat;
+  mask: var(--welle) 0 0 / 30rem 3rem repeat-x, linear-gradient(#000 0 0) 0 2.8rem / 100% 100% no-repeat;
+}
+
+.werke > article:nth-child(2) {
+  --segel: var(--see-2);
+}
+
+.werke > article:nth-child(n + 3) {
+  --segel: var(--see-3);
+  --auf-segel: #ffffff;
+}
+
+.werk__geraet {
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 24rem;
+  transition: translate 700ms cubic-bezier(0.2, 0.7, 0.2, 1), rotate 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.werke > article:hover .werk__geraet {
+  translate: 0 -0.75rem;
+  rotate: -1.5deg;
+}
+
+.werk__text h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+}
+
+.magazin .werk__text .projekt-meta {
+  max-width: 24ch;
+  margin: 0 0 1.75rem;
+  color: inherit;
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  line-height: 1.25;
+}
+
+.werk__text > p:last-child {
+  margin: 0;
+}
+
+.werk__text > p:last-child a {
+  color: inherit;
+  font-size: 1.25rem;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* Die ganze Fläche führt zur Case Study */
+.werk__text > p:last-child a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.werk__text > p:last-child a:focus-visible {
+  outline: 3px solid var(--auf-segel);
+  outline-offset: 4px;
+}
+
+.magazin--projekte {
+  --see-1: #d3e6e3;
+  --see-2: #aed0cb;
+  --see-3: #1c5053;
+  --auf-flach: #121716;
+}
+
+:root[data-theme="dark"] .magazin--projekte {
+  --see-1: #0f4041;
+  --see-2: #0c3536;
+  --see-3: #092a2b;
+  --auf-flach: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .magazin--projekte {
+    --see-1: #0f4041;
+    --see-2: #0c3536;
+    --see-3: #092a2b;
+    --auf-flach: #ffffff;
+  }
+}
+
+.magazin--projekte > footer {
+  position: relative;
+  background: var(--see-3);
+  color: #ffffff;
+}
+
+.magazin.magazin--projekte > main > p {
+  margin-bottom: 5.5rem;
+}
+
+@media (min-width: 800px) {
+  .werke > article {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    min-height: min(100svh, 60rem);
+    padding-block: 6rem 5rem;
+  }
+
+  .werk__geraet {
+    grid-area: 1 / 2;
+    max-height: min(58svh, 34rem);
+  }
+
+  .werk__text {
+    grid-area: 1 / 1;
+  }
+}
+
+@media (min-width: 800px) and (min-height: 600px) {
+  .werke > article {
+    position: sticky;
+    top: -3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .werk__geraet {
+    transition: none;
+  }
+}
+
+@media print {
+  .werke > article {
+    position: static;
+    min-height: 0;
+    background: none;
+    color: #000;
+    -webkit-mask: none;
+    mask: none;
+  }
+}
+
+/* Das erste Projekt ist ohne Scrollen zu sehen */
+@media (min-width: 800px) {
+  .werke > article:first-child {
+    min-height: 0;
+    padding-block: 5rem 7rem;
+  }
+}
+
+/* Bedienelemente der Szene ohne Kästen und Kreise */
+:is(.meer-schalter, .farbschema-schalter),
+.sprachwahl select {
+  border-color: transparent;
+}
+
+.hero__einstellungen :is(.farbschema-schalter, .meer-schalter),
+.hero__einstellungen .sprachwahl select,
+.unterwasser > header :is(.farbschema-schalter, .meer-schalter, .sprachwahl select) {
+  background-color: transparent;
+}
+
+:is(.meer-schalter, .farbschema-schalter, .sprachwahl select):hover {
+  background-color: rgb(127 127 127 / 18%) !important;
+}
+
+@media (max-width: 389.98px) {
+  .hero .hero__wortmarke h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero .hero__wortmarke p {
+    font-size: 1rem;
+  }
+}
+
+body.unterwasser.magazin--projekte > footer :is(a, p, small) {
+  color: #ffffff;
+}
+
+/* Der Surfer aus Lichtpunkten ersetzt die Zeichnung im Banner */
+.mit-surfer .seiten-banner__segler {
+  visibility: hidden;
+}
+
+
+/* ==========================================================
+   Über mich: dieselbe Szene wie die Startseite. Der Surfer wird zum
+   Foto, darunter geht es ins tiefe Wasser mit der Karte von Tarifa.
+   ========================================================== */
+
+.magazin--tief {
+  --tief-1: #003a3b;
+  --tief-2: #012a2c;
+}
+
+body.magazin--tief,
+:root[data-theme="dark"] body.magazin--tief,
+:root:not([data-theme="light"]) body.magazin--tief {
+  background: var(--tief-2);
+}
+
+.hero__wortmarke .hero__name {
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: var(--titel-staerke);
+  line-height: 1.08;
+  letter-spacing: var(--titel-abstand);
+  white-space: nowrap;
+}
+
+.hero__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero__name a:focus-visible {
+  outline: 3px solid var(--farbe-terrakotta);
+  outline-offset: 3px;
+}
+
+body .hero--seite .hero__menue li a {
+  font-weight: 500;
+}
+
+body .hero--seite .hero__menue li a[aria-current] {
+  font-weight: 700;
+}
+
+.hero--seite .buehne__satz {
+  max-width: min(31rem, 100%);
+  opacity: 1;
+}
+
+.hero--seite .flotte a::after {
+  transition: scale 300ms;
+}
+
+.hero--seite .flotte a:hover::after {
+  scale: 1;
+}
+
+.hero--seite #inhalt:focus {
+  outline: none;
+}
+
+.buehne__foto {
+  position: absolute;
+  top: 24%;
+  left: 64.5%;
+  width: min(47svh, 34vw);
+  height: auto;
+  border: 5px solid #f2faf8;
+  translate: -50% 0;
+}
+
+.mit-3d .buehne__foto {
+  opacity: 0;
+}
+
+.tief {
+  --papier: transparent;
+  --linie: rgb(169 218 211 / 26%);
+  --farbe-text: #eef7f5;
+  --farbe-meer-text: #a9dad3;
+  --farbe-terrakotta-text: #ff8a6e;
+  --farbe-feld: rgb(255 255 255 / 6%);
+  --farbe-fehler: #ffb3a8;
+  --farbe-akzent: #a9dad3;
+  position: relative;
+  background: linear-gradient(var(--tief-1), var(--tief-2) 70rem);
+  color: var(--farbe-text);
+  color-scheme: dark;
+}
+
+.tief :is(section, h2) {
+  scroll-margin-top: 0;
+}
+
+.heimat {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 62.5vw;
+  padding: 0 var(--innen) clamp(4rem, 9vw, 9rem);
+  overflow: hidden;
+}
+
+.landkarte {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1.6;
+  -webkit-mask: linear-gradient(transparent, #000 22%, #000 72%, transparent);
+  mask: linear-gradient(transparent, #000 22%, #000 72%, transparent);
+}
+
+.landkarte img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.landkarte__ort {
+  position: absolute;
+  color: #ffffff;
+  font-size: 1.1875rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.landkarte__ort--tarifa {
+  top: 45.3%;
+  left: 64.7%;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  font-weight: 700;
+  translate: 1.1rem 0.9rem;
+}
+
+.landkarte__ort--tarifa::before {
+  content: "";
+  position: absolute;
+  top: -0.9rem;
+  left: -1.1rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: #ff6f55;
+  translate: -50% -50%;
+}
+
+.landkarte__ort--pena {
+  top: 17%;
+  left: 54.4%;
+  translate: -50% -50%;
+}
+
+.heimat__text {
+  position: relative;
+  max-width: 36rem;
+}
+
+.heimat__text h2 {
+  margin: 0 0 1rem;
+  color: #a9dad3;
+  font-size: 1.3125rem;
+  font-weight: 500;
+}
+
+.heimat__text p {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.1vw, 2.875rem);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.kenntnisse {
+  display: grid;
+  gap: 2.5rem 4rem;
+  margin-top: 4rem;
+}
+
+.kenntnisse h3 {
+  margin: 0 0 0.75rem;
+  color: #a9dad3;
+  font-size: 1.1875rem;
+  font-weight: 500;
+}
+
+.kenntnisse ul {
+  margin: 0;
+  padding: 0;
+  font-size: 1.375rem;
+  line-height: 1.5;
+  list-style: none;
+}
+
+@media (min-width: 700px) {
+  .kenntnisse {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 759.98px) {
+  .hero__wortmarke .hero__name {
+    font-size: 2rem;
+  }
+
+  .buehne__foto {
+    top: 20%;
+    left: 50%;
+    width: min(40svh, 80vw);
+  }
+
+  /* Karte über dem Text, Ausschnitt um Tarifa */
+  .heimat {
+    display: block;
+    min-height: 0;
+    padding-top: 30rem;
+  }
+
+  .landkarte {
+    right: auto;
+    left: calc(50% - 32rem);
+    width: 54rem;
+  }
+}
+
+@media (max-width: 389.98px) {
+  .hero__wortmarke .hero__name {
+    font-size: 1.75rem;
+  }
+}
+
+body.unterwasser.magazin--tief > footer {
+  margin-top: 0;
+  border-top-color: rgb(169 218 211 / 26%);
+  background: var(--tief-2);
+}
+
+body.unterwasser.magazin--tief > footer :is(a, p, small) {
+  color: #ffffff;
+}
+
+@media print {
+  .tief {
+    background: none;
+    color: #000;
+  }
+
+  .landkarte {
+    display: none;
+  }
+}
+
+/* ==========================================================
+   Unterseiten: oben die Szene mit Titel, darunter tiefes Wasser.
+   hero--kurz: halbe Höhe, nur Surfer. hero--fern: 404.
+   ========================================================== */
+
+.hero--kurz {
+  min-height: clamp(27rem, 58svh, 40rem);
+}
+
+.leiste--seite h1 {
+  margin: 0 0 0.75rem;
+  color: #ffffff;
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+}
+
+.leiste--seite .buehne__satz {
+  position: static;
+  width: auto;
+  margin: 0 0 0.75rem;
+}
+
+.hero--seite .flotte [aria-current]::after {
+  scale: 1;
+}
+
+.buehne__foto--geraet {
+  top: auto;
+  bottom: 9%;
+  width: auto;
+  max-width: 45vw;
+  max-height: 62svh;
+  border: 0;
+}
+
+.tief {
+  --farbe-seite: var(--tief-2);
+  --karte-hintergrund: rgb(255 255 255 / 5%);
+  --karte-rand: rgb(169 218 211 / 26%);
+  --auf-wasser: #ffffff;
+}
+
+.tief .fakten {
+  margin: 0;
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--innen) 0;
+  border: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.tief .fakten dt {
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tief .fakten dd {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.tief .fall .seitennavi {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  background: #00302f;
+}
+
+.tief .kapitel--frage {
+  background: none;
+}
+
+.tief .kapitel--frage > h2 {
+  color: #a9dad3;
+}
+
+.tief .punkt::before {
+  color: #a9dad3;
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  line-height: 1;
+}
+
+.tief .ansichten__wahl label:has(:checked) {
+  background: #eef7f5;
+  color: var(--tief-2);
+}
+
+.punkt__bild {
+  grid-column: 2;
+  width: min(100%, 26rem);
+  height: auto;
+  margin-top: 1.5rem;
+  border-radius: 1.25rem;
+}
+
+.rechtliches {
+  display: grid;
+  gap: 2.5rem 4rem;
+  padding: clamp(3rem, 7vw, 6rem) var(--innen);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.rechtliches h2 {
+  margin: 0 0 0.5rem;
+  color: #a9dad3;
+  font-size: 1.25rem;
+}
+
+.rechtliches :is(p, address) {
+  max-width: 52ch;
+  margin: 0;
+  font-style: normal;
+}
+
+@media (min-width: 800px) {
+  .rechtliches {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+:root:root:root .magazin--projekte.magazin--tief {
+  --see-1: #003a3b;
+  --see-2: #0a4a4a;
+  --see-3: #012a2c;
+  --auf-flach: #ffffff;
+}
+
+.magazin--tief .werke > article:first-child {
+  margin-top: 0;
+  -webkit-mask: none;
+  mask: none;
+}
+
+@media (max-width: 759.98px) {
+  .hero--kurz {
+    min-height: 30rem;
+  }
+
+  .hero--seite .leiste {
+    bottom: 1.25rem;
+  }
+
+  .buehne__foto--geraet {
+    top: 20%;
+    bottom: auto;
+    max-width: 80vw;
+    max-height: 42svh;
+  }
+}
+
+/* Szene und Inhalt teilen sich dieselbe linke Kante */
+.magazin--tief,
+:root .magazin--tief .tief {
+  --innen: max(clamp(1.5rem, 4.5vw, 4.5rem), calc((100% - 112rem) / 2));
+}
+
+@media (max-width: 759.98px) {
+  .magazin--tief,
+  :root .magazin--tief .tief {
+    --innen: 1.125rem;
+  }
+}
+
+.hero--seite .buehne::before {
+  height: 18rem;
+  background: linear-gradient(transparent, rgb(0 52 53 / 82%) 62%, #003a3b);
+}
+
+.tief .fall > figure img {
+  aspect-ratio: 16 / 9;
+  max-height: none;
+}
+
+.tief .fall > .screens--hero img {
+  aspect-ratio: auto;
+}
+
+.tief .fall > figure > *,
+.tief .erfolg figure,
+.tief .ansichten,
+.tief .screens {
+  max-width: 84rem;
+}
+
+.tief .fall > figure {
+  max-width: none;
+}
+
+.tief .persona,
+.tief .persona__felder {
+  display: block;
+}
+
+.tief :is(.persona__profil, .persona__feld) {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.tief .persona__avatar {
+  display: none;
+}
+
+.tief .persona__name {
+  color: #ffffff;
+  font-size: 1.375rem;
+}
+
+.tief .persona__profil .persona__zitat {
+  max-width: 24ch;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  line-height: 1.25;
+}
+
+.tief .persona__feld {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--linie);
+}
+
+.tief .persona__feld ul {
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .tief .persona {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+    margin-top: 2.5rem;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .tief .persona__felder {
+    margin-top: 2.5rem;
+  }
+}
+
+.tief .ps__karte p.ps__label {
+  color: #a9dad3;
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hero--kurz .hero__sonne {
+  scale: 0.62;
+}
+
+/* Kein heller Haarstrich zwischen Szene und Inhalt */
+main.tief {
+  z-index: 1;
+  box-shadow: 0 -2px #003a3b;
+}
+
+.hero--kurz .buehne::before {
+  height: 12rem;
+}
+
+@media (max-width: 429.98px) {
+  .hero .hero__wortmarke :is(h1, .hero__name) {
+    font-size: 1.8125rem;
+  }
+
+  .hero .hero__wortmarke p:not(.hero__name) {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 389.98px) {
+  .hero .hero__wortmarke :is(h1, .hero__name) {
+    font-size: 1.625rem;
+  }
+
+  .hero .hero__wortmarke p:not(.hero__name) {
+    font-size: 1rem;
+  }
+}
+
+/* Bildschirmvideo in seiner Originalbreite */
+.tief .erfolg figure.erfolg__video {
+  max-width: 48rem;
+}
+
+.erfolg__video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Bewegte Vorführungen (js/laeufer.js) */
+.erfolg figcaption:has(.laeufer__knopf) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.laeufer__knopf {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+/* Drei Schritte nebeneinander, auf dem Handy zum Wischen */
+.schritte {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  max-width: 68rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schritte p {
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+}
+
+.schritte img {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+@media (max-width: 700px) {
+  .schritte {
+    grid-template-columns: repeat(3, 15.5rem);
+    gap: 1.25rem;
+    margin-inline: calc(var(--innen) * -1);
+    padding-inline: var(--innen);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--innen);
+  }
+
+  .schritte li {
+    scroll-snap-align: start;
+  }
+}
+
+@media print {
+  .laeufer__knopf {
+    display: none;
+  }
+}
+
+/* Rundgang: die Kamera fährt durch einen einzelnen Entwurf */
+.tief .rundgang {
+  max-width: 54rem;
+}
+
+.rundgang__bild {
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.rundgang__bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 0 0;
+  transition: transform 1100ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.rundgang:has(label:nth-child(2) :checked) .rundgang__bild img {
+  transform: scale(1.7);
+}
+
+.rundgang:has(label:nth-child(3) :checked) .rundgang__bild img {
+  transform: translate(-38%, -38%) scale(1.38);
+}
+
+/* Früher und heute: gleiche Höhe trotz verschiedener Formate */
+.vergleich {
+  display: grid;
+  grid-template-columns: minmax(0, 1.821fr) minmax(0, 1.605fr);
+  gap: 1.5rem;
+  max-width: 84rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.vergleich p {
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+}
+
+.vergleich img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.schritte--paar {
+  grid-template-columns: repeat(2, minmax(0, 20rem));
+}
+
+@media (max-width: 700px) {
+  .rundgang:has(label:nth-child(2) :checked) .rundgang__bild img {
+    transform: scale(2.2);
+  }
+
+  .rundgang:has(label:nth-child(3) :checked) .rundgang__bild img {
+    transform: translate(-205%, -94.5%) scale(3.05);
+  }
+
+  .vergleich {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schritte--paar {
+    grid-template-columns: repeat(2, 15.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rundgang__bild img {
+    transition: none;
+  }
+}
+
+/* Beim Anspringen bleibt auch der Text neben der Überschrift sichtbar */
+.tief .erfolg h2[id] {
+  scroll-margin-top: 10rem;
 }

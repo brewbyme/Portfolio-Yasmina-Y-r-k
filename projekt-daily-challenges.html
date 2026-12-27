@@ -8,33 +8,35 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-18e">
-  <script src="js/farbschema.js?v=2026-12-18e"></script>
-  <script src="js/sprache.js?v=2026-12-18e"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600&family=Sofia+Sans+Semi+Condensed:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-27h">
+  <script src="js/farbschema.js?v=2026-12-27h"></script>
+  <script src="js/sprache.js?v=2026-12-27h"></script>
 </head>
-<body>
+<body class="unterwasser magazin magazin--tief">
   <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
 
-  <div class="seiten-banner">
-    <img class="seiten-banner__bild" src="assets/img/la-pena.svg" alt="" aria-hidden="true">
-    <a class="heimwind" href="index.html" aria-label="Zur Startseite" data-i18n-attr="aria-label:allgemein.heimwind">
-      <span class="heimwind__gruppe">
-        <span class="heimwind__label" data-i18n="allgemein.heimwind">Zur Startseite</span>
-        <svg class="heimwind__boe" viewBox="0 0 160 66" aria-hidden="true" focusable="false">
-          <path pathLength="100" d="M156 18 C120 18 70 20 34 18 C22 17 16 10 20 5 C24 0 33 3 31 10"/>
-          <path pathLength="100" d="M146 34 C110 34 60 33 14 34"/>
-          <path pathLength="100" d="M152 50 C116 50 80 48 46 50 C34 51 28 58 33 62 C38 65 43 59 38 56"/>
-        </svg>
-      </span>
-      <img class="seiten-banner__segler" src="assets/img/windsurfer-petrol.svg" alt="" aria-hidden="true">
-    </a>
-  </div>
+  <div class="hero hero--seite">
+    <img class="hero__szene" src="assets/img/himmel.svg?v=1" alt="" aria-hidden="true" width="1600" height="1000">
+    <div class="hero__sonne" aria-hidden="true"></div>
+    <img class="hero__szene hero__berge" src="assets/img/berge.svg?v=3" alt="" aria-hidden="true" width="1600" height="1000">
+    <canvas class="hero__meer" aria-hidden="true"></canvas>
 
-  <header>
-    <p><a href="index.html">Yasmina Yürük</a></p>
-    <p>Product Designer</p>
-    <div class="kopf-einstellungen">
+    <header class="hero__wortmarke">
+      <p class="hero__name"><a href="index.html">Yasmina Yürük</a></p>
+      <p>Product Designer</p>
+    </header>
+
+    <nav class="hero__menue" aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
+      <ul>
+        <li><a href="projekte.html" aria-current="page" data-i18n="allgemein.nav.projekte">Projekte</a></li>
+        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
+        <li><a href="blog.html" data-i18n="allgemein.nav.blog">Blog</a></li>
+        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero__einstellungen">
       <div class="sprachwahl" hidden>
         <label class="visually-hidden" for="sprachwahl" data-i18n="allgemein.sprache">Sprache</label>
         <select id="sprachwahl">
@@ -45,55 +47,88 @@
         </select>
       </div>
 
+      <button type="button" class="meer-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="start.meer.pause">Bewegung anhalten</span>
+        <svg class="symbol-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="symbol-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10-6.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+
       <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
         <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
         <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <nav aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
-      <ul>
-        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
-        <li><a href="projekte.html" aria-current="page" data-i18n="allgemein.nav.projekte">Projekte</a></li>
-        <li><a href="blog.html" data-i18n="allgemein.nav.blog">Blog</a></li>
-        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main id="inhalt" tabindex="-1">
-    <p><a href="projekte.html" data-i18n="local.zurueck">← Alle Projekte</a></p>
+    <section class="buehne" id="inhalt" tabindex="-1" aria-labelledby="daily-titel">
+      <img class="buehne__foto buehne__foto--geraet" src="assets/img/projekte/geraet-daily-challenges.webp?v=3" data-form="handy" data-bild="assets/img/projekte/daily-challenges-screen.jpg" alt="" width="587" height="1142">
+      <div class="leiste leiste--seite">
+        <h1 id="daily-titel">Daily Challenges</h1>
+        <p class="buehne__satz" data-i18n="projekte.p-34">Eine App für eigene Ziele, allein, mit Freund:innen oder mit Fremden.</p>
+        <ul class="flotte">
+          <li><a href="projekt-heliopas.html"><strong>RiverFox</strong></a></li>
+          <li><a href="projekt-the-local.html"><strong>The Local</strong></a></li>
+          <li class="aktiv"><a href="projekt-daily-challenges.html" aria-current="page"><strong>Daily Challenges</strong></a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
 
-    <article class="karte karte-breit" aria-labelledby="daily-titel">
-      <img data-i18n-attr="alt:projekte.bild5" class="projekt-bild projekt-bild--gross" src="assets/img/projekte/daily-challenges.jpg" alt="Startbildschirm der App „Daily Challenges“ mit aktiven Lese-, Coding- und Figma-Challenges">
-      <p class="projekt-tag">Personal Concept · Mobile App · UI Design · Figma</p>
-      <h1 id="daily-titel">Daily Challenges</h1>
-      <p class="projekt-meta">Small steps. Meaningful progress.</p>
+  <main class="tief">
+    <article class="fall" aria-labelledby="daily-titel">
+        <dl class="fakten">
+          <div><dt data-i18n="local.fakt-rolle">Rolle</dt><dd data-i18n="daily.fakt-rolle-v">Konzept und UI-Design</dd></div>
+          <div><dt data-i18n="local.fakt-art">Art</dt><dd data-i18n="local.fakt-art-v">Persönliches Konzept, Mobile App</dd></div>
+          <div><dt data-i18n="local.fakt-tools">Tools</dt><dd>Figma</dd></div>
+          <div><dt data-i18n="local.fakt-stand">Stand</dt><dd data-i18n="daily.fakt-stand-v">UI-Konzept, ungetestet</dd></div>
+        </dl>
+      <div class="blatt">
+      <section class="kapitel kapitel--auftakt">
+        <h2 data-i18n="daily.h2-idee">Die Ausgangsidee</h2>
+        <div class="kapitel__inhalt">
+        <p data-i18n="daily.p-idee1">Gute Vorsätze sind oft zu groß, und niemand schaut zu. Hier setzt man sich eine Challenge, wählt den Zeitraum und macht jeden Tag einen kleinen Schritt.</p>
+        </div>
+      </section>
 
-      <h2 data-i18n="daily.h2-idee">Die Ausgangsidee</h2>
-      <p data-i18n="daily.p-idee1">Gute Vorsätze scheitern selten an fehlendem Willen, sondern daran, dass sie zu groß sind und niemand zuschaut. Daily Challenges ist mein App-Konzept dafür: Man setzt sich selbst eine Challenge, wählt den Zeitraum frei und macht jeden Tag einen kleinen Schritt, ob Lesen, Coden, Gestalten oder alles, was man sich vornimmt.</p>
-      <p data-i18n="daily.p-idee2">Challenges lassen sich allein, mit Freund:innen oder online mit Fremden angehen. Nach jedem Tag kann man festhalten, wie man sich dabei gefühlt hat. So wird aus Fortschritt auch Reflexion, und Motivation entsteht durch Regelmäßigkeit statt durch Druck.</p>
-      <h2 data-i18n="daily.h2-frage">Die Leitfrage</h2>
-      <p class="lead" data-i18n="daily.p-frage">Wie hält man Menschen bei einer Routine und hilft ihnen zugleich zu verstehen, wie sie sich dabei fühlen, ohne Druck, Ranglisten oder Schuldgefühle?</p>
-      <h2 data-i18n="daily.h2-entscheidungen">Meine Designentscheidungen</h2>
-      <h3 data-i18n="daily.h3-1">Eine ruhige, natürliche Designsprache</h3>
-      <p data-i18n="daily.p-1">Sanfte Grüntöne und viel Luft stehen bewusst im Gegensatz zu lauten Gamification-Apps. Die App soll sich nach einem ruhigen Moment am Tag anfühlen, nicht nach einer weiteren Aufgabe.</p>
-      <h3 data-i18n="daily.h3-4">Fortschritt, der auf einen Blick lesbar ist</h3>
-      <p data-i18n="daily.p-4">Jede Challenge zeigt Tag und Fortschrittsbalken (zum Beispiel „Day 10/30“). Man sieht sofort, wo man steht, und wird für das Dranbleiben belohnt, nicht für Perfektion.</p>
-      <h3 data-i18n="daily.h3-8">Reflexion statt nur Abhaken</h3>
-      <p data-i18n="daily.p-8">Nach jedem Tag kann man kurz notieren, wie man sich gefühlt hat: motiviert, müde, stolz oder widerwillig. Diese Einträge machen sichtbar, was einem guttut und wo es hakt. Fortschritt ist so mehr als ein Balken.</p>
+      <section class="kapitel kapitel--frage">
+        <h2 data-i18n="daily.h2-frage">Die Leitfrage</h2>
+        <div class="kapitel__inhalt">
+        <p class="lead"><span class="fuellt" data-i18n="daily.p-frage">Wie bleibt man dran, ohne Druck, Ranglisten oder Schuldgefühle?</span></p>
+        </div>
+      </section>
 
-      <h3 data-i18n="daily.h3-5">Mit Freund:innen oder mit Fremden</h3>
-      <p data-i18n="daily.p-5">Challenges lassen sich allein, mit Freund:innen oder offen mit Fremden online angehen. Bei Gruppen-Challenges erscheinen die Avatare der Teilnehmenden an der Karte. Das schafft Verbindlichkeit und Zugehörigkeit, ohne Menschen gegeneinander antreten zu lassen.</p>
-      <h2 data-i18n="daily.h2-stand">Stand und nächste Schritte</h2>
-      <p data-i18n="daily.p-stand">Daily Challenges ist ein UI-Konzept in Figma. Es ist weder umgesetzt noch mit Nutzer:innen getestet. Als Nächstes würde ich prüfen:</p>
-      <ul>
-        <li data-i18n="daily.li-2">wie sich die App verhält, wenn ein Tag verpasst wird, ohne dass sich das wie ein Scheitern anfühlt,</li>
-        <li data-i18n="daily.li-4">ob das Notieren der Gefühle als hilfreich oder als zusätzliche Pflicht erlebt wird,</li>
-        <li data-i18n="daily.li-5">wie sich Challenges mit Fremden sicher und angenehm gestalten lassen, etwa mit Privatsphäre-Einstellungen und Meldefunktion,</li>
-      </ul>
-      <h2 data-i18n="daily.h2-lernen">Was ich mitnehme</h2>
-      <p data-i18n="daily.p-lernen">Bei Gewohnheits-Apps entscheidet der Ton: Dieselbe Funktion kann motivieren oder stressen. Und wer nicht nur Fortschritt misst, sondern auch festhält, wie er sich dabei fühlt, lernt, was ihm wirklich guttut.</p>
+      <section class="kapitel kapitel--punkte">
+        <h2 data-i18n="daily.h2-entscheidungen">Meine Designentscheidungen</h2>
+        <div class="kapitel__inhalt">
+        <div class="punkt"><h3 data-i18n="daily.h3-1">Eine ruhige, natürliche Designsprache</h3>
+      <p data-i18n="daily.p-1">Sanfte Grüntöne und viel Luft statt lauter Gamification.</p>
+      <img class="punkt__bild" src="assets/img/projekte/daily-ruhig.jpg" alt="" width="768" height="392" loading="lazy"></div>
+      <div class="punkt"><h3 data-i18n="daily.h3-4">Fortschritt, der auf einen Blick lesbar ist</h3>
+      <p data-i18n="daily.p-4">„Day 5/30“ zeigt sofort, wo man steht.</p>
+      <img class="punkt__bild" src="assets/img/projekte/daily-fortschritt.jpg" alt="" width="768" height="256" loading="lazy"></div>
+      <div class="punkt"><h3 data-i18n="daily.h3-8">Reflexion statt nur Abhaken</h3>
+      <p data-i18n="daily.p-8">Kurz notieren, wie es sich angefühlt hat: motiviert, müde oder stolz.</p></div>
+
+      <div class="punkt"><h3 data-i18n="daily.h3-5">Mit Freund:innen oder mit Fremden</h3>
+      <p data-i18n="daily.p-5">Gemeinsam dranbleiben, ohne gegeneinander anzutreten.</p>
+      <img class="punkt__bild" src="assets/img/projekte/daily-gemeinsam.jpg" alt="" width="768" height="330" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="kapitel">
+        <h2 data-i18n="daily.h2-stand">Stand und nächste Schritte</h2>
+        <div class="kapitel__inhalt">
+        <p data-i18n="daily.p-stand">UI-Konzept in Figma, weder umgesetzt noch getestet. Als Nächstes: Was passiert, wenn man einen Tag verpasst?</p>
+        </div>
+      </section>
+
+      <section class="kapitel kapitel--schluss">
+        <h2 data-i18n="daily.h2-lernen">Was ich mitnehme</h2>
+        <div class="kapitel__inhalt">
+        <p data-i18n="daily.p-lernen">Der Ton entscheidet: Dieselbe Funktion kann motivieren oder stressen.</p>
+        </div>
+      </section>
+      </div>
     </article>
   </main>
 
@@ -102,5 +137,8 @@
     <p><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></p>
     <p><small>© 2026 Yasmina Yürük</small></p>
   </footer>
+  <script src="js/buehne.js?v=2026-12-27h"></script>
+  <script src="js/surfer.js?v=2026-12-27h"></script>
+  <script src="js/meer.js?v=2026-12-27h"></script>
 </body>
 </html>

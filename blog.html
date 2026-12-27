@@ -8,33 +8,35 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-18e">
-  <script src="js/farbschema.js?v=2026-12-18e"></script>
-  <script src="js/sprache.js?v=2026-12-18e"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600&family=Sofia+Sans+Semi+Condensed:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-27h">
+  <script src="js/farbschema.js?v=2026-12-27h"></script>
+  <script src="js/sprache.js?v=2026-12-27h"></script>
 </head>
-<body>
+<body class="unterwasser magazin magazin--tief">
   <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
 
-  <div class="seiten-banner">
-    <img class="seiten-banner__bild" src="assets/img/la-pena.svg" alt="" aria-hidden="true">
-    <a class="heimwind" href="index.html" aria-label="Zur Startseite" data-i18n-attr="aria-label:allgemein.heimwind">
-      <span class="heimwind__gruppe">
-        <span class="heimwind__label" data-i18n="allgemein.heimwind">Zur Startseite</span>
-        <svg class="heimwind__boe" viewBox="0 0 160 66" aria-hidden="true" focusable="false">
-          <path pathLength="100" d="M156 18 C120 18 70 20 34 18 C22 17 16 10 20 5 C24 0 33 3 31 10"/>
-          <path pathLength="100" d="M146 34 C110 34 60 33 14 34"/>
-          <path pathLength="100" d="M152 50 C116 50 80 48 46 50 C34 51 28 58 33 62 C38 65 43 59 38 56"/>
-        </svg>
-      </span>
-      <img class="seiten-banner__segler" src="assets/img/windsurfer-terrakotta.svg" alt="" aria-hidden="true">
-    </a>
-  </div>
+  <div class="hero hero--seite hero--kurz">
+    <img class="hero__szene" src="assets/img/himmel.svg?v=1" alt="" aria-hidden="true" width="1600" height="1000">
+    <div class="hero__sonne" aria-hidden="true"></div>
+    <img class="hero__szene hero__berge" src="assets/img/berge.svg?v=3" alt="" aria-hidden="true" width="1600" height="1000">
+    <canvas class="hero__meer" aria-hidden="true"></canvas>
 
-  <header>
-    <p><a href="index.html">Yasmina Yürük</a></p>
-    <p>Product Designer</p>
-    <div class="kopf-einstellungen">
+    <header class="hero__wortmarke">
+      <p class="hero__name"><a href="index.html">Yasmina Yürük</a></p>
+      <p>Product Designer</p>
+    </header>
+
+    <nav class="hero__menue" aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
+      <ul>
+        <li><a href="projekte.html" data-i18n="allgemein.nav.projekte">Projekte</a></li>
+        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
+        <li><a href="blog.html" aria-current="page" data-i18n="allgemein.nav.blog">Blog</a></li>
+        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero__einstellungen">
       <div class="sprachwahl" hidden>
         <label class="visually-hidden" for="sprachwahl" data-i18n="allgemein.sprache">Sprache</label>
         <select id="sprachwahl">
@@ -45,27 +47,29 @@
         </select>
       </div>
 
+      <button type="button" class="meer-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="start.meer.pause">Bewegung anhalten</span>
+        <svg class="symbol-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="symbol-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10-6.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+
       <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
         <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
         <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <nav aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
-      <ul>
-        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
-        <li><a href="projekte.html" data-i18n="allgemein.nav.projekte">Projekte</a></li>
-        <li><a href="blog.html" aria-current="page" data-i18n="allgemein.nav.blog">Blog</a></li>
-        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main id="inhalt" tabindex="-1">
-    <h1 data-i18n="blog.h1-1">Notizen von der Küste</h1>
-    <p data-i18n="blog.p-2">Ideen, Beobachtungen und Learnings rund um Produktdesign, Technologie und alles, was mich darüber hinaus inspiriert. Mal aus meinem Arbeitsalltag, mal aus dem Leben abseits des Bildschirms.</p>
+    <section class="buehne" id="inhalt" tabindex="-1" aria-labelledby="titel">
+      <div class="leiste leiste--seite">
+        <h1 id="titel" data-i18n="blog.h1-1">Notizen von der Küste</h1>
+        <p class="buehne__satz" data-i18n="blog.p-2">Kurze Gedanken über Design, Technik und das Meer.</p>
+      </div>
+    </section>
+  </div>
 
-    <div class="karten-grid karten-grid--blog">
+  <main class="tief">
+    <div class="notizen">
     <article aria-labelledby="beitrag-windsurfen">
       <header>
         <h2 id="beitrag-windsurfen" data-i18n="blog.h2-3">01 – Was Windsurfen mich über Produktdesign gelehrt hat</h2>
@@ -73,8 +77,11 @@
         <p data-i18n-html="blog.p-5">Veröffentlicht am <time datetime="2026-09-05">5. September 2026</time></p>
       </header>
       <p data-i18n="blog.p-6">Beim Windsurfen in Tarifa habe ich gelernt: Man kann sich noch so gut vorbereiten – den Wind kann man nicht kontrollieren. Bedingungen ändern sich, Pläne verschieben sich und manchmal muss man spontan die Richtung anpassen.</p>
+      <details>
+        <summary data-i18n="blog.weiter">Weiterlesen</summary>
       <p data-i18n="blog.p-7">Im Produktdesign sehe ich das ganz ähnlich. Gute Lösungen entstehen selten, indem man einen festen Plan einfach abarbeitet. Sie entwickeln sich durch Beobachtung, Ausprobieren und Feedback. Man braucht eine klare Richtung, aber auch die Flexibilität, auf Veränderungen zu reagieren.</p>
       <p data-i18n="blog.p-8">Für mich entsteht gutes Design genau dazwischen: zwischen Vorbereitung und Improvisation.</p>
+      </details>
     </article>
 
     <article aria-labelledby="beitrag-rollen">
@@ -84,8 +91,11 @@
         <p data-i18n-html="blog.p-11">Veröffentlicht am <time datetime="2026-09-12">12. September 2026</time></p>
       </header>
       <p data-i18n="blog.p-12">Die Verbindung von Product Design und Product Ownership hat meine Sicht auf Produktentwicklung geprägt.</p>
+      <details>
+        <summary data-i18n="blog.weiter">Weiterlesen</summary>
       <p data-i18n="blog.p-13">Design bedeutet für mich, Menschen zu verstehen und sinnvolle Nutzererlebnisse zu gestalten. Product Ownership bringt eine weitere Perspektive hinzu: Prioritäten, Anforderungen, technische Möglichkeiten und Unternehmensziele.</p>
       <p data-i18n="blog.p-14">Beide Perspektiven zusammenzubringen hilft mir, das große Ganze im Blick zu behalten. Es geht nicht nur darum, wie etwas funktionieren soll, sondern auch darum, warum es wichtig ist und welchen Mehrwert es schafft. Ich glaube, die besten Produktentscheidungen entstehen, wenn diese Perspektiven von Anfang an zusammenspielen.</p>
+      </details>
     </article>
 
     <article aria-labelledby="beitrag-barrierefreiheit">
@@ -95,8 +105,11 @@
         <p data-i18n-html="blog.p-17">Veröffentlicht am <time datetime="2026-09-19">19. September 2026</time></p>
       </header>
       <p data-i18n="blog.p-18">Barrierefreiheit wird oft erst kurz vor dem Release als abschließende Checkliste betrachtet. Dabei sind zu diesem Zeitpunkt viele wichtige Designentscheidungen längst getroffen.</p>
+      <details>
+        <summary data-i18n="blog.weiter">Weiterlesen</summary>
       <p data-i18n="blog.p-19">Wie wir Informationen strukturieren, Farben einsetzen, Interaktionen gestalten und Rückmeldungen vermitteln, beeinflusst maßgeblich, wie zugänglich ein Produkt ist.</p>
       <p data-i18n="blog.p-20">Wer Barrierefreiheit von Anfang an mitdenkt, stellt bessere Fragen und entwickelt häufig klarere Lösungen für alle. Für mich ist sie kein zusätzliches Feature, sondern ein selbstverständlicher Teil guten Produktdesigns.</p>
+      </details>
     </article>
 
     <article aria-labelledby="beitrag-neugier">
@@ -106,8 +119,11 @@
         <p data-i18n-html="blog.p-23">Veröffentlicht am <time datetime="2026-09-26">26. September 2026</time></p>
       </header>
       <p data-i18n="blog.p-24">Wenn man für eine Branche gestaltet, die man selbst kaum kennt, können eigene Annahmen schnell zum Hindernis werden.</p>
+      <details>
+        <summary data-i18n="blog.weiter">Weiterlesen</summary>
       <p data-i18n="blog.p-25">Bei der Arbeit an einem Produkt für die Landwirtschaft musste ich meine eigene Perspektive verlassen. Ich habe mich mit verschiedenen Kulturarten beschäftigt, Arbeitsabläufe kennengelernt und intensiv mit den Menschen gesprochen, die das Produkt tatsächlich nutzen.</p>
       <p data-i18n="blog.p-26">Dabei wurde mir wieder bewusst: Gutes Design beginnt nicht mit Bildschirmen oder Funktionen. Es beginnt mit Neugier, mit Fragen und mit der Bereitschaft, von anderen zu lernen.</p>
+      </details>
     </article>
 
     <article aria-labelledby="beitrag-daten">
@@ -117,8 +133,11 @@
         <p data-i18n-html="blog.p-29">Veröffentlicht am <time datetime="2026-10-03">3. Oktober 2026</time></p>
       </header>
       <p data-i18n="blog.p-30">Daten können unglaublich wertvoll sein – aber nur, wenn Menschen verstehen, was sie bedeuten und was sie damit anfangen können.</p>
+      <details>
+        <summary data-i18n="blog.weiter">Weiterlesen</summary>
       <p data-i18n="blog.p-31">Eine der spannendsten Herausforderungen im Produktdesign ist für mich, komplexe Informationen in verständliche und hilfreiche Nutzererlebnisse zu übersetzen. Dafür braucht es eine passende Struktur, weniger unnötige Komplexität und den richtigen Kontext.</p>
       <p data-i18n="blog.p-32">Das Ziel ist nicht, möglichst viele Daten darzustellen. Es geht darum, Menschen dabei zu helfen, auf einer guten Informationsbasis Entscheidungen zu treffen.</p>
+      </details>
     </article>
     </div>
   </main>
@@ -128,5 +147,8 @@
     <p><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></p>
     <p><small>© 2026 Yasmina Yürük</small></p>
   </footer>
+  <script src="js/buehne.js?v=2026-12-27h"></script>
+  <script src="js/surfer.js?v=2026-12-27h"></script>
+  <script src="js/meer.js?v=2026-12-27h"></script>
 </body>
 </html>

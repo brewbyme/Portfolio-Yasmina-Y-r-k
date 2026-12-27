@@ -3,38 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" data-i18n-attr="content:heliopas.beschreibung" content="Case Study „Farm Management“ bei heliopas.ai: ein Farm-Management-Bereich, der Betriebsinformationen, Aufträge und Aufgaben verbindet.">
-  <title data-i18n="heliopas.titel">Farm Management bei heliopas.ai · Yasmina Yürük</title>
+  <meta name="description" data-i18n-attr="content:heliopas.beschreibung" content="Case Study RiverFox: Kartenebenen, Auftragsplanung und Betriebsüberblick für die Landwirtschaft.">
+  <title data-i18n="heliopas.titel">RiverFox bei heliopas.ai · Yasmina Yürük</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-18e">
-  <script src="js/farbschema.js?v=2026-12-18e"></script>
-  <script src="js/sprache.js?v=2026-12-18e"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600&family=Sofia+Sans+Semi+Condensed:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-27h">
+  <script src="js/farbschema.js?v=2026-12-27h"></script>
+  <script src="js/sprache.js?v=2026-12-27h"></script>
 </head>
-<body>
+<body class="unterwasser magazin magazin--tief">
   <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
 
-  <div class="seiten-banner">
-    <img class="seiten-banner__bild" src="assets/img/la-pena.svg" alt="" aria-hidden="true">
-    <a class="heimwind" href="index.html" aria-label="Zur Startseite" data-i18n-attr="aria-label:allgemein.heimwind">
-      <span class="heimwind__gruppe">
-        <span class="heimwind__label" data-i18n="allgemein.heimwind">Zur Startseite</span>
-        <svg class="heimwind__boe" viewBox="0 0 160 66" aria-hidden="true" focusable="false">
-          <path pathLength="100" d="M156 18 C120 18 70 20 34 18 C22 17 16 10 20 5 C24 0 33 3 31 10"/>
-          <path pathLength="100" d="M146 34 C110 34 60 33 14 34"/>
-          <path pathLength="100" d="M152 50 C116 50 80 48 46 50 C34 51 28 58 33 62 C38 65 43 59 38 56"/>
-        </svg>
-      </span>
-      <img class="seiten-banner__segler" src="assets/img/windsurfer-petrol.svg" alt="" aria-hidden="true">
-    </a>
-  </div>
+  <div class="hero hero--seite">
+    <img class="hero__szene" src="assets/img/himmel.svg?v=1" alt="" aria-hidden="true" width="1600" height="1000">
+    <div class="hero__sonne" aria-hidden="true"></div>
+    <img class="hero__szene hero__berge" src="assets/img/berge.svg?v=3" alt="" aria-hidden="true" width="1600" height="1000">
+    <canvas class="hero__meer" aria-hidden="true"></canvas>
 
-  <header>
-    <p><a href="index.html">Yasmina Yürük</a></p>
-    <p>Product Designer</p>
-    <div class="kopf-einstellungen">
+    <header class="hero__wortmarke">
+      <p class="hero__name"><a href="index.html">Yasmina Yürük</a></p>
+      <p>Product Designer</p>
+    </header>
+
+    <nav class="hero__menue" aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
+      <ul>
+        <li><a href="projekte.html" aria-current="page" data-i18n="allgemein.nav.projekte">Projekte</a></li>
+        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
+        <li><a href="blog.html" data-i18n="allgemein.nav.blog">Blog</a></li>
+        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero__einstellungen">
       <div class="sprachwahl" hidden>
         <label class="visually-hidden" for="sprachwahl" data-i18n="allgemein.sprache">Sprache</label>
         <select id="sprachwahl">
@@ -45,77 +47,179 @@
         </select>
       </div>
 
+      <button type="button" class="meer-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="start.meer.pause">Bewegung anhalten</span>
+        <svg class="symbol-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="symbol-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10-6.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+
       <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
         <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
         <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <nav aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
-      <ul>
-        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
-        <li><a href="projekte.html" aria-current="page" data-i18n="allgemein.nav.projekte">Projekte</a></li>
-        <li><a href="blog.html" data-i18n="allgemein.nav.blog">Blog</a></li>
-        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main id="inhalt" tabindex="-1">
-    <p><a href="projekte.html" data-i18n="local.zurueck">← Alle Projekte</a></p>
+    <section class="buehne" id="inhalt" tabindex="-1" aria-labelledby="heliopas-titel">
+      <img class="buehne__foto buehne__foto--geraet" src="assets/img/projekte/geraet-riverfox.webp?v=6" data-form="tablet" data-bild="assets/img/projekte/riverfox-app.jpg" alt="" width="1070" height="724">
+      <div class="leiste leiste--seite">
+        <h1 id="heliopas-titel">RiverFox</h1>
+        <p class="buehne__satz" data-i18n="rf.claim">Bewässerung und Aufträge planen, direkt auf dem Feld.</p>
+        <ul class="flotte">
+          <li class="aktiv"><a href="projekt-heliopas.html" aria-current="page"><strong>RiverFox</strong></a></li>
+          <li><a href="projekt-the-local.html"><strong>The Local</strong></a></li>
+          <li><a href="projekt-daily-challenges.html"><strong>Daily Challenges</strong></a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
 
-    <article class="karte karte-breit" aria-labelledby="heliopas-titel">
-      <img data-i18n-attr="alt:projekte.bild1" class="projekt-bild projekt-bild--gross" src="assets/img/projekte/heliopas-farm.jpg" alt="Landwirt betrachtet die Farm-Management-Ansicht der heliopas.ai-App auf einem Tablet auf einem Maisfeld">
-      <p class="projekt-tag">heliopas.ai GmbH · Product Design · UX/UI · Research · Prototyping</p>
-      <h1 id="heliopas-titel">01 – Building a Farm Management Experience</h1>
-      <p class="projekt-meta">Making complex agricultural workflows easier to manage.</p>
-
+  <main class="tief">
+    <article class="fall" aria-labelledby="heliopas-titel">
+        <dl class="fakten">
+          <div><dt data-i18n="rf.firma-t">Firma</dt><dd>heliopas.ai GmbH</dd></div>
+          <div><dt data-i18n="local.fakt-rolle">Rolle</dt><dd data-i18n="rf.rolle">Einzige Product Designerin, Junior Product Owner</dd></div>
+          <div><dt data-i18n="rf.zeit-t">Zeitraum</dt><dd data-i18n="rf.zeit">Seit September 2024</dd></div>
+          <div><dt data-i18n="rf.umfang-t">Umfang</dt><dd data-i18n="rf.umfang">Über 150 User Stories mit 3 Entwicklern</dd></div>
+          <div><dt data-i18n="rf.kunden-t">Kund:innen</dt><dd data-i18n="rf.kunden">Deutschland, Schweiz, Mexiko</dd></div>
+        </dl>
+      <figure class="fall__foto"><img data-i18n-attr="alt:projekte.bild1" class="projekt-bild" src="assets/img/projekte/heliopas-farm.jpg" alt="Landwirt betrachtet die Farm-Management-Ansicht der heliopas.ai-App auf einem Tablet auf einem Maisfeld"></figure>
       <nav class="seitennavi" aria-labelledby="seitennavi-titel">
         <p id="seitennavi-titel" class="seitennavi__titel" data-i18n="local.toc">Auf dieser Seite</p>
         <ul>
-          <li><a href="#herausforderung" data-i18n="projekte.h3-3">Die Herausforderung</a></li>
-          <li><a href="#rolle" data-i18n="projekte.h3-6">Meine Rolle</a></li>
-          <li><a href="#nutzer" data-i18n="projekte.h3-14">Nutzerverständnis</a></li>
-          <li><a href="#loesung" data-i18n="projekte.h3-17">Die Lösung</a></li>
-          <li><a href="#ergebnis" data-i18n="projekte.h3-23">Das Ergebnis</a></li>
-          <li><a href="#gelernt" data-i18n="projekte.h3-25">Was ich gelernt habe</a></li>
+          <li><a href="#karte" data-i18n="rf.h-karte">Kartenansicht</a></li>
+          <li><a href="#markierungen" data-i18n="rf.h-markierungen">Kartenmarkierungen</a></li>
+          <li><a href="#auftraege" data-i18n="rf.h-auftraege">Aufträge</a></li>
+          <li><a href="#standrohre" data-i18n="rf.h-standrohre">Standrohre</a></li>
+          <li><a href="#betrieb" data-i18n="rf.h-betrieb">Betriebsüberblick</a></li>
+          <li><a href="#wochenplan" data-i18n="rf.h-wochenplan">Wochenplan</a></li>
+          <li><a href="#qs" data-i18n="rf.n-qs">Wasserverbrauch für QS</a></li>
+          <li><a href="#vergleich" data-i18n="rf.h-vergleich">Früher und heute</a></li>
+          <li><a href="#weiteres" data-i18n="rf.h-weiteres">Weitere Erfolge</a></li>
+          <li><a href="#ergebnis" data-i18n="rf.h-ergebnis">Ergebnis</a></li>
         </ul>
       </nav>
-
-      <p class="fluss__hinweis" data-i18n="heliopas.vertraulich">Aus Vertraulichkeitsgründen zeige ich hier keine Screens. Den Prozess erkläre ich gern im Gespräch.</p>
-
-      <h2 id="herausforderung" data-i18n="projekte.h3-3">Die Herausforderung</h2>
-      <p data-i18n="projekte.p-4">Landwirtschaftliche Betriebe müssen täglich zahlreiche Informationen, Ressourcen und Arbeitsabläufe koordinieren. Die Herausforderung bestand darin, das bestehende Produkt um einen ganzheitlichen Farm-Management-Bereich zu erweitern, der Landwirt:innen bei der Organisation ihres Betriebs unterstützt.</p>
-      <p data-i18n="projekte.p-5">Als Nicht-Landwirtin musste ich mich zunächst intensiv in die Branche einarbeiten, die Besonderheiten des Gemüse- und Obstbaus verstehen und herausfinden, welche digitalen Lösungen im Arbeitsalltag tatsächlich einen Mehrwert schaffen.</p>
-
-      <h2 id="rolle" data-i18n="projekte.h3-6">Meine Rolle</h2>
-      <p data-i18n="projekte.p-7">Ich übernahm die eigenständige Konzeption und Gestaltung neuer Produktfunktionen – von der Recherche über Wireframes und Prototyping bis zum User Testing. Meine Schwerpunkte:</p>
-      <ul>
-        <li data-i18n="projekte.li-8">Research und Analyse der Nutzerbedürfnisse</li>
-        <li data-i18n="projekte.li-9">Direkte Zusammenarbeit mit Kund:innen</li>
-        <li data-i18n="projekte.li-10">Aufbau eines Farm-Management-Bereichs</li>
-        <li data-i18n="projekte.li-11">Gestaltung von zwei Ansichten für Betriebsinformationen</li>
-        <li data-i18n="projekte.li-12">Erweiterung der Auftragsarten</li>
-        <li data-i18n="projekte.li-13">Konzeption und Gestaltung eines Task-Managements</li>
-      </ul>
-      <p data-i18n="heliopas.auftrag">Außerdem habe ich im Kundenauftrag für Trumpf eine Ansicht neu gestaltet.</p>
-
-      <h2 id="nutzer" data-i18n="projekte.h3-14">Nutzerverständnis</h2>
-      <p data-i18n="projekte.p-15">Um die Bedürfnisse der Landwirt:innen zu verstehen, beschäftigte ich mich mit verschiedenen Kulturarten, besuchte Fachmessen und tauschte mich intensiv mit Kund:innen aus.</p>
-
-      <h2 id="loesung" data-i18n="projekte.h3-17">Die Lösung</h2>
-      <p data-i18n="projekte.p-18">Ein neuer Farm-Management-Bereich mit drei zentralen Funktionsbereichen:</p>
-      <p data-i18n-html="projekte.p-19"><strong>01 – Farm Information:</strong> Zwei neue Ansichten schaffen einen strukturierten Überblick über wichtige Betriebsinformationen.</p>
-      <p data-i18n-html="projekte.p-20"><strong>02 – Order Management:</strong> Zusätzliche Auftragsarten bilden unterschiedliche landwirtschaftliche Tätigkeiten und Anforderungen ab.</p>
-      <p data-i18n-html="projekte.p-21"><strong>03 – Task Management:</strong> Eine neue Möglichkeit, Aufgaben zu erstellen, zuzuweisen, zu delegieren und anhand von Fristen und Prioritäten zu organisieren.</p>
-      <p data-i18n="projekte.p-22">Die Funktionen wurden von mir eigenständig konzipiert, gestaltet und gemeinsam mit Kund:innen getestet und weiterentwickelt.</p>
-
-      <h2 id="ergebnis" data-i18n="projekte.h3-23">Das Ergebnis</h2>
-      <p data-i18n="projekte.p-24">Das Produkt wurde um einen umfassenden Farm-Management-Bereich erweitert, der betriebliche Informationen, Aufträge und Aufgaben miteinander verbindet. Dadurch erhalten Landwirt:innen bessere Möglichkeiten, ihre Arbeitsabläufe zu organisieren, Aufgaben zu koordinieren und den Überblick über ihren Betrieb zu behalten.</p>
-
-      <h2 id="gelernt" data-i18n="projekte.h3-25">Was ich gelernt habe</h2>
-      <p data-i18n="projekte.p-26">Das Projekt hat mir gezeigt, wie wichtig es ist, sich in neue Fachgebiete einzuarbeiten, unterschiedliche Perspektiven zu verstehen und komplexe Anforderungen in intuitive Produktlösungen zu übersetzen.</p>
-      <p data-i18n="projekte.p-27">Besonders wertvoll war die enge Zusammenarbeit mit den Kund:innen. Sie hat meinen Anspruch bestärkt, Produkte nicht nur für Menschen, sondern gemeinsam mit ihnen zu gestalten.</p>
+      <div class="blatt">
+        <section class="erfolg">
+          <div class="erfolg__text">
+            <h2 id="karte" data-i18n="rf.h-karte">Kartenansicht</h2>
+            <p data-i18n="rf.p-karte">Ein Feld antippen, alles Weitere startet von dort. Ebenen lassen sich einzeln ein- und ausblenden.</p>
+          </div>
+          <fieldset class="ansichten">
+            <legend class="visually-hidden" data-i18n="rf.ansicht-legende">Ansicht wählen</legend>
+            <div class="ansichten__wahl">
+              <label><input type="radio" name="ansicht" checked><span data-i18n="rf.ebenen-alle">Alle Ebenen</span></label>
+              <label><input type="radio" name="ansicht"><span data-i18n="rf.saetze">Sätze</span></label>
+              <label><input type="radio" name="ansicht"><span data-i18n="rf.bereiche">Bereiche</span></label>
+            </div>
+            <figure><div class="ansichten__bilder"><img src="assets/img/projekte/riverfox-karte-alle.jpg" data-i18n-attr="alt:rf.alt-karte-alle" alt="Kartenansicht von RiverFox: links die Bereiche eines Pak-Choi-Feldes, rechts das Luftbild mit Sätzen, Bereichen und Markierungen." width="1433" height="893" loading="lazy"><img src="assets/img/projekte/riverfox-karte-saetze.jpg" data-i18n-attr="alt:rf.alt-karte-saetze" alt="Dieselbe Karte, nur die Ebene Sätze ist eingeblendet: helle Flächen mit einem Symbol für die Kultur." width="1433" height="893" loading="lazy"><img src="assets/img/projekte/riverfox-karte-bereiche.jpg" data-i18n-attr="alt:rf.alt-karte-bereiche" alt="Dieselbe Karte, nur die Ebene Bereiche ist eingeblendet: nummerierte Bewässerungsbereiche, dazu eine Beregnungsmaschine." width="1433" height="893" loading="lazy"></div>
+            <figcaption class="fluss__hinweis" data-i18n="rf.hinweis">Screenshots aus der App, mit Testdaten.</figcaption></figure>
+          </fieldset>
+        </section>
+        <section class="erfolg">
+          <div class="erfolg__text">
+            <h2 id="markierungen" data-i18n="rf.h-markierungen">Kartenmarkierungen</h2>
+            <p data-i18n="rf.p-markierungen">Brunnen, Schächte, Hydranten und Warnungen direkt auf der Karte festhalten. Regeln legen fest, wer sie bearbeiten darf.</p>
+          </div>
+          <figure><img src="assets/img/projekte/riverfox-karte-markierungen.jpg" data-i18n-attr="alt:rf.alt-markierungen" alt="Kartenansicht mit Reiter Markierungen: links die Arten Info, Warnung, Brunnen, Schacht, Hydrant und Fotos mit Anzahl, rechts farbige Stecknadeln auf dem Luftbild." width="1433" height="893" loading="lazy">
+          <figcaption class="fluss__hinweis" data-i18n="rf.hinweis">Screenshots aus der App, mit Testdaten.</figcaption></figure>
+        </section>
+        <section class="erfolg">
+          <div class="erfolg__text">
+            <h2 id="auftraege" data-i18n="rf.h-auftraege">Aufträge</h2>
+            <p data-i18n="rf.p-auftraege">Fünf Auftragsarten, eigene Ansichten für Planer und Bewässerer. Bedienbar auch mit Arbeitshandschuhen.</p>
+          </div>
+          <ol class="schritte">
+            <li><p data-i18n="rf.auftrag-1">Auftrag anlegen</p><img src="assets/img/projekte/riverfox-auftraege.jpg?v=3" data-i18n-attr="alt:rf.alt-auftraege" alt="Formular „Auftrag planen“ mit Auftragsart, Dauer und Menge, Durchführendem, Zeitraum und Flächen." width="478" height="1117" loading="lazy"></li>
+            <li><p data-i18n="rf.auftrag-2">Ansicht für Planer</p><img src="assets/img/projekte/riverfox-auftrag-planer.jpg" data-i18n-attr="alt:rf.alt-auftrag-2" alt="Auftragsliste für Planer: Karten mit Feld, Auftragsart, Uhrzeit, Bereich und Maschine, dazu Fortschritt und zuständige Person." width="432" height="984" loading="lazy"></li>
+            <li><p data-i18n="rf.auftrag-3">Ansicht für Bewässerer</p><img src="assets/img/projekte/riverfox-auftrag-bewaesserer.jpg" data-i18n-attr="alt:rf.alt-auftrag-3" alt="Dieselbe Auftragsliste für Bewässerer: Statt der zuständigen Person steht auf jeder Karte ein großer Knopf für Pause oder Erledigt." width="432" height="984" loading="lazy"></li>
+          </ol>
+          <p class="fluss__hinweis" data-i18n="rf.hinweis-auftraege">Formular aus der App, Auftragskarten als Figma-Entwurf mit Beispieldaten.</p>
+        </section>
+        <section class="erfolg">
+          <div class="erfolg__text">
+            <h2 id="standrohre" data-i18n="rf.h-standrohre">Standrohre</h2>
+            <p data-i18n="rf.p-standrohre">Zählerstände direkt am Feld festhalten, mit Belegfoto. Gemeinsam mit Kunden gestaltet.</p>
+          </div>
+          <ol class="schritte">
+            <li><p data-i18n="rf.standrohr-1">Anlegen</p><img src="assets/img/projekte/riverfox-standrohr-anlegen.jpg" data-i18n-attr="alt:rf.alt-standrohr-1" alt="Formular „Standrohr anlegen“ mit Bezeichnung, Nummer, Gruppe und Zähler." width="393" height="819" loading="lazy"></li>
+            <li><p data-i18n="rf.standrohr-2">Verwalten</p><img src="assets/img/projekte/riverfox-standrohr-liste.jpg" data-i18n-attr="alt:rf.alt-standrohr-2" alt="Liste der Standrohre mit Zählerstand, Zählernummer und letzter Aktualisierung." width="379" height="818" loading="lazy"></li>
+            <li><p data-i18n="rf.standrohr-3">Zählerstand beim Start eintragen</p><img src="assets/img/projekte/riverfox-standrohr-zaehler.jpg" data-i18n-attr="alt:rf.alt-standrohr-3" alt="Fenster beim Start einer Bewässerung: Standrohr Hauptweg Nord ist gewählt, der Zählerstand 2840 ist eingetragen." width="355" height="637" loading="lazy"></li>
+          </ol>
+          <p class="fluss__hinweis" data-i18n="rf.hinweis-prototyp">Prototyp mit Beispieldaten.</p>
+        </section>
+        <section class="erfolg">
+          <div class="erfolg__text">
+            <h2 id="betrieb" data-i18n="rf.h-betrieb">Betriebsüberblick</h2>
+            <p data-i18n="rf.p-betrieb">Bewertung, Aufträge, Team, Wetter und Wasserverbrauch auf einer Seite. Gestaltet für die Web-Version.</p>
+          </div>
+          <figure><img src="assets/img/projekte/riverfox-betriebsueberblick.jpg?v=3" data-i18n-attr="alt:rf.alt-betrieb" alt="Betriebsüberblick mit Gesamtbewertung 85, 8 offenen und 8 erledigten Aufträgen, Bereichen unter der Bewässerungsschwelle, Team, Wetterstationen und Wasserverbrauch." width="1797" height="646" loading="lazy">
+          <figcaption class="fluss__hinweis" data-i18n="rf.hinweis-betrieb">Screenshot vom Juli 2026, mit Testdaten.</figcaption></figure>
+        </section>
+        <section class="erfolg">
+          <div class="erfolg__text">
+            <h2 id="wochenplan" data-i18n="rf.h-wochenplan">Wochenplan</h2>
+            <p data-i18n="rf.p-wochenplan">Aufträge auf einen anderen Tag ziehen. Konzept nur für die Web-Version, nicht umgesetzt.</p>
+          </div>
+          <figure class="erfolg__video" data-laeufer>
+            <video src="assets/img/projekte/riverfox-auftraege-ziehen.mp4" poster="assets/img/projekte/riverfox-auftraege-ziehen.jpg" width="712" height="456" muted loop playsinline preload="none" data-i18n-attr="aria-label:rf.video-label" aria-label="Bildschirmvideo: Bewässerungsaufträge werden im Wochenplan mit der Maus auf andere Tage gezogen."></video>
+            <figcaption class="fluss__hinweis"><span data-i18n="rf.hinweis-prototyp">Prototyp mit Beispieldaten.</span><button type="button" class="laeufer__knopf" hidden><span class="laeufer__pause" data-i18n="local.demo-pause">Pause</span><span class="laeufer__play" data-i18n="local.demo-play" hidden>Abspielen</span></button></figcaption>
+          </figure>
+        </section>
+        <section class="erfolg">
+          <div class="erfolg__text">
+            <h2 id="qs" data-i18n="rf.h-qs">Prüfung des Wasserverbrauchs für QS</h2>
+            <p data-i18n="rf.p-qs">Die Prüfung der Verbrauchsdaten habe ich im Team erarbeitet, gestaltet und getestet. Diese Ansicht mit einer Ampel je Brunnen war mein Designvorschlag und wurde so nicht umgesetzt.</p>
+          </div>
+          <fieldset class="ansichten rundgang" data-laeufer>
+            <legend class="visually-hidden" data-i18n="rf.qs-legende">Ausschnitt des Entwurfs wählen</legend>
+            <div class="ansichten__wahl">
+              <label><input type="radio" name="qs" checked><span data-i18n="rf.qs-1">Überblick</span></label>
+              <label><input type="radio" name="qs"><span data-i18n="rf.qs-2">Konformität</span></label>
+              <label><input type="radio" name="qs"><span data-i18n="rf.qs-3">Ampel je Brunnen</span></label>
+            </div>
+            <figure><div class="rundgang__bild"><img src="assets/img/projekte/riverfox-qs-vorschlag.webp" data-i18n-attr="alt:rf.alt-qs" alt="Entwurf „Wasser-Compliance“: 82 Prozent Konformität, darunter drei Brunnen mit Kontingent, Entnahme und Auslastung in Grün, Gelb und Rot, dazu Befunde und ein Export an QS." width="1129" height="942" loading="lazy"></div>
+            <figcaption class="fluss__hinweis"><span data-i18n="rf.hinweis-qs">Entwurf mit Beispieldaten, nicht umgesetzt.</span><button type="button" class="laeufer__knopf" hidden><span class="laeufer__pause" data-i18n="local.demo-pause">Pause</span><span class="laeufer__play" data-i18n="local.demo-play" hidden>Abspielen</span></button></figcaption></figure>
+          </fieldset>
+        </section>
+        <section class="erfolg">
+          <div class="erfolg__text">
+            <h2 id="vergleich" data-i18n="rf.h-vergleich">Früher und heute</h2>
+            <p data-i18n="rf.p-vergleich">Die Karte zeigt Hinweise statt Zahlenspalten und lässt sich nach Ebenen filtern. Das Auftragsformular ist in Abschnitte gegliedert.</p>
+          </div>
+          <ul class="vergleich">
+            <li><p data-i18n="rf.vergleich-k1">Karte im April 2025</p><img src="assets/img/projekte/riverfox-frueher-karte.jpg" data-i18n-attr="alt:rf.alt-frueher-karte" alt="Frühere Kartenansicht: links eine Tabelle mit Millimeterwerten für drei Tage, rechts rote und blaue Flächen, darunter ein Diagramm." width="1781" height="978" loading="lazy"></li>
+            <li><p data-i18n="rf.vergleich-k2">Karte heute</p><img src="assets/img/projekte/riverfox-karte-alle.jpg" data-i18n-attr="alt:rf.alt-karte-alle" alt="Kartenansicht von RiverFox: links die Bereiche eines Pak-Choi-Feldes, rechts das Luftbild mit Sätzen, Bereichen und Markierungen." width="1433" height="893" loading="lazy"></li>
+          </ul>
+          <ul class="schritte schritte--paar">
+            <li><p data-i18n="rf.vergleich-f1">Auftrag im April 2025</p><img src="assets/img/projekte/riverfox-frueher-auftrag.jpg" data-i18n-attr="alt:rf.alt-frueher-auftrag" alt="Früheres Formular „Auftrag planen“: alle Felder ohne Gliederung untereinander." width="636" height="828" loading="lazy"></li>
+            <li><p data-i18n="rf.vergleich-f2">Auftrag heute</p><img src="assets/img/projekte/riverfox-auftraege.jpg?v=3" data-i18n-attr="alt:rf.alt-auftraege" alt="Formular „Auftrag planen“ mit Auftragsart, Dauer und Menge, Durchführendem, Zeitraum und Flächen." width="478" height="1117" loading="lazy"></li>
+          </ul>
+          <p class="fluss__hinweis" data-i18n="rf.hinweis">Screenshots aus der App, mit Testdaten.</p>
+        </section>
+        <section class="erfolg">
+          <div class="erfolg__text">
+            <h2 id="weiteres" data-i18n="rf.h-weiteres">Weitere Erfolge</h2>
+          </div>
+          <ul class="weiteres">
+            <li><strong data-i18n="rf.w1-t">Bottom Sheet</strong> <span data-i18n="rf.w1">Die wichtigsten Infos zum Feld auf einen Blick, mit direkten Aktionen</span></li>
+            <li><strong data-i18n="rf.w3-t">Auftragsverwaltung</strong> <span data-i18n="rf.w3">Aufträge priorisieren, nach Datum gruppieren, mehrere auf einmal löschen und beim Planen direkt anpassen</span></li>
+            <li><strong data-i18n="rf.w2-t">Fotonotizen</strong> <span data-i18n="rf.w2">Direkt auf dem Feld mit einem Foto festhalten, was auffällt</span></li>
+            <li><strong data-i18n="rf.w4-t">Anmeldung per PIN</strong> <span data-i18n="rf.w4">Konzept mit PIN und SMS-Bestätigung für Menschen ohne eigene E-Mail-Adresse</span></li>
+            <li><strong data-i18n="rf.w8-t">Fasswagen</strong> <span data-i18n="rf.w8">Der fahrbare Wassertank als neue Bewässerungseinheit in RiverFox</span></li>
+            <li><strong data-i18n="rf.w9-t">Referenzkante</strong> <span data-i18n="rf.w9">Beim Anlegen eines Satzes die Ausrichtung auf dem Feld per Drehung einstellen</span></li>
+            <li><strong data-i18n="rf.w11-t">User Journey</strong> <span data-i18n="rf.w11">Der vollständige Weg der Nutzer:innen durch RiverFox, fachlich begleitet von einem externen Experten</span></li>
+            <li><strong data-i18n="rf.w5-t">Saison-Releases</strong> <span data-i18n="rf.w5">Planung weitgehend eigenverantwortlich geleitet, vom Konzept über Kundenfeedback bis zu den Tests</span></li>
+            <li><strong data-i18n="rf.w6-t">Trumpf</strong> <span data-i18n="rf.w6">Externer Auftrag über heliopas.ai: Arbeitsfläche vereinfacht, ein Ampelsystem zeigt die wichtigsten Werte der Maschinen auf einen Blick</span></li>
+          </ul>
+        </section>
+        <section class="kapitel kapitel--frage">
+          <h2 id="ergebnis" data-i18n="rf.h-ergebnis">Ergebnis</h2>
+          <div class="kapitel__inhalt">
+            <p class="lead"><span class="fuellt" data-i18n="rf.ergebnis">Einfach genug für Menschen mit wenig Zeit und wenig Lust auf Technik. Die Landwirte haben es sehr positiv aufgenommen.</span></p>
+          </div>
+        </section>
+      </div>
     </article>
   </main>
 
@@ -124,5 +228,10 @@
     <p><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></p>
     <p><small>© 2026 Yasmina Yürük</small></p>
   </footer>
+  <script src="js/buehne.js?v=2026-12-27h"></script>
+  <script src="js/surfer.js?v=2026-12-27h"></script>
+  <script src="js/meer.js?v=2026-12-27h"></script>
+  <script src="js/laeufer.js?v=2026-12-27h"></script>
+  <script src="js/kapitel.js?v=2026-12-27h"></script>
 </body>
 </html>

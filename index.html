@@ -8,21 +8,33 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-18e">
-  <script src="js/farbschema.js?v=2026-12-18e"></script>
-  <script src="js/sprache.js?v=2026-12-18e"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600&family=Sofia+Sans+Semi+Condensed:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-27h">
+  <script src="js/farbschema.js?v=2026-12-27h"></script>
+  <script src="js/sprache.js?v=2026-12-27h"></script>
 </head>
 <body>
   <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
 
   <div class="hero">
-    <img class="hero__szene" src="assets/img/la-pena.svg" alt="" aria-hidden="true" width="1600" height="1000">
+    <img class="hero__szene" src="assets/img/himmel.svg?v=1" alt="" aria-hidden="true" width="1600" height="1000">
+    <div class="hero__sonne" aria-hidden="true"></div>
+    <img class="hero__szene hero__berge" src="assets/img/berge.svg?v=3" alt="" aria-hidden="true" width="1600" height="1000">
+    <canvas class="hero__meer" aria-hidden="true"></canvas>
 
     <header class="hero__wortmarke">
       <h1>Yasmina Yürük</h1>
       <p>Product Designer</p>
     </header>
+
+    <nav class="hero__menue" aria-label="Hauptnavigation" data-i18n-attr="aria-label:start.nav">
+      <ul>
+        <li><a href="projekte.html" data-i18n="start.projekte.label">Projekte</a></li>
+        <li><a href="ueber-mich.html" data-i18n="start.ueber.label">Über mich</a></li>
+        <li><a href="blog.html" data-i18n="start.blog.label">Blog</a></li>
+        <li><a href="impressum.html" data-i18n="start.impressum.label">Impressum</a></li>
+      </ul>
+    </nav>
 
     <div class="hero__einstellungen">
       <div class="sprachwahl" hidden>
@@ -35,6 +47,12 @@
         </select>
       </div>
 
+      <button type="button" class="meer-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="start.meer.pause">Bewegung anhalten</span>
+        <svg class="symbol-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="symbol-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10-6.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+
       <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
         <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
         <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -43,78 +61,33 @@
     </div>
 
     <main id="inhalt" tabindex="-1">
-      <nav class="hero__nav" aria-label="Hauptnavigation" data-i18n-attr="aria-label:start.nav">
-        <ul>
-          <li class="segel segel--ueber-mich">
-            <a href="ueber-mich.html"
-               data-i18n-attr="data-eyebrow:start.ueber.eyebrow, data-titel:start.ueber.titel, data-teaser:start.ueber.teaser"
-               data-eyebrow="Product Designer"
-               data-titel="Über mich"
-               data-teaser="Ich gestalte digitale Produkte an der Schnittstelle von Technologie, Daten und Nutzererlebnis. Dabei mache ich komplexe Zusammenhänge verständlich und entwickle Lösungen, die Menschen wirklich weiterbringen.
-Mit einem Hintergrund in Geoinformation und Medieninformatik verbinde ich analytisches Denken mit nutzerzentriertem Product Design.">
-              <img src="assets/img/windsurfer-sand.svg" alt="" width="68" height="84">
-              <span data-i18n="start.ueber.label">Über mich</span>
-            </a>
+      <section class="buehne" aria-labelledby="buehne-titel">
+        <h2 id="buehne-titel" class="visually-hidden" data-i18n="start.projekte.label">Projekte</h2>
+        <a class="buehne__geraet" href="projekt-heliopas.html" tabindex="-1" aria-hidden="true"></a>
+        <div class="leiste">
+        <p class="buehne__satz" data-i18n="start.satz">Ich mache komplexe Zusammenhänge verständlich.</p>
+        <!-- Neues Projekt: weiteren <li>-Block einfügen. data-form: handy oder tablet, data-bild: Screenshot der App -->
+        <ul class="flotte">
+          <li class="aktiv" data-form="tablet" data-bild="assets/img/projekte/riverfox-app.jpg">
+            <a href="projekt-heliopas.html"><strong>RiverFox</strong></a>
+            <p class="flotte__satz" data-i18n="rf.claim">Bewässerung und Aufträge planen, direkt auf dem Feld.</p>
+            <img class="flotte__bild" src="assets/img/projekte/geraet-riverfox.webp?v=6" alt="" loading="lazy">
           </li>
-          <li class="segel segel--projekte">
-            <a href="projekte.html"
-               data-i18n-attr="data-eyebrow:start.projekte.eyebrow, data-titel:start.projekte.titel, data-teaser:start.projekte.teaser"
-               data-eyebrow="Projekte"
-               data-titel="Ausgewählte Projekte"
-               data-teaser="Eine Auswahl an Produktstrategien, Interfaces und digitalen Erlebnissen – von der ersten Frage bis zum fertigen Produkt.">
-              <img src="assets/img/windsurfer-petrol.svg" alt="" width="81" height="100">
-              <span data-i18n="start.projekte.label">Projekte</span>
-            </a>
-            <ul class="faecher">
-              <li><a href="projekt-heliopas.html"><img src="assets/img/projekte/heliopas-farm.jpg" alt=""><strong>Farm Management</strong><small data-i18n="start.karte.job">Berufsprojekt</small></a></li>
-              <li><a href="projekt-the-local.html"><img src="assets/img/projekte/the-local-feed.jpg" alt=""><strong>The Local</strong><small data-i18n="start.karte.app">Konzept · App</small></a></li>
-              <li><a href="projekt-daily-challenges.html"><img src="assets/img/projekte/daily-challenges.jpg" alt=""><strong>Daily Challenges</strong><small data-i18n="start.karte.app">Konzept · App</small></a></li>
-            </ul>
+          <li data-form="handy" data-bild="assets/img/projekte/demo/person.jpg">
+            <a href="projekt-the-local.html"><strong>The Local</strong></a>
+            <p class="flotte__satz" data-i18n="projekte.p-28">Eine App, die das Viertel zusammenbringt, in kleinen Schritten.</p>
+            <img class="flotte__bild" src="assets/img/projekte/geraet-the-local.webp?v=3" alt="" loading="lazy">
           </li>
-          <li class="segel segel--blog">
-            <a href="blog.html"
-               data-i18n-attr="data-eyebrow:start.blog.eyebrow, data-titel:start.blog.titel, data-teaser:start.blog.teaser"
-               data-eyebrow="Blog"
-               data-titel="Notizen von der Küste"
-               data-teaser="Über gutes Produktdesign, kreative Prozesse und die kleinen Beobachtungen, aus denen bessere Ideen entstehen.">
-              <img src="assets/img/windsurfer-terrakotta.svg" alt="" width="139" height="172">
-              <span data-i18n="start.blog.label">Blog</span>
-            </a>
-          </li>
-          <li class="segel segel--impressum">
-            <a href="impressum.html"
-               data-i18n-attr="data-eyebrow:start.impressum.eyebrow, data-titel:start.impressum.titel, data-teaser:start.impressum.teaser"
-               data-eyebrow="Kontakt &amp; Rechtliches"
-               data-titel="Impressum"
-               data-teaser="Angaben zur Verantwortlichen dieser Website sowie Kontaktmöglichkeiten auf einen Blick.">
-              <img src="assets/img/windsurfer-creme.svg" alt="" width="165" height="204">
-              <span data-i18n="start.impressum.label">Impressum</span>
-            </a>
+          <li data-form="handy" data-bild="assets/img/projekte/daily-challenges-screen.jpg">
+            <a href="projekt-daily-challenges.html"><strong>Daily Challenges</strong></a>
+            <p class="flotte__satz" data-i18n="projekte.p-34">Eine App für eigene Ziele, allein, mit Freund:innen oder mit Fremden.</p>
+            <img class="flotte__bild" src="assets/img/projekte/geraet-daily-challenges.webp?v=3" alt="" loading="lazy">
           </li>
         </ul>
-      </nav>
-
-      <section class="hero__intro" aria-labelledby="intro-titel">
-        <h2 id="intro-titel" data-i18n="start.intro.titel">Produktdesign zwischen zwei Küsten.</h2>
-        <p data-i18n="start.intro.text">Digitale Produkte, die sich so selbstverständlich anfühlen wie Wind, der von Levante auf Poniente dreht.</p>
+        </div>
       </section>
-
-      <p class="hero__koordinaten">Tarifa · 36.0° N</p>
     </main>
 
-    <aside id="vorschau" class="vorschau-panel" aria-hidden="true" aria-labelledby="vorschau-titel" inert>
-      <button type="button" class="vorschau-schliessen" aria-label="Vorschau schließen" data-i18n-attr="aria-label:start.vorschau.schliessen">
-        <span aria-hidden="true">×</span>
-      </button>
-      <p class="vorschau-eyebrow"></p>
-      <h2 id="vorschau-titel" class="vorschau-titel"></h2>
-      <p class="vorschau-text"></p>
-      <div class="vorschau-aktionen">
-        <a class="vorschau-link" href="ueber-mich.html#kontakt" data-i18n="start.vorschau.kontakt">Kontakt aufnehmen</a>
-        <a class="vorschau-link vorschau-link--mehr" href="#" data-i18n-html="start.vorschau.mehr">Mehr anzeigen <span aria-hidden="true">→</span></a>
-      </div>
-    </aside>
-    <div id="vorschau-overlay" class="vorschau-overlay" hidden></div>
   </div>
 
   <footer>
@@ -122,6 +95,8 @@ Mit einem Hintergrund in Geoinformation und Medieninformatik verbinde ich analyt
     <p><small>© 2026 Yasmina Yürük</small></p>
   </footer>
 
-  <script src="js/vorschau.js?v=2026-12-18e"></script>
+  <script src="js/buehne.js?v=2026-12-27h"></script>
+  <script src="js/surfer.js?v=2026-12-27h"></script>
+  <script src="js/meer.js?v=2026-12-27h"></script>
 </body>
 </html>

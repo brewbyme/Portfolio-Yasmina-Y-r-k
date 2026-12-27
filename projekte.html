@@ -8,33 +8,35 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-18e">
-  <script src="js/farbschema.js?v=2026-12-18e"></script>
-  <script src="js/sprache.js?v=2026-12-18e"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600&family=Sofia+Sans+Semi+Condensed:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-27h">
+  <script src="js/farbschema.js?v=2026-12-27h"></script>
+  <script src="js/sprache.js?v=2026-12-27h"></script>
 </head>
-<body>
+<body class="unterwasser magazin magazin--tief magazin--projekte">
   <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
 
-  <div class="seiten-banner">
-    <img class="seiten-banner__bild" src="assets/img/la-pena.svg" alt="" aria-hidden="true">
-    <a class="heimwind" href="index.html" aria-label="Zur Startseite" data-i18n-attr="aria-label:allgemein.heimwind">
-      <span class="heimwind__gruppe">
-        <span class="heimwind__label" data-i18n="allgemein.heimwind">Zur Startseite</span>
-        <svg class="heimwind__boe" viewBox="0 0 160 66" aria-hidden="true" focusable="false">
-          <path pathLength="100" d="M156 18 C120 18 70 20 34 18 C22 17 16 10 20 5 C24 0 33 3 31 10"/>
-          <path pathLength="100" d="M146 34 C110 34 60 33 14 34"/>
-          <path pathLength="100" d="M152 50 C116 50 80 48 46 50 C34 51 28 58 33 62 C38 65 43 59 38 56"/>
-        </svg>
-      </span>
-      <img class="seiten-banner__segler" src="assets/img/windsurfer-petrol.svg" alt="" aria-hidden="true">
-    </a>
-  </div>
+  <div class="hero hero--seite hero--kurz">
+    <img class="hero__szene" src="assets/img/himmel.svg?v=1" alt="" aria-hidden="true" width="1600" height="1000">
+    <div class="hero__sonne" aria-hidden="true"></div>
+    <img class="hero__szene hero__berge" src="assets/img/berge.svg?v=3" alt="" aria-hidden="true" width="1600" height="1000">
+    <canvas class="hero__meer" aria-hidden="true"></canvas>
 
-  <header>
-    <p><a href="index.html">Yasmina Yürük</a></p>
-    <p>Product Designer</p>
-    <div class="kopf-einstellungen">
+    <header class="hero__wortmarke">
+      <p class="hero__name"><a href="index.html">Yasmina Yürük</a></p>
+      <p>Product Designer</p>
+    </header>
+
+    <nav class="hero__menue" aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
+      <ul>
+        <li><a href="projekte.html" aria-current="page" data-i18n="allgemein.nav.projekte">Projekte</a></li>
+        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
+        <li><a href="blog.html" data-i18n="allgemein.nav.blog">Blog</a></li>
+        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero__einstellungen">
       <div class="sprachwahl" hidden>
         <label class="visually-hidden" for="sprachwahl" data-i18n="allgemein.sprache">Sprache</label>
         <select id="sprachwahl">
@@ -45,63 +47,56 @@
         </select>
       </div>
 
+      <button type="button" class="meer-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="start.meer.pause">Bewegung anhalten</span>
+        <svg class="symbol-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="symbol-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10-6.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+
       <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
         <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
         <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <nav aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
-      <ul>
-        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
-        <li><a href="projekte.html" aria-current="page" data-i18n="allgemein.nav.projekte">Projekte</a></li>
-        <li><a href="blog.html" data-i18n="allgemein.nav.blog">Blog</a></li>
-        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main id="inhalt" tabindex="-1">
-    <h1 data-i18n="projekte.h1-1">Projekte</h1>
-    <p data-i18n="projekte.p-2">Eine Auswahl an Projekten aus meiner beruflichen Praxis und eigenen Konzepten – von der Problemstellung über mein Vorgehen bis zum Ergebnis.</p>
+    <section class="buehne" id="inhalt" tabindex="-1" aria-labelledby="titel">
+      <div class="leiste leiste--seite">
+        <h1 id="titel" data-i18n="projekte.h1-1">Projekte</h1>
+        <p class="buehne__satz" data-i18n="projekte.p-2">Ein Berufsprojekt und zwei eigene Konzepte.</p>
+      </div>
+    </section>
+  </div>
 
-    <article class="karte karte-breit" aria-labelledby="projekt-heliopas">
-      <img data-i18n-attr="alt:projekte.bild1" class="projekt-bild projekt-bild--gross" src="assets/img/projekte/heliopas-farm.jpg" alt="Landwirt betrachtet die Farm-Management-Ansicht der heliopas.ai-App auf einem Tablet auf einem Maisfeld">
-      <p class="projekt-tag">heliopas.ai GmbH · Product Design · UX/UI · Research · Prototyping</p>
-      <h2 id="projekt-heliopas">01 – Building a Farm Management Experience</h2>
-      <p class="projekt-meta">Making complex agricultural workflows easier to manage.</p>
-
-            <p data-i18n="projekte.p-4">Landwirtschaftliche Betriebe müssen täglich zahlreiche Informationen, Ressourcen und Arbeitsabläufe koordinieren. Die Herausforderung bestand darin, das bestehende Produkt um einen ganzheitlichen Farm-Management-Bereich zu erweitern, der Landwirt:innen bei der Organisation ihres Betriebs unterstützt.</p>
-      <p><a href="projekt-heliopas.html" data-i18n="projekte.link-heliopas">Case Study lesen →</a></p>
+  <main class="tief">
+    <div class="werke">
+    <article aria-labelledby="projekt-heliopas">
+      <img class="werk__geraet" src="assets/img/projekte/geraet-riverfox.webp?v=6" alt="" width="1070" height="724">
+      <div class="werk__text">
+        <h2 id="projekt-heliopas">RiverFox</h2>
+        <p class="projekt-meta" data-i18n="rf.claim">Bewässerung und Aufträge planen, direkt auf dem Feld.</p>
+        <p><a href="projekt-heliopas.html" data-i18n="projekte.link-heliopas">Case Study lesen →</a></p>
+      </div>
     </article>
 
-    <div class="karten-grid">
+    
       <article aria-labelledby="projekt-local">
-        <div class="projekt-bild-paar">
-          <img data-i18n-attr="alt:projekte.bild2" class="projekt-bild" src="assets/img/projekte/the-local-feed.jpg" alt="Social-Feed der App „The Local“ mit einem Beitrag eines Cafés aus der Nachbarschaft">
-          <img data-i18n-attr="alt:projekte.bild3" class="projekt-bild" src="assets/img/projekte/the-local-map.jpg" alt="Kartenansicht der App „The Local“ mit Orten in der Nachbarschaft">
-        </div>
-        <p class="projekt-tag">Personal Concept · Mobile App · UX/UI Design · Figma</p>
-        <h2 id="projekt-local">02 – The Local</h2>
-        <p class="projekt-meta">Discover your neighbourhood. Connect with your community.</p>
-        <p data-i18n="projekte.p-28">The Local ist ein Konzept für eine lokale Community- und Discovery-App, die Menschen dabei unterstützt, ihre Nachbarschaft neu zu entdecken und sich mit ihrem Umfeld zu verbinden.</p>
-        <p data-i18n="projekte.p-29">Im Mittelpunkt steht die Verbindung aus lokalen Empfehlungen, Community-Inhalten und einer interaktiven Kartenansicht. Nutzer:innen können interessante Orte entdecken, Beiträge aus ihrer Umgebung ansehen und lokale Lieblingsorte mit anderen teilen.</p>
-        <p data-i18n="projekte.p-30">Bei der Gestaltung lag mein Fokus auf einer intuitiven Navigation und der Verbindung von Social Feed und standortbasierter Entdeckung. Das Interface soll dazu einladen, die eigene Umgebung bewusster wahrzunehmen und neue Orte kennenzulernen.</p>
-        <p class="projekt-fokus">Design Focus: Local Discovery · Community · Navigation · Mobile UX</p>
+      <img class="werk__geraet" src="assets/img/projekte/geraet-the-local.webp?v=3" alt="" width="587" height="1142" loading="lazy">
+      <div class="werk__text">
+        <h2 id="projekt-local">The Local</h2>
+        <p class="projekt-meta" data-i18n="projekte.p-28">Eine App, die das Viertel zusammenbringt, in kleinen Schritten.</p>
         <p><a href="projekt-the-local.html" data-i18n="projekte.link-local">Case Study lesen →</a></p>
-      </article>
+      </div>
+    </article>
 
       <article aria-labelledby="projekt-challenges">
-        <img data-i18n-attr="alt:projekte.bild5" class="projekt-bild" src="assets/img/projekte/daily-challenges.jpg" alt="Startbildschirm der App „Daily Challenges“ mit aktiven Lese-, Coding- und Figma-Challenges">
-        <p class="projekt-tag">Personal Concept · Mobile App · UI Design · Figma</p>
-        <h2 id="projekt-challenges">03 – Daily Challenges</h2>
-        <p class="projekt-meta">Small steps. Meaningful progress.</p>
-        <p data-i18n="projekte.p-34">Daily Challenges ist ein Konzept für eine App, die Menschen dabei unterstützt, persönliche Ziele zu verfolgen und neue Routinen aufzubauen.</p>
-        <p data-i18n="projekte.p-35">Nutzer:innen setzen sich eigene Challenges mit frei gewähltem Zeitraum, gehen sie allein, mit Freund:innen oder online mit Fremden an und notieren, wie sie sich dabei gefühlt haben. So werden Fortschritte sichtbar und Reflexion wird Teil der Routine.</p>
-        <p data-i18n="projekte.p-36">Bei der Gestaltung lag mein Fokus auf einer klaren visuellen Hierarchie, einer motivierenden Fortschrittsdarstellung und einer ruhigen, natürlichen Designsprache. Transparente Oberflächen, sanfte Grüntöne und übersichtliche Fortschrittsanzeigen schaffen ein zusammenhängendes Nutzererlebnis.</p>
-        <p class="projekt-fokus">Design Focus: Habit Building · Motivation · Progress Tracking · Mobile UI</p>
+      <img class="werk__geraet" src="assets/img/projekte/geraet-daily-challenges.webp?v=3" alt="" width="587" height="1142" loading="lazy">
+      <div class="werk__text">
+        <h2 id="projekt-challenges">Daily Challenges</h2>
+        <p class="projekt-meta" data-i18n="projekte.p-34">Eine App für eigene Ziele, allein, mit Freund:innen oder mit Fremden.</p>
         <p><a href="projekt-daily-challenges.html" data-i18n="projekte.link-daily">Case Study lesen →</a></p>
-      </article>
+      </div>
+    </article>
     </div>
   </main>
 
@@ -110,5 +105,8 @@
     <p><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></p>
     <p><small>© 2026 Yasmina Yürük</small></p>
   </footer>
+  <script src="js/buehne.js?v=2026-12-27h"></script>
+  <script src="js/surfer.js?v=2026-12-27h"></script>
+  <script src="js/meer.js?v=2026-12-27h"></script>
 </body>
 </html>
