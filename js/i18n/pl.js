@@ -303,6 +303,8 @@ window.UEBERSETZUNGEN.pl = {
   "daily.h2-entscheidungen": "Moje decyzje projektowe",
   "daily.h3-1": "Spokojny, naturalny język projektowy",
   "daily.p-1": "Delikatna zieleń i dużo przestrzeni zamiast głośnej grywalizacji.",
+  "daily.h3-9": "Mniejsza wersja na dni, gdy brakuje sił",
+  "daily.p-9": "Nie masz siły na dziesięć stron? Wystarczy jedna. Liczy się jak cały dzień.",
   "daily.h3-4": "Postęp czytelny na pierwszy rzut oka",
   "daily.p-4": "„Day 5/30” od razu pokazuje, gdzie jesteś.",
   "daily.fakt-rolle-v": "Koncepcja i projekt UI",

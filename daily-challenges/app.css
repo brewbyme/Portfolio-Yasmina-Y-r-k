@@ -51,7 +51,7 @@ button { cursor: pointer; }
 
 /* ---- Rahmen: am Handy bildschirmfüllend, am großen Bildschirm als Gerät ---- */
 .app {
-  position: relative; height: 100%; height: 100dvh; overflow: hidden; isolation: isolate;
+  position: relative; height: 100%; height: 100dvh; overflow: hidden; overflow: clip; isolation: isolate;
   background:
     radial-gradient(70% 26% at 12% 18%, var(--licht), transparent),
     radial-gradient(60% 22% at 96% 34%, var(--tief), transparent),
@@ -288,7 +288,7 @@ textarea.feld { resize: vertical; }
 .profil { justify-items: center; }
 .profil form { width: 100%; }
 
-.klein > .symbol { display: inline-block; vertical-align: -3px; }
+.klein > .symbol { display: inline-block; margin-right: 6px; vertical-align: -3px; }
 
 @media (prefers-reduced-transparency: reduce) {
   :root { --karte: #52674d; --karte-satz: #5d6d32; }

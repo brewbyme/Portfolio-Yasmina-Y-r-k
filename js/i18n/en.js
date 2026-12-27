@@ -303,6 +303,8 @@ window.UEBERSETZUNGEN.en = {
   "daily.h2-entscheidungen": "My design decisions",
   "daily.h3-1": "A calm, natural design language",
   "daily.p-1": "Soft greens and plenty of space instead of loud gamification.",
+  "daily.h3-9": "A smaller version for tired days",
+  "daily.p-9": "Too tired for ten pages? Then one is enough. It counts as a full day.",
   "daily.h3-4": "Progress readable at a glance",
   "daily.p-4": "“Day 5/30” shows right away where you are.",
   "daily.fakt-rolle-v": "Concept and UI design",

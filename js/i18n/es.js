@@ -303,6 +303,8 @@ window.UEBERSETZUNGEN.es = {
   "daily.h2-entscheidungen": "Mis decisiones de diseño",
   "daily.h3-1": "Un lenguaje de diseño tranquilo y natural",
   "daily.p-1": "Verdes suaves y mucho aire en lugar de gamificación ruidosa.",
+  "daily.h3-9": "Una versión más pequeña para los días de cansancio",
+  "daily.p-9": "¿Sin fuerzas para diez páginas? Entonces basta con una. Cuenta como un día entero.",
   "daily.h3-4": "Progreso legible de un vistazo",
   "daily.p-4": "«Day 5/30» muestra enseguida dónde estás.",
   "daily.fakt-rolle-v": "Concepto y diseño UI",

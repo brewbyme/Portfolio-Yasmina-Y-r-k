@@ -1,6 +1,6 @@
 // Offline-Speicher: Mit Netz gilt immer die aktuelle Fassung, ohne Netz die zuletzt geladene.
 // Nummer zusammen mit ?v=… in index.html erhöhen, dann werden alte Dateien gelöscht.
-var NR = 4;
+var NR = 5;
 var SPEICHER = "daily-challenges-" + NR;
 // Gleich beim ersten Besuch laden, damit die App danach sofort ohne Netz startet.
 var DATEIEN = ["./", "index.html", "manifest.webmanifest", "img/icon.svg"].concat(
