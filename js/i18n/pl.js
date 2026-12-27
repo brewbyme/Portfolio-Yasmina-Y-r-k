@@ -225,8 +225,6 @@ window.UEBERSETZUNGEN.pl = {
   "impressum.p-4": "E-mail: <a href=\"mailto:yas.yueruek@gmail.com\">yas.yueruek@gmail.com</a>",
   "impressum.h2-5": "Odpowiedzialna za treść zgodnie z § 18 ust. 2 MStV (niemiecki międzylandowy układ o mediach)",
   "impressum.p-6": "Yasmina Yürük, adres jak wyżej",
-  "impressum.h2-7": "Informacja o projekcie studenckim",
-  "impressum.p-8": "Ta strona powstała w ramach kursu Projekt: programowanie stron internetowych (DLBUXPWP01) na IU Internationale Hochschule.",
   "impressum.h2-9": "Odpowiedzialność za linki",
   "impressum.p-10": "Ta strona zawiera linki do zewnętrznych stron osób trzecich, na których treść nie mam wpływu. Za treść stron, do których prowadzą linki, odpowiada zawsze ich dostawca lub operator.",
   "impressum.h2-11": "Źródła ilustracji",

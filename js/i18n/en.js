@@ -225,8 +225,6 @@ window.UEBERSETZUNGEN.en = {
   "impressum.p-4": "Email: <a href=\"mailto:yas.yueruek@gmail.com\">yas.yueruek@gmail.com</a>",
   "impressum.h2-5": "Responsible for content pursuant to § 18 (2) MStV (German Interstate Media Treaty)",
   "impressum.p-6": "Yasmina Yürük, address as above",
-  "impressum.h2-7": "Note on the study project",
-  "impressum.p-8": "This website was created as part of the course Project: Web Programming (DLBUXPWP01) at IU International University of Applied Sciences.",
   "impressum.h2-9": "Liability for links",
   "impressum.p-10": "This website contains links to external third-party websites whose content I have no influence over. The respective provider or operator is always responsible for the content of linked pages.",
   "impressum.h2-11": "Image credits",
