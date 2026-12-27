@@ -3916,9 +3916,16 @@ body .hero--seite .hero__menue li a[aria-current] {
 
 .heimat__text p {
   margin: 0;
-  font-size: clamp(1.75rem, 3.1vw, 2.875rem);
-  line-height: 1.18;
-  text-wrap: balance;
+  font-size: clamp(1.3125rem, 1.8vw, 1.75rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+/* Der Text bleibt links vom Ortspunkt auf der Karte */
+@media (min-width: 760px) {
+  .heimat__text {
+    max-width: min(34rem, 48vw);
+  }
 }
 
 .kenntnisse {
@@ -3932,6 +3939,12 @@ body .hero--seite .hero__menue li a[aria-current] {
   color: #a9dad3;
   font-size: 1.1875rem;
   font-weight: 500;
+}
+
+.kenntnisse p {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
 }
 
 .kenntnisse ul {
@@ -4438,4 +4451,78 @@ main.tief {
 /* Beim Anspringen bleibt auch der Text neben der Überschrift sichtbar */
 .tief .erfolg h2[id] {
   scroll-margin-top: 10rem;
+}
+
+/* Handy-Screens stehen frei auf dem Seitengrund, ohne Kasten dahinter */
+.handys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 21rem));
+  justify-content: space-between;
+  gap: clamp(1rem, 3vw, 3rem);
+}
+
+.handys--vier {
+  grid-template-columns: repeat(4, minmax(0, 21rem));
+}
+
+.tief .fall .handys img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 430 / 932;
+  border: clamp(0.3rem, 0.5vw, 0.45rem) solid #081a1b;
+  border-radius: clamp(1.25rem, 2.6vw, 2.5rem);
+  box-shadow: 0 0 0 1px rgb(169 218 211 / 34%), 0 2rem 4rem rgb(0 20 22 / 45%);
+}
+
+.tief .fall > figure > .handys,
+.tief .screens:has(> .handys) {
+  max-width: none;
+}
+
+/* Das mittlere Handy steht vorn */
+.handys + figcaption {
+  margin-top: 1.5rem;
+}
+
+.handys--hero {
+  grid-template-columns: repeat(3, minmax(0, 24rem));
+  padding-top: 1rem;
+  align-items: start;
+}
+
+.handys--hero img:not(:nth-child(2)) {
+  margin-top: clamp(1.5rem, 5vw, 5rem);
+}
+
+@media (max-width: 700px) {
+  .handys,
+  .handys--hero,
+  .handys--vier {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 15.5rem;
+    justify-content: start;
+    gap: 1.25rem;
+    margin-inline: calc(var(--innen) * -1);
+    padding: 0.25rem var(--innen) 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--innen);
+  }
+
+  .handys img {
+    scroll-snap-align: start;
+  }
+
+  .handys--hero img:not(:nth-child(2)) {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .kenntnisse:has(> :nth-child(3)) {
+    grid-template-columns: 1.3fr 1.1fr 0.8fr;
+    gap: 2.5rem;
+  }
 }

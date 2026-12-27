@@ -240,7 +240,9 @@
         surfplatz.x = platz.x * B;
         surfplatz.y = (schmal ? 0.62 : 0.8) * H;
         // Das Segel bleibt unter dem Menü
-        surfplatz.hoch = Math.min((surfplatz.y - (schmal ? 128 : 84)) / 1.13, 0.55 * H, 0.6 * B);
+        const menue = hero.querySelector(".hero__menue");
+        const unten = menue ? menue.getBoundingClientRect().bottom - hero.getBoundingClientRect().top : 84;
+        surfplatz.hoch = Math.min((surfplatz.y - unten) / 1.13, 0.55 * H, 0.6 * B);
       }
       if (fern) {
         surfplatz.y = 0.5 * H;

@@ -57,6 +57,10 @@
   let surfer = null;
   let zeigerOrt = null;
   let guete = 1; // sinkt, wenn das Gerät die Bilder nicht flüssig schafft
+  let sonneFrei = 0; // höchster Platz der Sonne, bei dem sie das Menü nicht berührt
+  let feinheit = 1;
+  let seeB = 0;
+  let seeH = 0;
   let dauer = 0;
   let anzahl = 0;
   let nacht = 0;
@@ -227,6 +231,60 @@
     for (const name of ["seite", "zeit", "drift", "kamera", "sonne", "sonneHoch", "kraft", "warm", "ringe", "gespiegelt", "nachtFarbe", "aufloesung", "spiegel"]) u[name] = gl.getUniformLocation(programm, name);
     const ringDaten = new Float32Array(RINGE * 4);
 
+    /* Das Meer ist teuer, Projekte und Surfer sind es nicht: Auf feinen Displays wird das
+       Meer deshalb gröber berechnet und vergrößert, alles andere in voller Schärfe gemalt */
+    const decke = gl.createProgram();
+    for (const [art, quelle] of [[gl.VERTEX_SHADER, `#version 300 es
+      out vec2 uv;
+      void main() {
+        uv = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+        gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0);
+      }`], [gl.FRAGMENT_SHADER, `#version 300 es
+      precision highp float;
+      precision highp sampler2D;
+      in vec2 uv;
+      uniform sampler2D bild, tiefe;
+      out vec4 farbe;
+      void main() {
+        farbe = texture(bild, uv);
+        gl_FragDepth = texture(tiefe, uv).r;
+      }`]]) {
+      const shader = gl.createShader(art);
+      gl.shaderSource(shader, quelle);
+      gl.compileShader(shader);
+      gl.attachShader(decke, shader);
+    }
+    gl.linkProgram(decke);
+    const deckeGeht = gl.getProgramParameter(decke, gl.LINK_STATUS);
+    const deckeVao = gl.createVertexArray();
+    const uBild = gl.getUniformLocation(decke, "bild");
+    const uTiefe = gl.getUniformLocation(decke, "tiefe");
+    const seeBild = gl.createTexture();
+    const seeTiefe = gl.createTexture();
+    const seePuffer = gl.createFramebuffer();
+    let pufferB = 0;
+    let pufferH = 0;
+    function seeMass() {
+      if (pufferB === seeB && pufferH === seeH) return;
+      pufferB = seeB;
+      pufferH = seeH;
+      gl.activeTexture(gl.TEXTURE0);
+      for (const [t, innen, format, typ, filter] of [
+        [seeBild, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, gl.LINEAR],
+        [seeTiefe, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, gl.NEAREST],
+      ]) {
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, innen, seeB, seeH, 0, format, typ, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, seePuffer);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, seeBild, 0);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, seeTiefe, 0);
+    }
+
     gl.bindVertexArray(null);
 
     surfer = window.Surfer ? window.Surfer.drei({ gl, horizont: HORIZONT, fokus: FOKUS, kamerahoehe: HOEHE, welle }) : null;
@@ -251,14 +309,21 @@
     return {
       zeichne() {
         const stand = { zeit, kamera: kameraX(), blick, wind: windIst, nacht, zeiger: zeiger ? zeigerOrt : null, dichte: canvas.height / hoehe };
-        if (buehne) buehne.spiegeln(stand, canvas.width, canvas.height);
-        gl.viewport(0, 0, canvas.width, canvas.height);
+        const getrennt = deckeGeht && seeB < canvas.width;
+        const b = getrennt ? seeB : canvas.width;
+        const h = getrennt ? seeH : canvas.height;
+        if (buehne) buehne.spiegeln({ ...stand, dichte: h / hoehe }, b, h);
+        if (getrennt) {
+          seeMass();
+          gl.bindFramebuffer(gl.FRAMEBUFFER, seePuffer);
+        }
+        gl.viewport(0, 0, b, h);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.useProgram(programm);
         gl.bindVertexArray(vao);
         gl.uniform1f(u.gespiegelt, buehne ? 1 : 0);
         gl.uniform3f(u.nachtFarbe, ...nachtFarbe);
-        gl.uniform2f(u.aufloesung, canvas.width, canvas.height);
+        gl.uniform2f(u.aufloesung, b, h);
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, buehne ? buehne.spiegel : null);
         gl.uniform1i(u.spiegel, 0);
@@ -274,6 +339,27 @@
         ringe.forEach((r, i) => ringDaten.set([r.x, r.z, zeit - r.t, r.s], i * 4));
         gl.uniform4fv(u.ringe, ringDaten);
         gl.drawElements(gl.TRIANGLES, ecken.length, gl.UNSIGNED_INT, 0);
+        if (getrennt) {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+          gl.useProgram(decke);
+          gl.bindVertexArray(deckeVao);
+          gl.uniform1i(uBild, 0);
+          gl.uniform1i(uTiefe, 1);
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, seeTiefe);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, seeBild);
+          gl.depthFunc(gl.ALWAYS);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          gl.depthFunc(gl.LESS);
+          // Nicht gebunden lassen: beide sind im nächsten Bild wieder Ziel
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, null);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, null);
+        }
         gl.bindVertexArray(null);
         if (buehne) buehne.male(stand);
         else if (surfer && segel[0]) surfer.male(stand, segel[0].platz, breite, hoehe, false);
@@ -351,11 +437,24 @@
       const f = nacht ? stil.getPropertyValue("--szene-nacht").trim() : "#ffffff";
       nachtFarbe = [1, 3, 5].map((i) => parseInt(f.slice(i, i + 2), 16) / 255);
       buehne.anordnen(breite, hoehe);
+      // Sonne und Mond bleiben unter dem Menü, sonst ist es davor nicht zu lesen
+      const menue = hero.querySelector(".hero__menue");
+      const unten = menue ? menue.getBoundingClientRect().bottom - hero.getBoundingClientRect().top - 10 : 0;
+      // In flachen Bannern wird sie kleiner, damit sie nicht ganz im Meer verschwindet
+      sonnenbild.style.width = "";
+      const radius = Math.min(sonnenbild.offsetWidth / 2, Math.max((HORIZONT * hoehe - unten) / 0.7, 24));
+      sonnenbild.style.width = `${(radius * 2).toFixed(1)}px`;
+      sonneFrei = (unten + radius) / hoehe;
       sonneStellen();
     }
-    const dichte = Math.min(window.devicePixelRatio || 1, 1.5) * guete;
-    canvas.width = Math.round(breite * dichte);
-    canvas.height = Math.round(hoehe * dichte);
+    const display = window.devicePixelRatio || 1;
+    const grob = Math.min(display, 1.5) * guete;
+    // Höchstens rund fünf Millionen Bildpunkte, damit große Displays nicht ruckeln
+    const fein = Math.max(Math.min(display, 3, Math.max(Math.sqrt(5.2e6 / (breite * hoehe)), 1.5)) * feinheit, grob);
+    seeB = Math.round(breite * grob);
+    seeH = Math.round(hoehe * grob);
+    canvas.width = Math.round(breite * fein);
+    canvas.height = Math.round(hoehe * fein);
     segel = Array.from(document.querySelectorAll(".seiten-banner__segler")).map((a) => {
       const img = a.querySelector("img") || a;
       let x = img.offsetWidth / 2;
@@ -373,6 +472,7 @@
   const sonnenbild = hero.querySelector(".hero__sonne");
   function sonneStellen() {
     [sonne, sonneY] = buehne.stand.sonne;
+    sonneY = Math.max(sonneY, sonneFrei);
     sonnenbild.style.left = `${(sonne * 100).toFixed(3)}%`;
     sonnenbild.style.top = `${(sonneY * 100).toFixed(3)}%`;
   }
@@ -407,9 +507,15 @@
       anzahl++;
     }
     if (anzahl === 60) {
-      if (dauer / anzahl > 24 && guete > 0.5) {
-        guete *= 0.75;
-        messen();
+      if (dauer / anzahl > 24) {
+        // Zuerst wird das Meer gröber, erst danach die Projekte, und die nur bis zweifach
+        if (guete > 0.5) {
+          guete *= 0.75;
+          messen();
+        } else if (canvas.width / breite > 2.1) {
+          feinheit *= 0.8;
+          messen();
+        }
       }
       dauer = 0;
       anzahl = 0;
