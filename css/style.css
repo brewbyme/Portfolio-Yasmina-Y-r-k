@@ -3321,8 +3321,14 @@ main .erfolg h2[id] {
   z-index: 0;
 }
 
-.hero :is(.hero__wortmarke, .hero__menue, .hero__einstellungen, .buehne) {
+.hero .buehne {
   z-index: 3;
+}
+
+/* Die Bühne füllt die ganze Szene: Menü und Schalter müssen darüber liegen,
+   sonst fängt sie deren Klicks ab */
+.hero :is(.hero__wortmarke, .hero__menue, .hero__einstellungen) {
+  z-index: 4;
 }
 
 .hero__wortmarke {
