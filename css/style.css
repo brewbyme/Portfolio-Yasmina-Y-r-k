@@ -4098,6 +4098,34 @@ body.unterwasser.magazin--tief > footer :is(a, p, small) {
   color: var(--tief-2);
 }
 
+.kapitel__inhalt > .ausprobieren {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.tief a.knopf--hell {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 3rem;
+  background: #eef7f5;
+  color: var(--tief-2);
+  text-decoration: none;
+}
+
+.tief a.knopf--hell:hover {
+  background: #ffffff;
+}
+
+.tief a.knopf--hell:focus-visible {
+  outline-color: #ffffff;
+}
+
 .punkt__bild {
   grid-column: 2;
   width: min(100%, 26rem);

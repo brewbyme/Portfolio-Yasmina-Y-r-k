@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Daily Challenges: set your own challenge, take one small step a day and note how it felt.">
+  <meta name="theme-color" content="#3a5136">
+  <title>Daily Challenges</title>
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+  <div class="app">
+    <main class="seite" id="seite" tabindex="-1"></main>
+    <nav class="leiste" id="leiste" aria-label="Main" hidden></nav>
+    <div class="meldung" id="meldung" role="status"></div>
+  </div>
+  <dialog class="frage" id="frage" aria-labelledby="frage-titel">
+    <form method="dialog">
+      <h2 id="frage-titel"></h2>
+      <p id="frage-text"></p>
+      <div class="frage__knoepfe">
+        <button class="knopf knopf--leise" value="nein">Keep it</button>
+        <button class="knopf" value="ja" id="frage-ja"></button>
+      </div>
+    </form>
+  </dialog>
+  <noscript>Daily Challenges needs JavaScript to save your days on this device.</noscript>
+  <script src="js/symbole.js?v=1"></script>
+  <script src="js/daten.js?v=1"></script>
+  <script src="js/speicher.js?v=1"></script>
+  <script src="js/ansichten.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

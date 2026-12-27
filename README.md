@@ -27,6 +27,7 @@ Die Gestaltung ist von Tarifa inspiriert. Windsurfen und die Bewegung der Wellen
 ├── blog.html           Blogbeiträge
 ├── impressum.html      Impressum
 ├── 404.html            Fehlerseite (wird von GitHub Pages automatisch ausgeliefert)
+├── daily-challenges/   Nutzbare App zum Konzept „Daily Challenges“ (eigenständig, speichert nur im Browser)
 ├── css/
 │   └── style.css       Stylesheet: Variablen, Layout, Breakpoints, Komponenten
 ├── js/
