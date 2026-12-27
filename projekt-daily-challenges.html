@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" data-i18n-attr="content:daily.beschreibung" content="Case Study „Daily Challenges“: ein App-Konzept, mit dem man sich eigene Challenges setzt, sie allein oder gemeinsam angeht und reflektiert.">
+  <meta name="description" data-i18n-attr="content:daily.beschreibung" content="Case Study „Daily Challenges“: eine App, die aus großen Vorsätzen einen kleinen Schritt pro Tag macht, allein oder gemeinsam und ohne Druck.">
   <title data-i18n="daily.titel">Daily Challenges · Yasmina Yürük</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600&family=Sofia+Sans+Semi+Condensed:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-27s">
-  <script src="js/farbschema.js?v=2026-12-27s"></script>
-  <script src="js/sprache.js?v=2026-12-27s"></script>
+  <link rel="stylesheet" href="css/style.css?v=2026-12-27t">
+  <script src="js/farbschema.js?v=2026-12-27t"></script>
+  <script src="js/sprache.js?v=2026-12-27t"></script>
 </head>
 <body class="unterwasser magazin magazin--tief">
   <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
@@ -61,10 +61,10 @@
     </div>
 
     <section class="buehne" id="inhalt" tabindex="-1" aria-labelledby="daily-titel">
-      <img class="buehne__foto buehne__foto--geraet" src="assets/img/projekte/geraet-daily-challenges.webp?v=3" data-form="handy" data-bild="assets/img/projekte/daily-challenges-screen.jpg" alt="" width="587" height="1142">
+      <img class="buehne__foto buehne__foto--geraet" src="assets/img/projekte/geraet-daily-challenges.webp?v=4" data-form="handy" data-bild="assets/img/projekte/daily/start.webp" alt="" width="587" height="1142">
       <div class="leiste leiste--seite">
         <h1 id="daily-titel">Daily Challenges</h1>
-        <p class="buehne__satz" data-i18n="projekte.p-34">Eine App für eigene Ziele, allein, mit Freund:innen oder mit Fremden.</p>
+        <p class="buehne__satz" data-i18n="projekte.p-34">Jeden Tag ein kleiner Schritt zu den eigenen Zielen, ohne Druck.</p>
         <ul class="flotte">
           <li><a href="projekt-heliopas.html"><strong>RiverFox</strong></a></li>
           <li><a href="projekt-the-local.html"><strong>The Local</strong></a></li>
@@ -82,11 +82,18 @@
           <div><dt data-i18n="local.fakt-tools">Tools</dt><dd>Figma, Claude</dd></div>
           <div><dt data-i18n="local.fakt-stand">Stand</dt><dd data-i18n="daily.fakt-stand-v">Nutzbarer Prototyp, ungetestet</dd></div>
         </dl>
+      <figure class="screens screens--hero">
+        <div class="handys handys--hero" role="img" data-i18n-attr="aria-label:daily.hero-alt" aria-label="Drei Screens der App: eine Challenge mit dem Schritt für heute, die Startseite mit den laufenden Challenges und der Rückblick mit Kalender.">
+          <img src="assets/img/projekte/daily/challenge.webp" alt="" width="430" height="932">
+          <img src="assets/img/projekte/daily/start.webp" alt="" width="430" height="932">
+          <img src="assets/img/projekte/daily/rueckblick.webp" alt="" width="430" height="932">
+        </div>
+      </figure>
       <div class="blatt">
       <section class="kapitel kapitel--auftakt">
-        <h2 data-i18n="daily.h2-idee">Die Ausgangsidee</h2>
+        <h2 data-i18n="daily.h2-idee">Worum es geht</h2>
         <div class="kapitel__inhalt">
-        <p data-i18n="daily.p-idee1">Gute Vorsätze sind oft zu groß, und niemand schaut zu. Hier setzt man sich eine Challenge, wählt den Zeitraum und macht jeden Tag einen kleinen Schritt.</p>
+        <p data-i18n="daily.p-idee1">Gute Vorsätze sind oft zu groß. Daily Challenges macht daraus einen kleinen Schritt pro Tag: zehn Seiten lesen, eine Viertelstunde gehen, eine Skizze zeichnen. Danach notiert man kurz, wie es war.</p>
         <p class="ausprobieren"><a class="knopf knopf--hell" href="daily-challenges/index.html" data-i18n="daily.knopf">App ausprobieren</a> <span data-i18n="daily.knopf-hinweis">Auf Englisch, mit Beispieldaten oder eigenen Challenges. Ohne Konto.</span></p>
         </div>
       </section>
@@ -98,28 +105,105 @@
         </div>
       </section>
 
+      <section class="kapitel kapitel--breit">
+        <h2 data-i18n="local.demo-h2">So funktioniert die App</h2>
+        <div class="kapitel__inhalt">
+        <figure class="demo">
+        <div class="demo__geraet" role="img" data-i18n-attr="aria-label:daily.demo-label" aria-label="Ablauf in Daily Challenges: eine Challenge aussuchen, den Schritt für heute sehen, festhalten, wie es war, und zurückblicken.">
+          <img class="demo__bild ist-aktiv" src="assets/img/projekte/daily/entdecken.webp" alt="" width="430" height="932" data-kapitel="0">
+          <img class="demo__bild" src="assets/img/projekte/daily/idee.webp" data-eingang="rechts" alt="" width="430" height="932" data-kapitel="0">
+          <img class="demo__bild" src="assets/img/projekte/daily/start.webp" alt="" width="430" height="932" data-kapitel="1">
+          <img class="demo__bild" src="assets/img/projekte/daily/challenge.webp" data-eingang="rechts" alt="" width="430" height="932" data-kapitel="1">
+          <img class="demo__bild" src="assets/img/projekte/daily/checkin.webp" data-eingang="rechts" alt="" width="430" height="932" data-kapitel="2">
+          <img class="demo__bild" src="assets/img/projekte/daily/geschafft.webp" alt="" width="430" height="932" data-kapitel="2">
+          <img class="demo__bild" src="assets/img/projekte/daily/rueckblick.webp" alt="" width="430" height="932" data-kapitel="3">
+        </div>
+        <figcaption class="demo__text">
+          <span data-i18n="daily.demo-k1">Eine Challenge aussuchen oder selbst anlegen</span>
+          <span data-i18n="daily.demo-k2" hidden>Jeden Tag einen kleinen Schritt machen</span>
+          <span data-i18n="daily.demo-k3" hidden>Kurz festhalten, wie es sich angefühlt hat</span>
+          <span data-i18n="daily.demo-k4" hidden>Zurückblicken, auch auf die freien Tage</span>
+        </figcaption>
+        <button type="button" class="demo__knopf" hidden>
+          <span class="demo__pause" data-i18n="local.demo-pause">Pause</span>
+          <span class="demo__play" data-i18n="local.demo-play" hidden>Abspielen</span>
+        </button>
+        </figure>
+        </div>
+      </section>
+
+      <section class="kapitel kapitel--breit">
+        <h2 data-i18n="daily.h2-ps">Was die App anders macht</h2>
+        <div class="kapitel__inhalt">
+        <ul class="ps">
+          <li class="ps__paar">
+            <div class="ps__karte ps__karte--problem">
+              <p class="ps__label" data-i18n="local.ps-label-p">Problem</p>
+              <p data-i18n="daily.ps1-p">Vorsätze sind zu groß für einen müden Tag.</p>
+            </div>
+            <div class="ps__karte ps__karte--loesung">
+              <p class="ps__label" data-i18n="local.ps-label-l">Lösung</p>
+              <p data-i18n="daily.ps1-l">Ein Schritt, der auch an einem müden Tag klappt.</p>
+            </div>
+          </li>
+          <li class="ps__paar">
+            <div class="ps__karte ps__karte--problem">
+              <p class="ps__label" data-i18n="local.ps-label-p">Problem</p>
+              <p data-i18n="daily.ps2-p">Ein verpasster Tag fühlt sich wie Scheitern an.</p>
+            </div>
+            <div class="ps__karte ps__karte--loesung">
+              <p class="ps__label" data-i18n="local.ps-label-l">Lösung</p>
+              <p data-i18n="daily.ps2-l">Es zählen nur gemachte Tage. Der nächste wartet einfach.</p>
+            </div>
+          </li>
+          <li class="ps__paar">
+            <div class="ps__karte ps__karte--problem">
+              <p class="ps__label" data-i18n="local.ps-label-p">Problem</p>
+              <p data-i18n="daily.ps3-p">Vergleiche mit anderen machen Druck.</p>
+            </div>
+            <div class="ps__karte ps__karte--loesung">
+              <p class="ps__label" data-i18n="local.ps-label-l">Lösung</p>
+              <p data-i18n="daily.ps3-l">Man sieht, wer heute dabei war, aber nie, wer fehlt.</p>
+            </div>
+          </li>
+        </ul>
+        </div>
+      </section>
+
       <section class="kapitel kapitel--punkte">
         <h2 data-i18n="daily.h2-entscheidungen">Meine Designentscheidungen</h2>
         <div class="kapitel__inhalt">
         <div class="punkt"><h3 data-i18n="daily.h3-1">Eine ruhige, natürliche Designsprache</h3>
       <p data-i18n="daily.p-1">Sanfte Grüntöne und viel Luft statt lauter Gamification.</p>
-      <img class="punkt__bild" src="assets/img/projekte/daily-ruhig.jpg" alt="" width="768" height="392" loading="lazy"></div>
+      <img class="punkt__bild" src="assets/img/projekte/daily/ruhig.webp" alt="" width="832" height="383" loading="lazy"></div>
       <div class="punkt"><h3 data-i18n="daily.h3-4">Fortschritt, der auf einen Blick lesbar ist</h3>
       <p data-i18n="daily.p-4">„Day 5/30“ zeigt sofort, wo man steht.</p>
-      <img class="punkt__bild" src="assets/img/projekte/daily-fortschritt.jpg" alt="" width="768" height="256" loading="lazy"></div>
+      <img class="punkt__bild" src="assets/img/projekte/daily/fortschritt.webp" alt="" width="832" height="329" loading="lazy"></div>
       <div class="punkt"><h3 data-i18n="daily.h3-8">Reflexion statt nur Abhaken</h3>
-      <p data-i18n="daily.p-8">Kurz notieren, wie es sich angefühlt hat: motiviert, müde oder stolz.</p></div>
+      <p data-i18n="daily.p-8">Kurz notieren, wie es sich angefühlt hat: motiviert, müde oder stolz.</p>
+      <img class="punkt__bild" src="assets/img/projekte/daily/gefuehle.webp" alt="" width="832" height="414" loading="lazy"></div>
 
       <div class="punkt"><h3 data-i18n="daily.h3-5">Mit Freund:innen oder mit Fremden</h3>
       <p data-i18n="daily.p-5">Gemeinsam dranbleiben, ohne gegeneinander anzutreten.</p>
-      <img class="punkt__bild" src="assets/img/projekte/daily-gemeinsam.jpg" alt="" width="768" height="330" loading="lazy"></div>
+      <img class="punkt__bild" src="assets/img/projekte/daily/gemeinsam.webp" alt="" width="832" height="412" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="kapitel">
+        <h2 data-i18n="daily.h2-entwurf">Vom Entwurf zur App</h2>
+        <div class="kapitel__inhalt">
+        <p data-i18n="daily.p-entwurf">Im ersten Entwurf war die weiße Schrift auf hellem Grün schwer zu lesen, stellenweise mit nur 1,8:1 Kontrast. In der App sind die Grüntöne dunkler, und der Text erreicht mindestens 4,5:1.</p>
+        <ul class="schritte schritte--paar">
+          <li><p data-i18n="daily.entwurf-1">Erster Entwurf</p><img src="assets/img/projekte/daily-challenges-screen.jpg" data-i18n-attr="alt:daily.alt-entwurf1" alt="Erster Entwurf der Startseite: helle Grüntöne mit weißer, teils schwer lesbarer Schrift." width="430" height="932" loading="lazy"></li>
+          <li><p data-i18n="daily.entwurf-2">Heute in der App</p><img src="assets/img/projekte/daily/start.webp" data-i18n-attr="alt:daily.alt-entwurf2" alt="Startseite der App: dunklere Grüntöne, gut lesbare Schrift und ein Knopf zum Abhaken an jeder Challenge." width="430" height="932" loading="lazy"></li>
+        </ul>
         </div>
       </section>
 
       <section class="kapitel">
         <h2 data-i18n="daily.h2-stand">Stand und nächste Schritte</h2>
         <div class="kapitel__inhalt">
-        <p data-i18n="daily.p-stand">Das UI-Konzept entstand in Figma, die App daraus mit Claude. Sie läuft im Browser und speichert nur auf dem eigenen Gerät. Wer einen Tag verpasst, verliert nichts: Es zählen nur gemachte Tage. Freund:innen und Gruppen sind noch Beispielpersonen. Als Nächstes: mit Testpersonen prüfen, ob das wirklich den Druck nimmt.</p>
+        <p data-i18n="daily.p-stand">Das UI-Konzept entstand in Figma, die App daraus mit Claude. Sie läuft im Browser und speichert nur auf dem eigenen Gerät. Freund:innen und Gruppen sind noch Beispielpersonen. Als Nächstes: mit Testpersonen prüfen, ob die App wirklich den Druck nimmt.</p>
         </div>
       </section>
 
@@ -138,8 +222,9 @@
     <p><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></p>
     <p><small>© 2026 Yasmina Yürük</small></p>
   </footer>
-  <script src="js/buehne.js?v=2026-12-27s"></script>
-  <script src="js/surfer.js?v=2026-12-27s"></script>
-  <script src="js/meer.js?v=2026-12-27s"></script>
+  <script src="js/demo.js?v=2026-12-27t"></script>
+  <script src="js/buehne.js?v=2026-12-27t"></script>
+  <script src="js/surfer.js?v=2026-12-27t"></script>
+  <script src="js/meer.js?v=2026-12-27t"></script>
 </body>
 </html>

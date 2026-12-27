@@ -100,6 +100,10 @@
   DC.neuerStand = function (name) {
     DC.stand = { name: text(name, 30), foto: "", beispiel: false, seit: DC.tag(), satz: null, zuspruch: [], challenges: [], eintraege: [] };
   };
+  // Bittet den Browser, die Daten nicht von sich aus zu löschen, wenn der Speicher knapp wird.
+  DC.behalte = function () {
+    if (DC.stand && !DC.stand.beispiel && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+  };
   DC.ausSicherung = function (json) {
     var neu = null;
     try { neu = pruefe(JSON.parse(json)); } catch (f) { /* keine gültige Datei */ }

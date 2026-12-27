@@ -206,6 +206,7 @@
     if (!DC.stand) DC.neuerStand("");
     DC.stand.challenges.unshift(neu);
     if (!sichere()) return;
+    DC.behalte();
     gehe("#/challenge/" + neu.id);
     melde("Your challenge is ready. Day 1 can be today.");
   }

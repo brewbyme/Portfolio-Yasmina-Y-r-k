@@ -1,5 +1,6 @@
 // Offline-Speicher: Mit Netz gilt immer die aktuelle Fassung, ohne Netz die zuletzt geladene.
-var SPEICHER = "daily-challenges-1";
+// Nummer zusammen mit ?v=… in index.html erhöhen, dann werden alte Dateien gelöscht.
+var SPEICHER = "daily-challenges-2";
 
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (ev) {

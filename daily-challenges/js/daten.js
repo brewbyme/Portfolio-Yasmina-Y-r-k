@@ -76,6 +76,7 @@ DC.titelAus = function (idee, laenge) {
 };
 
 // Clara aus dem Entwurf, mit denselben drei Challenges und Tagesständen (12/30, 5/30, 18/30).
+// Mit freien Tagen: Lücken gehören dazu.
 DC.beispiel = function () {
   var tag = DC.tag;
   var eintraege = [];
@@ -88,11 +89,11 @@ DC.beispiel = function () {
   }
   trage("c-gehen", [40, 39, 38, 36, 35, 34, 33, 31, 30, 29, 28, 27, 25, 24], [
     ["calm", ""], ["calm", "Took the path along the river."], ["tired", ""], ["motivated", ""], ["proud", "Rain, and I went anyway."]]);
-  trage("c-lesen", [20, 19, 18, 17, 16, 15, 14, 12, 11, 10, 9, 8, 7, 5, 4, 3, 2, 1], [
+  trage("c-lesen", [22, 21, 20, 19, 18, 17, 16, 15, 12, 11, 10, 9, 8, 7, 5, 4, 2, 1], [
     ["calm", ""], ["calm", "Read on the balcony until it got dark."], ["tired", ""], ["motivated", "Could not stop after ten pages."], ["calm", ""], ["proud", ""]]);
-  trage("c-figma", [14, 13, 12, 11, 9, 8, 7, 6, 5, 3, 2, 1], [
+  trage("c-figma", [16, 15, 12, 11, 10, 9, 8, 7, 5, 4, 2, 1], [
     ["motivated", ""], ["heavy", "Auto layout and I are not friends yet."], ["motivated", ""], ["proud", "Rebuilt the whole tab bar as one component."], ["tired", "Only a button today. It still counts."], ["motivated", ""]]);
-  trage("c-code", [9, 8, 7, 6, 4], [
+  trage("c-code", [11, 10, 9, 8, 4], [
     ["motivated", "First loop that worked on the first try."], ["heavy", ""], ["tired", ""], ["motivated", ""], ["proud", "Found the bug myself."]]);
 
   function c(id, ideeId, laenge, titel, vor, extra) {
@@ -103,9 +104,9 @@ DC.beispiel = function () {
   return {
     name: "Clara", foto: "", beispiel: true, seit: tag(0), satz: null, zuspruch: [],
     challenges: [
-      c("c-figma", "figma", 30, "30 Days Figma Challenge", 14, { mit: "friends", personen: ["Mila", "Jonas", "Aylin", "Tom"], anzahl: 4 }),
-      c("c-code", "coding", 30, "30 Days Coding Challenge", 9),
-      c("c-lesen", "reading", 30, "30 Days of Reading", 20, { mit: "group", personen: DC.idee("reading").gruppe.namen, anzahl: 12 }),
+      c("c-figma", "figma", 30, "30 Days Figma Challenge", 16, { mit: "friends", personen: ["Mila", "Jonas", "Aylin", "Tom"], anzahl: 4 }),
+      c("c-code", "coding", 30, "30 Days Coding Challenge", 11),
+      c("c-lesen", "reading", 30, "30 Days of Reading", 22, { mit: "group", personen: DC.idee("reading").gruppe.namen, anzahl: 12 }),
       c("c-gehen", "walking", 14, "14 Days of Walking", 40)
     ],
     eintraege: eintraege
