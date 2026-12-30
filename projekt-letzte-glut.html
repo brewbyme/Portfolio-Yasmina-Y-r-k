@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600&family=Sofia+Sans+Semi+Condensed:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-30c">
-  <script src="js/farbschema.js?v=2026-12-30c"></script>
-  <script src="js/sprache.js?v=2026-12-30c"></script>
+  <link rel="stylesheet" href="css/style.css?v=2026-12-30d">
+  <script src="js/farbschema.js?v=2026-12-30d"></script>
+  <script src="js/sprache.js?v=2026-12-30d"></script>
 </head>
 <body class="unterwasser magazin magazin--tief">
   <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
@@ -224,6 +224,42 @@
         <p data-i18n="glut.p-stand">Idee, Regeln und Stil habe ich festgelegt, programmiert ist das Spiel mit Claude. Es läuft im Browser und speichert die Bestwerte nur auf dem eigenen Gerät. Als Nächstes: mit Testpersonen prüfen, ob man es wirklich in zehn Sekunden versteht.</p>
         </div>
       </section>
+
+      <section class="kapitel" id="feedback">
+        <h2 data-i18n="feedback.h2">Wie war’s für dich?</h2>
+        <div class="kapitel__inhalt">
+        <p data-i18n="feedback.einleitung">Du hast gespielt? Dann schreib mir kurz, was gut war und was nicht.</p>
+        <form class="kontakt-formular feedback-formular" action="mailto:yas.yueruek@gmail.com" method="post" enctype="text/plain">
+          <div class="feld feld--breit">
+            <label for="feedback-text" data-i18n="feedback.text">Dein Feedback</label>
+            <textarea id="feedback-text" name="text" rows="5" required maxlength="800" aria-describedby="feedback-text-fehler"></textarea>
+            <p class="feld-fehler" id="feedback-text-fehler"></p>
+          </div>
+          <div class="feld">
+            <label for="feedback-schwierigkeit" data-i18n="feedback.schwierigkeit">Wie schwer war es?</label>
+            <select id="feedback-schwierigkeit" name="schwierigkeit">
+              <option value="" data-i18n="feedback.keine">Keine Angabe</option>
+              <option data-i18n="feedback.leicht">Zu leicht</option>
+              <option data-i18n="feedback.richtig">Genau richtig</option>
+              <option data-i18n="feedback.schwer">Zu schwer</option>
+            </select>
+          </div>
+          <div class="feld">
+            <label for="feedback-name" data-i18n="feedback.name">Name (freiwillig)</label>
+            <input id="feedback-name" name="name" type="text" autocomplete="name" maxlength="80">
+          </div>
+          <div class="formular-aktionen feld--breit">
+            <button type="submit" class="knopf" data-i18n="feedback.senden">Feedback senden</button>
+            <p class="formular-status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="formular-hinweis" data-i18n="feedback.hinweis">Öffnet dein E-Mail-Programm. Ich verwende deine Angaben nur, um das Spiel zu verbessern.</p>
+          <div class="feedback-ersatz feld--breit" hidden>
+            <p><span data-i18n="feedback.ersatz">Es öffnet sich nichts? Kopiere den Text und schick ihn an</span> <a href="mailto:yas.yueruek@gmail.com">yas.yueruek@gmail.com</a></p>
+            <button type="button" class="laeufer__knopf" data-i18n="feedback.kopieren">Text kopieren</button>
+          </div>
+        </form>
+        </div>
+      </section>
       </div>
     </article>
   </main>
@@ -233,9 +269,10 @@
     <p><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></p>
     <p><small>© 2026 Yasmina Yürük</small></p>
   </footer>
-  <script src="js/demo.js?v=2026-12-30c"></script>
-  <script src="js/buehne.js?v=2026-12-30c"></script>
-  <script src="js/surfer.js?v=2026-12-30c"></script>
-  <script src="js/meer.js?v=2026-12-30c"></script>
+  <script src="js/feedback.js?v=2026-12-30d"></script>
+  <script src="js/demo.js?v=2026-12-30d"></script>
+  <script src="js/buehne.js?v=2026-12-30d"></script>
+  <script src="js/surfer.js?v=2026-12-30d"></script>
+  <script src="js/meer.js?v=2026-12-30d"></script>
 </body>
 </html>

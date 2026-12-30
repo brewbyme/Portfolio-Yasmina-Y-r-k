@@ -90,6 +90,7 @@ Bei jedem Push auf den Branch `main` veröffentlicht ein GitHub-Actions-Workflow
   - Fehler werden über `aria-invalid` und `aria-describedby` mit dem Feld verknüpft, eine Statusmeldung (`role="status"`) fasst die Anzahl der Fehler zusammen, der Fokus springt zum ersten fehlerhaften Feld
   - Zeichenzähler für die Nachricht
   - Da die Website statisch ist und keinen Server hat, öffnet ein gültiges Formular das E-Mail-Programm mit vorausgefülltem Betreff und Text (`mailto:` mit `encodeURIComponent`)
+- **Feedbackformular** (`js/feedback.js`) auf der Projektseite von Last Ember, verlinkt vom Endbildschirm des Spiels: öffnet ebenfalls das E-Mail-Programm, mit „Text kopieren“ als Ersatz
 - **Dunkles Farbschema** (`js/farbschema.js`)
   - Folgt ohne eigene Wahl der Systemeinstellung (`prefers-color-scheme`)
   - Umschalter (Mond/Sonne) auf jeder Seite, Zustand per `aria-pressed`; die Wahl wird in `localStorage` gespeichert und als `data-theme` am `<html>`-Element gesetzt

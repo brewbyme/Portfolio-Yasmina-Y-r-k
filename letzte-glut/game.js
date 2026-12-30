@@ -992,6 +992,7 @@ for (const knopf of document.querySelectorAll("[data-stufe]")) {
   knopf.addEventListener("click", () => stufeWaehlen(knopf.dataset.stufe));
 }
 $("stufen").addEventListener("pointerdown", (e) => e.stopPropagation());
+$("feedback").addEventListener("pointerdown", (e) => e.stopPropagation());
 
 function tonBeschriften() {
   $("ton").textContent = Ton.istAn() ? "Ton an" : "Ton aus";

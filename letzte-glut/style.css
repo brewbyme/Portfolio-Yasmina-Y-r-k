@@ -66,6 +66,7 @@ button {
 
 /* Die Anzeige liegt über dem Feld statt darauf, damit sie keine Glut verdeckt. */
 .anzeige {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -110,7 +111,6 @@ button {
 
 @media (min-width: 700px) {
   .anzeige {
-    position: relative;
     justify-content: center;
     gap: 3rem;
     min-height: 3.25rem;
@@ -199,6 +199,24 @@ canvas {
 
 [data-phase="laeuft"] .stufen {
   display: none;
+}
+
+/* Nur auf dem Endbildschirm, oben links */
+.feedback {
+  position: absolute;
+  left: 0.25rem;
+  display: none;
+  align-items: center;
+  color: var(--leise);
+  text-underline-offset: 0.25em;
+}
+
+.feedback:hover {
+  color: var(--creme);
+}
+
+[data-phase="ende"] .feedback {
+  display: inline-flex;
 }
 
 .stufe {
