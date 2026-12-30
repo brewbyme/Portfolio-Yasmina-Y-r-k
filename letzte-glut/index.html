@@ -13,7 +13,7 @@
   <link rel="icon" href="img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body data-phase="start">
   <header class="anzeige">
@@ -22,8 +22,9 @@
     <p>Getragen <b id="getragen">0</b></p>
     <a class="knopf feedback" id="feedback" href="../projekt-letzte-glut.html#feedback">Feedback geben</a>
     <div class="knoepfe">
-      <button type="button" class="knopf knopf--vollbild" id="vollbild" hidden>Vollbild</button>
-      <button type="button" class="knopf" id="ton">Ton an</button>
+      <button type="button" class="knopf zahnrad" id="zahnrad" aria-label="Einstellungen" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5.4" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="20.6" cy="12.0" r="2"/><circle cx="18.1" cy="18.1" r="2"/><circle cx="12.0" cy="20.6" r="2"/><circle cx="5.9" cy="18.1" r="2"/><circle cx="3.4" cy="12.0" r="2"/><circle cx="5.9" cy="5.9" r="2"/><circle cx="12.0" cy="3.4" r="2"/><circle cx="18.1" cy="5.9" r="2"/></svg>
+      </button>
     </div>
   </header>
 
@@ -34,10 +35,12 @@
     <h1 class="nur-vorlesen">Last Ember</h1>
     <p class="nur-vorlesen" id="ansage" role="status">Klicken, tippen oder Eingabetaste drücken, um zu starten.</p>
 
-    <div class="stufen" id="stufen" role="group" aria-label="Schwierigkeit">
-      <button type="button" class="stufe" data-stufe="leicht" aria-pressed="false">Leicht</button>
-      <button type="button" class="stufe" data-stufe="normal" aria-pressed="true">Normal</button>
-      <button type="button" class="stufe" data-stufe="schwer" aria-pressed="false">Schwer</button>
+    <div class="stufen" id="stufen" role="group" aria-labelledby="stufen-titel">
+      <p class="stufen__titel" id="stufen-titel">Schwierigkeit</p>
+      <button type="button" class="stufe" data-stufe="leicht" data-info="Licht und Feuer halten länger." aria-pressed="false">Leicht</button>
+      <button type="button" class="stufe" data-stufe="normal" data-info="Ausgewogen, gut für den Anfang." aria-pressed="true">Normal</button>
+      <button type="button" class="stufe" data-stufe="schwer" data-info="Licht und Feuer schwinden schnell." aria-pressed="false">Schwer</button>
+      <p class="stufen__info" id="stufen-info" aria-live="polite"></p>
     </div>
 
     <div class="ende" id="ende" hidden>
@@ -49,10 +52,33 @@
     </div>
   </main>
 
+  <dialog class="einstellungen" id="einstellungen" aria-labelledby="einstellungen-titel">
+    <div class="einstellungen__tafel">
+      <h2 id="einstellungen-titel">Einstellungen</h2>
+      <p class="einstellung">
+        <span id="ton-name">Ton</span>
+        <button type="button" class="schalter" id="ton" role="switch" aria-labelledby="ton-name" aria-checked="true">An</button>
+      </p>
+      <p class="einstellung">
+        <label for="lautstaerke">Lautstärke</label>
+        <input type="range" id="lautstaerke" min="0.05" max="1" step="0.05">
+      </p>
+      <p class="einstellung" id="vollbild-zeile" hidden>
+        <span id="vollbild-name">Vollbild</span>
+        <button type="button" class="schalter" id="vollbild" role="switch" aria-labelledby="vollbild-name" aria-checked="false">Aus</button>
+      </p>
+      <p class="einstellung">
+        <span id="ruhig-name">Weniger Bewegung</span>
+        <button type="button" class="schalter" id="ruhig" role="switch" aria-labelledby="ruhig-name" aria-checked="false">Aus</button>
+      </p>
+      <button type="button" class="nochmal" id="fertig">Fertig</button>
+    </div>
+  </dialog>
+
   <!-- Normale Skripte statt Module: So läuft das Spiel auch per Doppelklick auf die Datei.
        Nach Änderungen die Zahl hinter ?v= erhöhen, damit Browser den neuen Stand laden. -->
-  <script src="config.js?v=4"></script>
-  <script src="ton.js?v=2"></script>
-  <script src="game.js?v=8"></script>
+  <script src="config.js?v=5"></script>
+  <script src="ton.js?v=3"></script>
+  <script src="game.js?v=9"></script>
 </body>
 </html>

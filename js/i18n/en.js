@@ -213,7 +213,7 @@ window.UEBERSETZUNGEN.en = {
   "glut.h3-3": "The fire shows how it is doing",
   "glut.p-3": "Well fed, it grows large. When it is about to go out, it gets small, flickers, and a ring closes in around it.",
   "glut.h3-4": "Mini flames lend a hand",
-  "glut.p-4": "Tending every fire alone was hard. So each fire has a little flame that fetches embers by itself. It doesn’t earn points.",
+  "glut.p-4": "Tending every fire alone was hard. So each fire has a little flame that fetches embers by itself. More are waiting in the dark: find them and bring them to a fire.",
   "glut.h2-entwurf": "From circle to fire",
   "glut.p-entwurf": "The first version was just plain circles and one fire that burned by itself. Then came light, sparks and sound, and later several fires that need to be kept alive. Everything is still made of circles and three colours.",
   "glut.entwurf-1": "First version",

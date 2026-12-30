@@ -137,6 +137,6 @@ body.mit-test {
 }
 
 /* Neben der Tafel ist oben kein Platz für den Vollbild-Knopf. */
-.mit-test .knopf--vollbild {
+.mit-test #vollbild-zeile {
   display: none;
 }

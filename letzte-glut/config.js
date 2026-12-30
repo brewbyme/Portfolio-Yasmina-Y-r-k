@@ -21,7 +21,8 @@ const CONFIG = {
       lichtVerlust: 20,    // Licht reicht nur 8 Sekunden
       feuerStart: 16,
       feuerJePunkt: 0.6,
-      helferBrennt: 0.8
+      helferBrennt: 0.6,
+      verirrte: 1
     }
   },
 
@@ -79,6 +80,18 @@ const CONFIG = {
   helferBrennt: 1.2,       // So viele Sekunden länger brennt das Feuer je gebrachtem Stück. 0 = keine Mini-Flammen
   helferTempo: 110,        // Wie schnell sie unterwegs sind, in E pro Sekunde
   helferPause: 1.5,        // Sekunden Verschnaufen am Feuer nach jedem Stück
+
+  // Verirrte Mini-Flammen glimmen irgendwo im Dunkeln. Berührst du eine, folgt sie dir
+  // und arbeitet ab dem nächsten brennenden Feuer dort mit.
+  verirrte: 2,             // Anzahl je Runde. 0 = keine
+  verirrteAb: 300,         // Mindestens so weit von der Mitte entfernt, in E
+
+  // ---- Schubflamme ----
+  // Ein kleiner Wirbel. Wer ihn berührt, ist kurz schneller unterwegs.
+  schubTempo: 1.6,         // Faktor fürs Tempo (1.6 = 60 % schneller)
+  schubDauer: 4,           // Sekunden, die der Schub anhält. 0 = keine Schubflammen
+  schubPause: 7,           // Sekunden nach dem Schub, bis die nächste Schubflamme erscheint
+  schubAb: 170,            // Mindestens so weit von der Mitte entfernt, in E
 
   // ---- Glut ----
   // abstand: ab welcher Entfernung vom Feuer die Sorte liegt (bis zur nächsten Sorte)

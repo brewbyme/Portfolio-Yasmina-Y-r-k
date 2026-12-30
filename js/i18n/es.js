@@ -213,7 +213,7 @@ window.UEBERSETZUNGEN.es = {
   "glut.h3-3": "El fuego muestra cómo está",
   "glut.p-3": "Bien alimentado, crece. Cuando está a punto de apagarse, se encoge, parpadea y un anillo se cierra a su alrededor.",
   "glut.h3-4": "Las minillamas ayudan",
-  "glut.p-4": "Atender todas las hogueras a solas era difícil. Por eso cada una tiene una llamita que busca brasas por su cuenta. No da puntos.",
+  "glut.p-4": "Atender todas las hogueras a solas era difícil. Por eso cada una tiene una llamita que busca brasas por su cuenta. En la oscuridad esperan más: encuéntralas y llévalas al fuego.",
   "glut.h2-entwurf": "Del círculo al fuego",
   "glut.p-entwurf": "La primera versión eran solo círculos sencillos y una hoguera que ardía sola. Luego llegaron la luz, las chispas y el sonido, y más tarde varias hogueras que hay que mantener vivas. Todo sigue hecho de círculos y tres colores.",
   "glut.entwurf-1": "Primera versión",

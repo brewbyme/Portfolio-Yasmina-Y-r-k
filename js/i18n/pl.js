@@ -213,7 +213,7 @@ window.UEBERSETZUNGEN.pl = {
   "glut.h3-3": "Ognisko pokazuje, jak się ma",
   "glut.p-3": "Dobrze dokarmione rośnie. Gdy zaraz zgaśnie, maleje, migocze, a wokół niego zaciska się pierścień.",
   "glut.h3-4": "Małe płomyki pomagają",
-  "glut.p-4": "Trudno było samemu zadbać o wszystkie ogniska. Dlatego przy każdym jest mały płomyk, który sam przynosi żar. Punktów nie zdobywa.",
+  "glut.p-4": "Trudno było samemu zadbać o wszystkie ogniska. Dlatego przy każdym jest mały płomyk, który sam przynosi żar. W ciemności czekają kolejne: znajdź je i zaprowadź do ogniska.",
   "glut.h2-entwurf": "Od koła do ognia",
   "glut.p-entwurf": "Pierwsza wersja to były tylko proste koła i jedno ognisko, które paliło się samo. Potem doszły światło, iskry i dźwięk, a później kilka ognisk, które trzeba podtrzymywać. Nadal wszystko składa się z kół i trzech kolorów.",
   "glut.entwurf-1": "Pierwsza wersja",

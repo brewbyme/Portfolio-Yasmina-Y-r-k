@@ -18,7 +18,9 @@
       zeige: (w) => `−${zahl(w * 100)} % Tempo je Stück`
     },
     { schluessel: "feuerJePunkt", name: "Brenndauer", min: 0.2, max: 2, schritt: 0.1, zeige: (w) => `+${zahl(w, 1)} s je Punkt` },
-    { schluessel: "helferBrennt", name: "Mini-Flammen", min: 0, max: 3, schritt: 0.1, zeige: (w) => (w ? `+${zahl(w, 1)} s je Stück` : "aus") }
+    { schluessel: "helferBrennt", name: "Mini-Flammen", min: 0, max: 3, schritt: 0.1, zeige: (w) => (w ? `+${zahl(w, 1)} s je Stück` : "aus") },
+    { schluessel: "verirrte", name: "Verirrte Flammen", min: 0, max: 5, schritt: 1, zeige: (w) => (w ? `${zahl(w)} je Runde` : "aus") },
+    { schluessel: "schubTempo", name: "Schubflamme", min: 1, max: 2.5, schritt: 0.1, zeige: (w) => `× ${zahl(w, 1)} Tempo` }
   ];
   // Ausgangswerte der gewählten Schwierigkeit
   const ausgang = () => Object.fromEntries(REGLER.map((r) => [r.schluessel, CONFIG[r.schluessel]]));
@@ -227,7 +229,7 @@
     tafel.addEventListener(art, (e) => e.stopPropagation());
   }
 
-  document.head.append(el("link", { rel: "stylesheet", href: "debug.css?v=2" }));
+  document.head.append(el("link", { rel: "stylesheet", href: "debug.css?v=3" }));
   document.body.classList.add("mit-test");
   document.body.append(tafel);
   reglerLaden();

@@ -12,6 +12,8 @@ const Ton = (function () {
 
   try {
     an = localStorage.getItem(SPEICHER) !== "aus";
+    const gemerkt = Number(localStorage.getItem(`${SPEICHER}-staerke`));
+    if (gemerkt > 0 && gemerkt <= 1) CONFIG.lautstaerke = gemerkt;
   } catch { /* Speichern gesperrt: Ton ist an */ }
 
   // Tiefes Rauschen mit vereinzeltem Knistern, als nahtlose Schleife
@@ -118,6 +120,13 @@ const Ton = (function () {
       if (ctx) haupt.gain.setTargetAtTime(an ? CONFIG.lautstaerke : 0, ctx.currentTime, 0.05);
       return an;
     },
+    lautstaerke(wert) {
+      CONFIG.lautstaerke = wert;
+      try {
+        localStorage.setItem(`${SPEICHER}-staerke`, String(wert));
+      } catch { /* gilt dann bis zum Neuladen */ }
+      if (ctx && an) haupt.gain.setTargetAtTime(wert, ctx.currentTime, 0.05);
+    },
     // Mehr getragene Glut klingt höher, wertvollere heller.
     sammeln(stufe, getragen) {
       if (!bereit()) return;
@@ -134,6 +143,21 @@ const Ton = (function () {
       if (!bereit()) return;
       [0, 2, 4, 6, 8].forEach((i, n) => klang(REIHE[i], 0.13, 1.6, n * 0.07, REIHE[i], "triangle"));
       hauch(0.8, 1.4, 200, 1600);
+    },
+    schub() {
+      if (!bereit()) return;
+      klang(330, 0.1, 0.35, 0, 880);
+      hauch(0.6, 0.6, 500, 2800);
+    },
+    // Eine verirrte Mini-Flamme schließt sich an (zwei Töne hinauf) und kommt am Feuer an.
+    gefunden() {
+      if (!bereit()) return;
+      klang(660, 0.1, 0.35);
+      klang(880, 0.1, 0.5, 0.12);
+    },
+    angekommen() {
+      if (!bereit()) return;
+      [440, 554.4, 660].forEach((hoehe, i) => klang(hoehe, 0.09, 0.6, 0.1 + i * 0.09, hoehe, "triangle"));
     },
     feuerAus() {
       if (!bereit()) return;

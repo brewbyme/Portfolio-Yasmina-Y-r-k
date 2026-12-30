@@ -77,11 +77,6 @@ button {
   white-space: nowrap;
 }
 
-/* Der Startbildschirm zeigt nur Titel, Feuer und die Schwierigkeit. */
-[data-phase="start"] .anzeige {
-  visibility: hidden;
-}
-
 .anzeige b {
   color: var(--creme);
   font-variant-numeric: tabular-nums;
@@ -91,8 +86,8 @@ button {
   color: var(--glut);
 }
 
-/* Am Ende steht die Punktzahl groß über dem Feuer, oben bleibt nur der Ton. */
-[data-phase="ende"] .anzeige p {
+/* Zeit und Punkte nur während der Runde. Das Rädchen ist immer da. */
+body:not([data-phase="laeuft"]) .anzeige p {
   visibility: hidden;
 }
 
@@ -105,8 +100,15 @@ button {
   color: var(--creme);
 }
 
-.knopf--vollbild {
-  display: none;
+.zahnrad {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  padding: 0;
+}
+
+.zahnrad:hover {
+  color: var(--glut);
 }
 
 @media (min-width: 700px) {
@@ -119,10 +121,6 @@ button {
   .knoepfe {
     position: absolute;
     right: 0.5rem;
-  }
-
-  .knopf--vollbild {
-    display: inline-block;
   }
 }
 
@@ -186,15 +184,100 @@ canvas {
   background: var(--creme);
 }
 
+/* Einstellungen */
+.einstellungen {
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 1rem);
+  margin: auto;
+  padding: 0;
+  border: 1.5px solid color-mix(in srgb, var(--glut) 45%, var(--nacht));
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--glut) 9%, var(--nacht));
+  color: var(--creme);
+  touch-action: pan-y;
+}
+
+.einstellungen::backdrop {
+  background: color-mix(in srgb, var(--nacht) 70%, transparent);
+}
+
+.einstellungen__tafel {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.einstellungen h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.25rem;
+}
+
+.einstellung {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+}
+
+.einstellung input {
+  width: 9rem;
+  height: 2.75rem;
+  accent-color: var(--glut);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.einstellung input:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.schalter {
+  min-width: 4.5rem;
+  min-height: 2.75rem;
+  border: 1.5px solid var(--leise);
+  border-radius: 2rem;
+  background: none;
+  color: var(--leise);
+}
+
+.schalter[aria-checked="true"] {
+  border-color: var(--glut);
+  color: var(--creme);
+  font-weight: 700;
+}
+
+.einstellungen .nochmal {
+  justify-self: center;
+  margin-top: 0.75rem;
+}
+
 /* Schwierigkeit, auf dem Start- und Endbildschirm ganz unten */
 .stufen {
   position: absolute;
   z-index: 1;
   bottom: clamp(0.75rem, 4vh, 2.5rem);
   left: 50%;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
   gap: 0.25rem;
   transform: translateX(-50%);
+  text-align: center;
+}
+
+.stufen p {
+  grid-column: 1 / -1;
+  color: var(--leise);
+}
+
+.stufen__info {
+  min-height: 1.45em;
+}
+
+/* Am Ende ist unten nur Platz für die Knöpfe selbst. */
+[data-phase="ende"] .stufen p {
+  display: none;
 }
 
 [data-phase="laeuft"] .stufen {
@@ -244,8 +327,23 @@ canvas {
   .stufen {
     bottom: 50%;
     left: 1rem;
-    flex-direction: column;
+    grid-template-columns: auto;
+    justify-items: center;
     transform: translateY(50%);
+  }
+
+  .stufen__info {
+    max-width: 11rem;
+    min-height: 2.9em;
+  }
+
+  .einstellungen__tafel {
+    gap: 0;
+    padding: 0.75rem 1.5rem 1rem;
+  }
+
+  .einstellungen .nochmal {
+    margin-top: 0.4rem;
   }
 
   .ende__unten {
