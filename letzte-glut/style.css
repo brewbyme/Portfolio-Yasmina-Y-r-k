@@ -76,7 +76,7 @@ button {
   white-space: nowrap;
 }
 
-/* Der Startbildschirm zeigt nur Titel und Feuer. */
+/* Der Startbildschirm zeigt nur Titel, Feuer und die Schwierigkeit. */
 [data-phase="start"] .anzeige {
   visibility: hidden;
 }
@@ -186,7 +186,50 @@ canvas {
   background: var(--creme);
 }
 
+/* Schwierigkeit, auf dem Start- und Endbildschirm ganz unten */
+.stufen {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(0.75rem, 4vh, 2.5rem);
+  left: 50%;
+  display: flex;
+  gap: 0.25rem;
+  transform: translateX(-50%);
+}
+
+[data-phase="laeuft"] .stufen {
+  display: none;
+}
+
+.stufe {
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1.5px solid transparent;
+  border-radius: 2rem;
+  background: none;
+  color: var(--leise);
+}
+
+.stufe:hover {
+  color: var(--creme);
+}
+
+.stufe[aria-pressed="true"] {
+  border-color: var(--glut);
+  color: var(--creme);
+  font-weight: 700;
+}
+
 @media (max-height: 480px) {
+  /* Handy quer: unten ist kein Platz, also links untereinander */
+  .stufen {
+    bottom: 50%;
+    left: 1rem;
+    flex-direction: column;
+    transform: translateY(50%);
+  }
+
   .ende__unten {
     gap: 0.4rem;
   }

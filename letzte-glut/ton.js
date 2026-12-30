@@ -130,6 +130,16 @@ const Ton = (function () {
       for (let i = 0; i < Math.min(stuecke, 4) + 1; i++) klang(REIHE[i * 2], 0.13, 1.1, i * 0.08, REIHE[i * 2], "triangle");
       hauch(0.5, 0.9, 300, 1100);
     },
+    entzuenden() {
+      if (!bereit()) return;
+      [0, 2, 4, 6, 8].forEach((i, n) => klang(REIHE[i], 0.13, 1.6, n * 0.07, REIHE[i], "triangle"));
+      hauch(0.8, 1.4, 200, 1600);
+    },
+    feuerAus() {
+      if (!bereit()) return;
+      klang(185, 0.13, 1.1, 0, 92);
+      hauch(0.5, 1.1, 1800, 350);
+    },
     erloeschen() {
       if (!bereit()) return;
       klang(247.5, 0.16, 1.4, 0, 82);

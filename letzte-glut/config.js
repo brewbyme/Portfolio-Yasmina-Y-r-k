@@ -5,6 +5,26 @@
 // So ist das Spiel auf dem Handy und am Desktop etwa gleich schwer.
 
 const CONFIG = {
+  // ---- Schwierigkeit ----
+  // Alle Werte weiter unten gelten für „Normal“. Die anderen Stufen ersetzen davon nur,
+  // was hier steht. Jeder Wert aus dieser Datei darf hier vorkommen.
+  stufen: {
+    leicht: {
+      lichtVerlust: 12,    // Licht reicht rund 13 statt 10 Sekunden
+      feuerStart: 26,
+      feuerJePunkt: 1.1,
+      zuendenAb: 8,
+      helferBrennt: 1.8
+    },
+    normal: {},
+    schwer: {
+      lichtVerlust: 20,    // Licht reicht nur 8 Sekunden
+      feuerStart: 16,
+      feuerJePunkt: 0.6,
+      helferBrennt: 0.8
+    }
+  },
+
   // ---- Runde ----
   rundenzeit: 60,          // Höchstdauer einer Runde in Sekunden
   neustartSperre: 0.3,     // Sekunden nach Rundenende, in denen Klicks nicht zählen.
@@ -35,10 +55,30 @@ const CONFIG = {
   bremseProGlut: 0.06,     // Tempoverlust je getragenem Stück (0.06 = 6 %)
   tempoMindest: 0.5,       // Langsamer als dieser Anteil vom Höchsttempo wird er nie
 
-  // ---- Lagerfeuer (immer in der Mitte) ----
-  feuerRadius: 32,         // Größe des Feuers in E
-  feuerZone: 60,           // Abstand zur Mitte, ab dem abgeliefert und aufgefüllt wird
-  feuerLicht: 110,         // Dauerhaft beleuchteter Umkreis des Feuers in E
+  // ---- Lagerfeuer ----
+  feuerRadius: 32,         // Größe eines Feuers in E. Es wächst und schrumpft mit seiner Brenndauer.
+  feuerZone: 60,           // Abstand zum Feuer, ab dem abgeliefert und aufgefüllt wird
+  feuerLicht: 110,         // Beleuchteter Umkreis eines mittelgroßen Feuers in E
+
+  // Jedes Feuer brennt herunter. Ist das letzte aus, endet die Runde.
+  feuerStart: 20,          // So viele Sekunden brennt das Feuer in der Mitte zu Beginn
+  feuerMax: 40,            // Länger als so viele Sekunden im Voraus lässt sich keins füttern
+  feuerJePunkt: 0.8,       // So viele Sekunden länger brennt es je abgeliefertem Punkt
+  feuerWarnung: 7,         // Unter so vielen Sekunden flackert das Feuer und ruft um Hilfe
+
+  // Kalte Feuerstellen, die du selbst entzünden kannst. Jedes brennende Feuer vervielfacht
+  // die Punkte beim Abliefern: zwei Feuer = doppelt, drei Feuer = dreifach.
+  stellen: 2,              // Anzahl der kalten Feuerstellen (0 bis 2)
+  stelleAbstand: 330,      // Entfernung von der Mitte in E
+  zuendenAb: 10,           // So viele Punkte Glut braucht eine Stelle, bis sie brennt
+  feuerNeu: 14,            // So viele Sekunden brennt ein frisch entzündetes Feuer
+
+  // ---- Mini-Flammen ----
+  // Zu jedem brennenden Feuer gehört eine. Sie holt allein die kleinste Glut und füttert
+  // damit ihr Feuer. Punkte gibt das keine. Geht das Feuer aus, erlischt auch sie.
+  helferBrennt: 1.2,       // So viele Sekunden länger brennt das Feuer je gebrachtem Stück. 0 = keine Mini-Flammen
+  helferTempo: 110,        // Wie schnell sie unterwegs sind, in E pro Sekunde
+  helferPause: 1.5,        // Sekunden Verschnaufen am Feuer nach jedem Stück
 
   // ---- Glut ----
   // abstand: ab welcher Entfernung vom Feuer die Sorte liegt (bis zur nächsten Sorte)

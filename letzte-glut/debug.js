@@ -16,9 +16,13 @@
     {
       schluessel: "bremseProGlut", name: "Gewicht", min: 0, max: 0.2, schritt: 0.01,
       zeige: (w) => `−${zahl(w * 100)} % Tempo je Stück`
-    }
+    },
+    { schluessel: "feuerJePunkt", name: "Brenndauer", min: 0.2, max: 2, schritt: 0.1, zeige: (w) => `+${zahl(w, 1)} s je Punkt` },
+    { schluessel: "helferBrennt", name: "Mini-Flammen", min: 0, max: 3, schritt: 0.1, zeige: (w) => (w ? `+${zahl(w, 1)} s je Stück` : "aus") }
   ];
-  const STANDARD = Object.fromEntries(REGLER.map((r) => [r.schluessel, CONFIG[r.schluessel]]));
+  // Ausgangswerte der gewählten Schwierigkeit
+  const ausgang = () => Object.fromEntries(REGLER.map((r) => [r.schluessel, CONFIG[r.schluessel]]));
+  let STANDARD = ausgang();
 
   function zahl(wert, stellen = 0) {
     return wert.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
@@ -128,14 +132,16 @@
       textfeld.hidden = geklappt;
     }
     meldung.textContent = geklappt
-      ? "Kopiert. Ersetze damit die gleichnamigen Zeilen in config.js."
+      ? spiel.stufe === "normal"
+        ? "Kopiert. Ersetze damit die gleichnamigen Zeilen in config.js."
+        : `Kopiert. Trage die Zeilen in config.js bei stufen unter „${spiel.stufe}“ ein.`
       : "Kopieren ging nicht automatisch. Markiere den Text oben und kopiere ihn.";
   }
 
   // ---- Sitzungen ----
 
   function rundeMerken(e) {
-    const { dauer, punkte, erloschen } = e.detail;
+    const { dauer, punkte, grund, stufe } = e.detail;
     const daten = laden();
     let sitzung = daten.sitzungen.find((s) => s.id === SITZUNG);
     if (!sitzung) {
@@ -143,19 +149,21 @@
       daten.sitzungen.push(sitzung);
     }
     sitzung.anzahl += 1;
-    sitzung.runden.push({ nr: sitzung.anzahl, dauer: Math.round(dauer * 10) / 10, punkte, grund: erloschen ? "erloschen" : "zeit" });
+    sitzung.runden.push({ nr: sitzung.anzahl, dauer: Math.round(dauer * 10) / 10, punkte, grund, stufe });
     sitzung.runden = sitzung.runden.slice(-RUNDEN_MAX);
     daten.sitzungen = daten.sitzungen.slice(-SITZUNGEN_MAX);
     sichern(daten);
     sitzungenZeigen();
   }
 
+  const STUFEN = { leicht: "Leicht", normal: "Normal", schwer: "Schwer" };
+  const GRUENDE = { zeit: "Zeit um", funke: "Licht aus", feuer: "Feuer aus" };
   const rundenText = (anzahl) => (anzahl === 1 ? "1 Runde" : `${zahl(anzahl)} Runden`);
 
   function tabelle(sitzung) {
-    const kopf = el("tr", {}, ...["Nr.", "Dauer", "Punkte", "Ende"].map((t) => el("th", { scope: "col", textContent: t })));
+    const kopf = el("tr", {}, ...["Nr.", "Stufe", "Dauer", "Punkte", "Ende"].map((t) => el("th", { scope: "col", textContent: t })));
     const zeilen = [...sitzung.runden].reverse().map((r) => el("tr", {},
-      ...[r.nr, `${zahl(Number(r.dauer), 1)} s`, r.punkte, r.grund === "zeit" ? "Zeit um" : "Erloschen"]
+      ...[r.nr, STUFEN[r.stufe] || "Normal", `${zahl(Number(r.dauer), 1)} s`, r.punkte, GRUENDE[r.grund] || "Erloschen"]
         .map((t) => el("td", { textContent: t }))));
     return el("table", {}, el("thead", {}, kopf), el("tbody", {}, ...zeilen));
   }
@@ -179,7 +187,7 @@
 
   const meldung = el("p", { className: "test__leise" });
   meldung.setAttribute("role", "status");
-  const textfeld = el("textarea", { readOnly: true, hidden: true, rows: 4 });
+  const textfeld = el("textarea", { readOnly: true, hidden: true, rows: 6 });
   textfeld.setAttribute("aria-label", "Werte zum Kopieren");
   const verlauf = el("section");
   const loeschen = el("button", {
@@ -219,11 +227,18 @@
     tafel.addEventListener(art, (e) => e.stopPropagation());
   }
 
-  document.head.append(el("link", { rel: "stylesheet", href: "debug.css?v=1" }));
+  document.head.append(el("link", { rel: "stylesheet", href: "debug.css?v=2" }));
   document.body.classList.add("mit-test");
   document.body.append(tafel);
   reglerLaden();
   REGLER.forEach((r) => r.auffrischen());
   sitzungenZeigen();
   window.addEventListener("runde-ende", rundeMerken);
+  // Eine andere Schwierigkeit bringt eigene Ausgangswerte mit.
+  window.addEventListener("stufe-neu", () => {
+    STANDARD = ausgang();
+    reglerLaden();
+    REGLER.forEach((r) => r.auffrischen());
+    meldung.textContent = "";
+  });
 })();

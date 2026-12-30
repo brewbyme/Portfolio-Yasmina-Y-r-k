@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Letzte Glut: Sammle Glut in der Dunkelheit und bring sie zum Lagerfeuer, bevor dein Licht erlischt.">
+  <meta name="description" content="Letzte Glut: Sammle Glut in der Dunkelheit und halte die Lagerfeuer am Leben, bevor dein Licht erlischt.">
   <meta name="theme-color" content="#120b08">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
   <link rel="icon" href="img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body data-phase="start">
   <header class="anzeige">
@@ -27,11 +27,17 @@
   </header>
 
   <main class="buehne">
-    <canvas id="feld" role="img" aria-label="Spielfeld mit Lagerfeuer in der Mitte"></canvas>
+    <canvas id="feld" role="img" aria-label="Spielfeld mit Lagerfeuer in der Mitte und kalten Feuerstellen"></canvas>
 
     <!-- Titel und Punktzahl zeichnet game.js aus Glutpunkten auf die Leinwand. -->
     <h1 class="nur-vorlesen">Letzte Glut</h1>
     <p class="nur-vorlesen" id="ansage" role="status">Klicken, tippen oder Eingabetaste drücken, um zu starten.</p>
+
+    <div class="stufen" id="stufen" role="group" aria-label="Schwierigkeit">
+      <button type="button" class="stufe" data-stufe="leicht" aria-pressed="false">Leicht</button>
+      <button type="button" class="stufe" data-stufe="normal" aria-pressed="true">Normal</button>
+      <button type="button" class="stufe" data-stufe="schwer" aria-pressed="false">Schwer</button>
+    </div>
 
     <div class="ende" id="ende" hidden>
       <p class="ende__einheit" id="einheit" aria-hidden="true">Punkte</p>
@@ -44,8 +50,8 @@
 
   <!-- Normale Skripte statt Module: So läuft das Spiel auch per Doppelklick auf die Datei.
        Nach Änderungen die Zahl hinter ?v= erhöhen, damit Browser den neuen Stand laden. -->
-  <script src="config.js?v=1"></script>
-  <script src="ton.js?v=1"></script>
-  <script src="game.js?v=1"></script>
+  <script src="config.js?v=4"></script>
+  <script src="ton.js?v=2"></script>
+  <script src="game.js?v=5"></script>
 </body>
 </html>
