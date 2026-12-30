@@ -13,11 +13,11 @@
   <link rel="icon" href="img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body data-phase="start">
   <header class="anzeige">
-    <p>Zeit <b id="zeit">60</b></p>
+    <p>Zeit <b id="zeit">45</b><span class="sterne" id="zeit-sterne" aria-hidden="true" hidden><i></i><i></i><i></i></span></p>
     <p><span id="ziel-name">Punkte</span> <b id="punkte">0</b></p>
     <p>Getragen <b id="getragen">0</b></p>
     <a class="knopf feedback" id="feedback" href="../projekt-letzte-glut.html#feedback">Feedback geben</a>
@@ -39,7 +39,7 @@
     <p class="auftrag" id="auftrag" aria-hidden="true"></p>
 
     <div class="modi" id="modi" hidden>
-      <button type="button" class="modus modus--level" id="zu-level"><i id="level-bild"></i><span><b>Level</b><small id="level-info"></small></span></button>
+      <button type="button" class="modus modus--level" id="zu-level"><i id="level-bild"></i><span><b>Level</b><small id="level-info"></small><small class="modus__bald">Bald noch mehr</small></span></button>
       <button type="button" class="modus" id="zu-endlos" aria-haspopup="dialog"><i id="endlos-bild"></i><span><b>Endlos</b><small id="endlos-info"></small></span></button>
     </div>
 
@@ -93,6 +93,10 @@
   <dialog class="einstellungen" id="einstellungen" aria-labelledby="einstellungen-titel">
     <div class="einstellungen__tafel">
       <h2 id="einstellungen-titel">Einstellungen</h2>
+      <p class="einstellung" id="sprache-zeile" hidden>
+        <label for="sprache">Sprache</label>
+        <select class="schalter" id="sprache"></select>
+      </p>
       <p class="einstellung">
         <span id="ton-name">Ton</span>
         <button type="button" class="schalter" id="ton" role="switch" aria-labelledby="ton-name" aria-checked="true">An</button>
@@ -134,9 +138,10 @@
 
   <!-- Normale Skripte statt Module: So läuft das Spiel auch per Doppelklick auf die Datei.
        Nach Änderungen die Zahl hinter ?v= erhöhen, damit Browser den neuen Stand laden. -->
-  <script src="config.js?v=8"></script>
-  <script src="level.js?v=2"></script>
+  <script src="texte.js?v=1"></script>
+  <script src="config.js?v=9"></script>
+  <script src="level.js?v=3"></script>
   <script src="ton.js?v=7"></script>
-  <script src="game.js?v=16"></script>
+  <script src="game.js?v=17"></script>
 </body>
 </html>

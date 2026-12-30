@@ -210,7 +210,7 @@ const LEVEL = {
     },
     { // 11
       ort: "Ufer", ziel: "ueberleben",
-      werte: { rundenzeit: 60, schattenMax: 1, schattenPause: 9, schattenFrisst: 4, schattenLicht: 22, lichtVerlust: 14.1, feuerStart: 24, feuerJePunkt: 0.95, helferBrennt: 1.46 },
+      werte: { rundenzeit: 45, schattenMax: 1, schattenPause: 9, schattenFrisst: 4, schattenLicht: 22, lichtVerlust: 14.1, feuerStart: 24, feuerJePunkt: 0.95, helferBrennt: 1.46 },
       karte: [
         "~~~......",
         "~~....F..",
@@ -362,7 +362,7 @@ const LEVEL = {
     },
     { // 19
       ort: "Schlucht", ziel: "ueberleben",
-      werte: { schattenMax: 2, schattenPause: 12, schattenFrisst: 3, schattenLicht: 20, lichtVerlust: 13.2, feuerStart: 26, feuerJePunkt: 1.02, helferBrennt: 1.56 },
+      werte: { rundenzeit: 60, schattenMax: 2, schattenPause: 12, schattenFrisst: 3, schattenLicht: 20, lichtVerlust: 13.2, feuerStart: 26, feuerJePunkt: 1.02, helferBrennt: 1.56 },
       karte: [
         "F..O.O..v",
         "...O.O...",
@@ -438,26 +438,26 @@ const LEVEL = {
     },
     { // 23
       ort: "Höhle", ziel: "mini", menge: 6, sterne: [30, 40],
-      werte: { rundenzeit: 90, lichtMax: 155, lichtVerlust: 12.7, feuerStart: 27, feuerJePunkt: 1.05, helferBrennt: 1.62 },
+      werte: { rundenzeit: 90, lichtMax: 155, lichtVerlust: 16.2, feuerStart: 20, feuerJePunkt: 0.8, helferBrennt: 1.22 },
       karte: [
         "v.O.M.O..",
-        "..O...O..",
+        ".........",
         "O...p...O",
-        ".OO...OO.",
+        ".O.....O.",
         ".........",
         "O.......O",
         "v...+...v",
         "O.......O",
         ".........",
-        ".OO...OO.",
+        ".O.....O.",
         "O...p...O",
-        "..O...O..",
+        ".........",
         "..O.M.O.v"
       ]
     },
     { // 24
       ort: "Höhle", ziel: "ueberleben",
-      werte: { lichtMax: 155, schattenMax: 1, schattenPause: 10, schattenFrisst: 3, schattenLicht: 20, lichtVerlust: 13.4, feuerStart: 25, feuerJePunkt: 1, helferBrennt: 1.54 },
+      werte: { rundenzeit: 60, lichtMax: 155, schattenMax: 1, schattenPause: 10, schattenFrisst: 3, schattenLicht: 20, lichtVerlust: 13.4, feuerStart: 25, feuerJePunkt: 1, helferBrennt: 1.54 },
       karte: [
         "..O.F.O..",
         "..O...O..",
@@ -647,7 +647,7 @@ const LEVEL = {
     },
     { // 34
       ort: "Geröll", ziel: "ueberleben",
-      werte: { rundenzeit: 90, schattenMax: 2, schattenPause: 12, schattenFrisst: 3, schattenLicht: 20, lichtVerlust: 14.2, feuerStart: 24, feuerJePunkt: 0.94, helferBrennt: 1.44 },
+      werte: { schattenMax: 2, schattenPause: 12, schattenFrisst: 3, schattenLicht: 20, lichtVerlust: 14.2, feuerStart: 24, feuerJePunkt: 0.94, helferBrennt: 1.44 },
       karte: [
         "..O...O..",
         "F.O.A.O.F",
@@ -761,7 +761,7 @@ const LEVEL = {
     },
     { // 40
       ort: "Sumpf", ziel: "ueberleben",
-      werte: { rundenzeit: 90, bremseProGlut: 0.08, schattenMax: 2, schattenPause: 12, schattenFrisst: 3, schattenLicht: 20, lichtVerlust: 14.4, feuerStart: 23, feuerJePunkt: 0.93, helferBrennt: 1.42 },
+      werte: { bremseProGlut: 0.08, schattenMax: 2, schattenPause: 12, schattenFrisst: 3, schattenLicht: 20, lichtVerlust: 14.4, feuerStart: 23, feuerJePunkt: 0.93, helferBrennt: 1.42 },
       karte: [
         "~~.F.~~..",
         ".~....~~.",
@@ -837,7 +837,7 @@ const LEVEL = {
     },
     { // 44
       ort: "Schattental", ziel: "ueberleben",
-      werte: { rundenzeit: 105, schattenMax: 3, schattenPause: 14, schattenFrisst: 3, schattenLicht: 20, lichtVerlust: 14.8, feuerStart: 23, feuerJePunkt: 0.9, helferBrennt: 1.38 },
+      werte: { rundenzeit: 90, schattenMax: 3, schattenPause: 14, schattenFrisst: 3, schattenLicht: 20, lichtVerlust: 14.8, feuerStart: 23, feuerJePunkt: 0.9, helferBrennt: 1.38 },
       karte: [
         "..F.O.F..",
         "O.......O",
@@ -932,7 +932,7 @@ const LEVEL = {
     },
     { // 49
       ort: "Gipfel", ziel: "ueberleben",
-      werte: { rundenzeit: 120, schattenMax: 3, schattenPause: 14, schattenFrisst: 3, schattenLicht: 20, lichtVerlust: 15.2, feuerStart: 22, feuerJePunkt: 0.88, helferBrennt: 1.34 },
+      werte: { rundenzeit: 90, schattenMax: 3, schattenPause: 14, schattenFrisst: 3, schattenLicht: 20, lichtVerlust: 15.2, feuerStart: 22, feuerJePunkt: 0.88, helferBrennt: 1.34 },
       karte: [
         "F.O.~.O.F",
         "..o...o..",

@@ -27,6 +27,56 @@ const MISCHUNG = {
   felsKante: mischen(mischen(FARBEN.nacht, FARBEN.glut, 0.3), FARBEN.creme, 0.32)
 };
 
+// ---- Sprache ----
+
+// Übersetzungen stehen in texte.js. Fehlt die Datei (alte Seite im Browser-Speicher), bleibt alles deutsch.
+const SPRACHEN = { de: "Deutsch", en: "English", pl: "Polski", es: "Español" };
+const SPRACHE = "sprache"; // Derselbe Name wie im Portfolio, damit beide dieselbe Sprache zeigen
+let sprache = "de";
+let endeTexte = null; // Setzt die Texte nach einer Runde oder Nacht neu, wenn die Sprache wechselt
+
+function txt(deutsch, werte = {}) {
+  const muster = (typeof TEXTE !== "undefined" && TEXTE[sprache]?.[deutsch]) || deutsch;
+  return muster.replace(/\{(\w+)(?:\?([^}]*))?\}/g, (_, name, formen) => {
+    if (!formen) return werte[name];
+    const alle = formen.split("|");
+    const art = new Intl.PluralRules(sprache).select(werte[name]);
+    return art === "one" ? alle[0] : art === "few" ? alle[1] : alle[alle.length - 1];
+  });
+}
+
+// Alles, was fest in der Seite steht: [Textknoten oder Element, Attribut, deutscher Text]
+const festeTexte = [];
+if (typeof TEXTE !== "undefined") {
+  const lauf = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (lauf.nextNode()) {
+    const text = lauf.currentNode.data.trim();
+    if (/\p{L}{2}/u.test(text) && !lauf.currentNode.parentElement.closest("script")) festeTexte.push([lauf.currentNode, null, text]);
+  }
+  for (const art of ["aria-label", "data-info"]) {
+    for (const el of document.querySelectorAll(`[${art}]`)) festeTexte.push([el, art, el.getAttribute(art)]);
+  }
+}
+
+function festeTexteSetzen() {
+  document.documentElement.lang = sprache;
+  for (const [ziel, art, text] of festeTexte) {
+    if (art) ziel.setAttribute(art, txt(text));
+    else ziel.data = ziel.data.replace(ziel.data.trim(), () => txt(text));
+  }
+}
+
+// Eigene Wahl, sonst die Sprache des Browsers, sonst Deutsch
+if (typeof TEXTE !== "undefined") {
+  let gewaehlt = null;
+  try {
+    gewaehlt = localStorage.getItem(SPRACHE);
+  } catch { /* gesperrt, dann entscheidet der Browser */ }
+  const wunsch = [gewaehlt, ...(navigator.languages || [navigator.language])].map((s) => String(s || "").slice(0, 2).toLowerCase());
+  sprache = wunsch.find((s) => SPRACHEN[s]) || "de";
+  festeTexteSetzen();
+}
+
 const TESTMODUS = new URLSearchParams(location.search).get("debug") === "1";
 // Die 3 steht für die Regeln mit mehreren Nächten. Ältere Bestwerte wären nicht vergleichbar.
 const BESTWERT = "letzte-glut-bestwert-3";
@@ -126,7 +176,11 @@ function feuerAnlegen() {
   if (introDunkel()) Object.assign(spiel.feuer[0], { da: 0, groesse: 0 });
   if (spiel.phase !== "laeuft") return;
   if (spiel.level) {
-    for (const { x, y } of planStellen("F")) spiel.feuer.push(neuesFeuer(x, y, 0));
+    // Stellen am Rand rücken so weit herein, dass Steinkreis und Flamme ganz zu sehen sind.
+    const rand = 66;
+    for (const { x, y } of planStellen("F")) {
+      spiel.feuer.push(neuesFeuer(klemme(x, rand - feld.halbB, feld.halbB - rand), klemme(y, rand - feld.halbH, feld.halbH - rand), 0));
+    }
     return;
   }
   // Die Stellen liegen sich gegenüber, entlang der langen Seite und jede Runde etwas anders.
@@ -164,7 +218,13 @@ function karteAusPlan() {
   const steine = { o: [25, [0]], O: [36, [0, 0]], A: [31, [2, 1]], M: [29, []] };
   for (const { x, y, z, r, s } of planStellen("oOAM")) {
     const [radius, inhalt] = steine[z];
-    karte.felsen.push({ x, y, r: radius, dreh: r * 2.3 + s * 1.7, hitze: 0, flamme: z === "M", ader: z === "A", inhalt });
+    // Etwas aus der Reihe und verschieden groß, damit der Plan nicht wie ein Raster aussieht.
+    // Bei jedem Versuch gleich, und so wenig, dass Mauern dicht und Durchgänge offen bleiben.
+    const zufall = (n) => Math.abs(Math.sin(r * 12.9 + s * 78.2 + n * 37.7) * 43758.5) % 1;
+    const stein = { x: x + zufall(1) * 10 - 5, y: y + zufall(2) * 10 - 5 };
+    // Neben einer Feuerstelle sind die Steine kleiner, damit sie nicht in ihr liegen.
+    const frei = Math.min(...spiel.feuer.map((f) => Math.hypot(f.x - stein.x, f.y - stein.y) - 46));
+    karte.felsen.push({ ...stein, r: klemme(radius * (0.86 + zufall(3) * 0.1), 14, Math.max(frei, 14)), dreh: r * 2.3 + s * 1.7, hitze: 0, flamme: z === "M", ader: z === "A", inhalt });
   }
   const wasser = planStellen("~");
   for (const w of wasser) {
@@ -669,7 +729,13 @@ function stufeWaehlen(stufe) {
   if (spiel.phase === "laeuft" || stufe === spiel.stufe) return;
   stufeSetzen(stufe);
   if (spiel.phase === "start") feuerAnlegen();
-  else $("bestwert").textContent = `Bestwert ${spiel.bestwert}`;
+  else {
+    endeTexte = () => {
+      $("einheit").textContent = txt("{n?Punkt|Punkte}", { n: spiel.punkte });
+      $("bestwert").textContent = txt("Bestwert {n}", { n: spiel.bestwert });
+    };
+    endeTexte();
+  }
   try {
     localStorage.setItem(STUFE, stufe);
   } catch { /* gilt dann bis zum Neuladen */ }
@@ -739,7 +805,7 @@ function nachtBeginnen(zeiger) {
   karteAnlegen();
   glutVerteilen();
   verirrteVerteilen();
-  stimmung.gutschrift = { text: spiel.level ? `Level ${spiel.level}` : `Nacht ${spiel.nacht}`, x: 0, y: 0, alter: 0, dauer: 2.2 };
+  stimmung.gutschrift = { text: spiel.level ? txt("Level {n}", { n: spiel.level }) : txt("Nacht {n}", { n: spiel.nacht }), x: 0, y: 0, alter: 0, dauer: 2.2 };
 }
 
 // ---- Zwischen zwei Nächten ----
@@ -754,15 +820,18 @@ function nachtGeschafft() {
   Ton.nacht?.();
   funkenregen(0, -10, 50, 240);
   spiel.feuer[0].auf = 1;
-  $("wahl-titel").textContent = `Nacht ${spiel.nacht} geschafft`;
-  $("wahl-info").textContent = neuer ? `Neuer Funke: ${neuer}. Wähle eine Gabe.` : "Wähle eine Gabe für die nächste Nacht.";
-  $("ansage").textContent = `Nacht ${spiel.nacht} geschafft, ${spiel.punkte} Punkte. ${$("wahl-info").textContent}`;
   const offen = CONFIG.gaben.filter((g) => (!g.nurMit || CONFIG[g.nurMit]) && spiel.gaben.filter((x) => x === g).length < CONFIG.gabenMax);
   const auswahl = [];
   while (offen.length && auswahl.length < 3) auswahl.push(...offen.splice(Math.floor(Math.random() * offen.length), 1));
   if (!auswahl.length) return gabeNehmen(null);
   spiel.auswahl = auswahl;
-  $("gaben").replaceChildren(...auswahl.map(gabeAlsKnopf));
+  endeTexte = () => {
+    $("wahl-titel").textContent = txt("Nacht {n} geschafft", { n: spiel.nacht });
+    $("wahl-info").textContent = neuer ? txt("Neuer Funke: {f}. Wähle eine Gabe.", { f: txt(neuer) }) : txt("Wähle eine Gabe für die nächste Nacht.");
+    $("ansage").textContent = `${$("wahl-titel").textContent}, ${txt("{n} {n?Punkt|Punkte}", { n: spiel.punkte })}. ${$("wahl-info").textContent}`;
+    $("gaben").replaceChildren(...auswahl.map(gabeAlsKnopf));
+  };
+  endeTexte();
 }
 
 function gabeAlsKnopf(gabe) {
@@ -771,8 +840,8 @@ function gabeAlsKnopf(gabe) {
   knopf.className = "gabe";
   const stufe = spiel.gaben.filter((x) => x === gabe).length;
   knopf.innerHTML = `${bildAusKreisen(GABENBILDER[gabe.bild] || GABENBILDER.licht)}<b></b><span></span>`;
-  knopf.querySelector("b").textContent = gabe.name + (stufe ? ` ${stufe + 1}` : "");
-  knopf.querySelector("span").textContent = gabe.info;
+  knopf.querySelector("b").textContent = txt(gabe.name) + (stufe ? ` ${stufe + 1}` : "");
+  knopf.querySelector("span").textContent = txt(gabe.info);
   knopf.addEventListener("click", () => gabeNehmen(gabe));
   return knopf;
 }
@@ -860,8 +929,8 @@ function funkenZeigen() {
     knopf.className = "funkenart";
     knopf.disabled = !frei;
     knopf.innerHTML = `${bildAusKreisen(bild)}<span><b></b><small></small></span>`;
-    knopf.querySelector("b").textContent = name;
-    knopf.querySelector("small").textContent = art === spiel.funkenart ? "Ausgewählt" : frei ? "Freigeschaltet" : `${CONFIG.funken?.[art]} Nächte am Stück in Endlos`;
+    knopf.querySelector("b").textContent = txt(name);
+    knopf.querySelector("small").textContent = art === spiel.funkenart ? txt("Ausgewählt") : frei ? txt("Freigeschaltet") : txt("{n} Nächte am Stück in Endlos", { n: CONFIG.funken?.[art] });
     knopf.setAttribute("aria-pressed", String(art === spiel.funkenart));
     knopf.addEventListener("click", () => {
       funkenartWaehlen(art);
@@ -876,15 +945,15 @@ function funkenZeigen() {
 // ---- Level ----
 
 const ZIELE = {
-  punkte: { kurz: "Punkte", satz: (n) => `Sammle ${n} Punkte`, stand: () => spiel.punkte },
-  feuer: { kurz: "Feuer", satz: (n) => (n === 2 ? "Entzünde ein zweites Feuer" : `Lass ${n} Feuer gleichzeitig brennen`), stand: () => brennende().length },
-  steine: { kurz: "Steine", satz: (n) => `Zerbrich ${n} Steine`, stand: () => spiel.zaehler.steine },
-  schatten: { kurz: "Schatten", satz: (n) => `Vertreibe ${n} Schatten`, stand: () => spiel.zaehler.schatten },
-  mini: { kurz: "Mini-Flammen", satz: (n) => `Bring ${n} Mini-Flammen zum Feuer`, stand: () => spiel.zaehler.mini },
-  ueberleben: { kurz: "Feuer", satz: () => "Halte durch, bis die Zeit um ist", stand: () => brennende().length }
+  punkte: { kurz: "Punkte", satz: "Sammle {n} Punkte", stand: () => spiel.punkte },
+  feuer: { kurz: "Feuer", satz: "Lass {n} Feuer gleichzeitig brennen", stand: () => brennende().length },
+  steine: { kurz: "Steine", satz: "Zerbrich {n} Steine", stand: () => spiel.zaehler.steine },
+  schatten: { kurz: "Schatten", satz: "Vertreibe {n} Schatten", stand: () => spiel.zaehler.schatten },
+  mini: { kurz: "Mini-Flammen", satz: "Bring {n} Mini-Flammen zum Feuer", stand: () => spiel.zaehler.mini },
+  ueberleben: { kurz: "Feuer", satz: "Halte durch, bis die Zeit um ist", stand: () => brennende().length }
 };
 const levelZeit = (level) => level.werte?.rundenzeit ?? LEVEL.basis.rundenzeit;
-const zielSatz = (level) => ZIELE[level.ziel].satz(level.menge);
+const zielSatz = ({ ziel, menge }) => txt(ziel === "feuer" && menge === 2 ? "Entzünde ein zweites Feuer" : ZIELE[ziel].satz, { n: menge });
 const zielErreicht = () => levelPlan().ziel !== "ueberleben" && ZIELE[levelPlan().ziel].stand() >= levelPlan().menge;
 
 let levelSterne = []; // Beste Sterne je Level
@@ -921,7 +990,7 @@ function levelStarten(nr, zeiger) {
   spiel.nacht = 1;
   spiel.gaben = [];
   $("auftrag").textContent = zielSatz(levelPlan());
-  $("ansage").textContent = `Level ${nr}: ${zielSatz(levelPlan())}.`;
+  $("ansage").textContent = `${txt("Level {n}", { n: nr })}: ${zielSatz(levelPlan())}.`;
   nachtBeginnen(zeiger);
   // Neu einsetzen, damit die Einblendung auch beim zweiten Versuch läuft
   $("auftrag").replaceWith($("auftrag").cloneNode(true));
@@ -932,8 +1001,8 @@ function sterneVerdient(level, dauer) {
   return dauer <= level.sterne[0] ? 3 : dauer <= level.sterne[1] ? 2 : 1;
 }
 function sterneBedingung(level, sterne) {
-  if (level.ziel === "ueberleben") return `${sterne} Sterne: ${sterne} Feuer brennen am Ende`;
-  return `${sterne} Sterne bis ${level.sterne[3 - sterne]} Sekunden`;
+  if (level.ziel === "ueberleben") return txt("{s} Sterne: {s} Feuer brennen am Ende", { s: sterne });
+  return txt("{s} Sterne bis {n} Sekunden", { s: sterne, n: level.sterne[3 - sterne] });
 }
 
 function levelBeenden(grund) {
@@ -956,14 +1025,18 @@ function levelBeenden(grund) {
     Ton.erloeschen();
   }
   const letztes = nr === LEVELS.length;
-  const warum = { funke: "Licht erloschen", feuer: "Alle Feuer aus", zeit: "Zeit um" }[grund];
-  const fehlt = level.ziel === "ueberleben" ? zielSatz(level) : `${ZIELE[level.ziel].kurz}: ${stand} von ${level.menge}`;
-  const lob = spiel.sterne < 3 ? sterneBedingung(level, spiel.sterne + 1) : letztes ? "Der ganze Weg leuchtet" : "Besser geht es nicht";
-  $("einheit").textContent = `Level ${nr}${geschafft ? " geschafft" : ""}`;
-  $("bestwert").textContent = geschafft ? `${level.ziel === "ueberleben" ? `${stand} Feuer brennen` : `${Math.ceil(dauer)} Sekunden`}\n${lob}` : `${warum}\n${fehlt}`;
-  $("nochmal").textContent = !geschafft ? "Nochmal" : letztes ? "Zum Weg" : "Weiter";
+  endeTexte = () => {
+    const warum = txt({ funke: "Licht erloschen", feuer: "Alle Feuer aus", zeit: "Zeit um" }[grund] || "Geschafft");
+    const fehlt = level.ziel === "ueberleben" ? zielSatz(level) : txt("{ziel}: {n} von {m}", { ziel: txt(ZIELE[level.ziel].kurz), n: stand, m: level.menge });
+    const lob = spiel.sterne < 3 ? sterneBedingung(level, spiel.sterne + 1) : txt(letztes ? "Der ganze Weg leuchtet" : "Besser geht es nicht");
+    const ergebnis = level.ziel === "ueberleben" ? txt("{n} Feuer brennen", { n: stand }) : txt("{n} {n?Sekunde|Sekunden}", { n: Math.ceil(dauer) });
+    $("einheit").textContent = txt(geschafft ? "Level {n} geschafft" : "Level {n}", { n: nr });
+    $("bestwert").textContent = geschafft ? `${ergebnis}\n${lob}` : `${warum}\n${fehlt}`;
+    $("nochmal").textContent = txt(!geschafft ? "Nochmal" : letztes ? "Zum Weg" : "Weiter");
+    $("ansage").textContent = `${$("einheit").textContent}. ${geschafft ? txt("{n} von 3 Sternen", { n: spiel.sterne }) : warum}.`;
+  };
+  endeTexte();
   $("wiederholen").hidden = !geschafft || spiel.sterne === 3;
-  $("ansage").textContent = `${$("einheit").textContent}. ${geschafft ? `${spiel.sterne} von 3 Sternen.` : `${warum}.`}`;
   window.dispatchEvent(new CustomEvent("runde-ende", {
     detail: { dauer, nacht: 1, punkte: spiel.punkte, grund: geschafft ? "zeit" : grund, stufe: `Level ${nr}` }
   }));
@@ -1002,7 +1075,7 @@ function wegZeichnen() {
     if (level.ort !== LEVELS[i - 1]?.ort) {
       const ort = document.createElement("p");
       ort.className = "weg__ort";
-      ort.textContent = level.ort;
+      ort.textContent = txt(level.ort);
       ort.style.top = `${y}px`;
       ort.classList.add(x > WEG.b / 2 ? "ist-links" : "ist-rechts");
       karte.append(ort);
@@ -1016,7 +1089,7 @@ function wegZeichnen() {
     knopf.classList.toggle("ist-dran", nr === weiter && !sterne);
     knopf.style.left = `${x}px`;
     knopf.style.top = `${y}px`;
-    knopf.setAttribute("aria-label", `Level ${nr}, ${zielSatz(level)}, ${levelFrei(nr) ? `${sterne} von 3 Sternen` : "gesperrt"}`);
+    knopf.setAttribute("aria-label", `${txt("Level {n}", { n: nr })}, ${zielSatz(level)}, ${levelFrei(nr) ? txt("{n} von 3 Sternen", { n: sterne }) : txt("gesperrt")}`);
     knopf.innerHTML = `${bildAusKreisen(sterne ? FEUERBILD.an : nr === weiter ? FEUERBILD.dran : FEUERBILD.aus)}<b>${nr}</b><span class="sterne">${[1, 2, 3].map((s) => `<i class="${s <= sterne ? "ist-an" : ""}"></i>`).join("")}</span>`;
     knopf.addEventListener("click", () => levelWaehlen(nr));
     karte.append(knopf);
@@ -1042,10 +1115,11 @@ function levelWaehlen(nr) {
   const frei = levelFrei(nr);
   for (const k of document.querySelectorAll(".lager")) k.setAttribute("aria-pressed", String(Number(k.dataset.nr) === nr));
   $("weg-bild").innerHTML = planBild(level);
-  $("weg-titel").textContent = `Level ${nr}`;
-  const dauer = `${levelZeit(level)} Sekunden`;
-  $("weg-ziel").textContent = level.ziel === "ueberleben" ? `Halte ${dauer} durch` : zielSatz(level);
-  $("weg-info").textContent = !frei ? `Schaffe zuerst Level ${nr - 1}` : (level.ziel === "ueberleben" ? "" : `${dauer} Zeit, `) + sterneBedingung(level, klemme((levelSterne[nr - 1] || 0) + 1, 2, 3));
+  const n = levelZeit(level);
+  const rest = sterneBedingung(level, klemme((levelSterne[nr - 1] || 0) + 1, 2, 3));
+  $("weg-titel").textContent = txt("Level {n}", { n: nr });
+  $("weg-ziel").textContent = level.ziel === "ueberleben" ? txt("Halte {n} Sekunden durch", { n }) : zielSatz(level);
+  $("weg-info").textContent = !frei ? txt("Schaffe zuerst Level {n}", { n: nr - 1 }) : level.ziel === "ueberleben" ? rest : txt("{n} Sekunden Zeit, {rest}", { n, rest });
   $("weg-spielen").disabled = !frei;
 }
 
@@ -1101,8 +1175,8 @@ function modiZeigen() {
   const bester = bestwertVon(spiel.stufe);
   $("level-bild").innerHTML = bildAusKreisen(MODUSBILD.level);
   $("endlos-bild").innerHTML = bildAusKreisen(MODUSBILD.endlos);
-  $("level-info").textContent = levelSterne[nr - 1] ? `Alle ${LEVELS.length} geschafft` : nr === 1 ? `${LEVELS.length} Karten warten` : `Weiter mit Level ${nr}`;
-  $("endlos-info").textContent = bester ? `Bestwert ${bester}` : "Nacht für Nacht";
+  $("level-info").textContent = levelSterne[nr - 1] ? txt("Alle {n} geschafft", { n: LEVELS.length }) : nr === 1 ? txt("{n} Karten warten", { n: LEVELS.length }) : txt("Weiter: Level {n}", { n: nr });
+  $("endlos-info").textContent = bester ? txt("Bestwert {n}", { n: bester }) : txt("Nacht für Nacht");
 }
 
 // Erst die Schwierigkeit, dann geht es sofort los.
@@ -1115,7 +1189,7 @@ function endlosZeigen() {
     knopf.className = "funkenart";
     knopf.innerHTML = `${bildAusKreisen(STUFENBILD[dataset.stufe])}<span><b></b><small></small></span>`;
     knopf.querySelector("b").textContent = textContent;
-    knopf.querySelector("small").textContent = dataset.info + (bester ? ` Bestwert ${bester}.` : "");
+    knopf.querySelector("small").textContent = dataset.info + (bester ? ` ${txt("Bestwert {n}", { n: bester })}.` : "");
     knopf.classList.toggle("ist-zuletzt", dataset.stufe === spiel.stufe);
     knopf.addEventListener("click", () => {
       $("endlostafel").close();
@@ -1137,7 +1211,6 @@ function loslegen(zeiger) {
 
 function beenden(grund) {
   if (spiel.level) return levelBeenden(grund);
-  $("nochmal").textContent = "Nochmal";
   if ($("wiederholen")) $("wiederholen").hidden = true;
   phaseSetzen("ende");
   spiel.endeUm = performance.now();
@@ -1153,14 +1226,17 @@ function beenden(grund) {
   for (const k of stimmung.kreisende) funkenregen(spiel.funke.x, spiel.funke.y, 3 + k.sorte.punkte, 120);
 
   const neu = bestwertPruefen() || spiel.rekord;
-  const text = neu ? "Neuer Bestwert" : `Bestwert ${spiel.bestwert}`;
-  const kurz = { funke: "Licht erloschen", feuer: "Alle Feuer aus", zeit: "Geschafft" }[grund];
-  const einheit = spiel.punkte === 1 ? "Punkt" : "Punkte";
-  $("einheit").textContent = einheit;
-  const wo = spiel.nacht > 1 ? ` in Nacht ${spiel.nacht}` : "";
-  $("bestwert").textContent = `${kurz}${wo}\n${text}`;
-  const warum = { funke: "Dein Licht ist erloschen.", feuer: "Das letzte Feuer ist aus.", zeit: "Die Zeit ist um." }[grund];
-  $("ansage").textContent = `${warum} Nacht ${spiel.nacht}, ${spiel.punkte} ${einheit}. ${text}.`;
+  endeTexte = () => {
+    const n = spiel.nacht;
+    const text = neu ? txt("Neuer Bestwert") : txt("Bestwert {n}", { n: spiel.bestwert });
+    const kurz = txt({ funke: "Licht erloschen", feuer: "Alle Feuer aus", zeit: "Geschafft" }[grund]);
+    const warum = txt({ funke: "Dein Licht ist erloschen.", feuer: "Das letzte Feuer ist aus.", zeit: "Die Zeit ist um." }[grund]);
+    $("nochmal").textContent = txt("Nochmal");
+    $("einheit").textContent = txt("{n?Punkt|Punkte}", { n: spiel.punkte });
+    $("bestwert").textContent = `${n > 1 ? txt("{was} in Nacht {n}", { was: kurz, n }) : kurz}\n${text}`;
+    $("ansage").textContent = `${warum} ${txt("Nacht {n}", { n })}, ${txt("{n} {n?Punkt|Punkte}", { n: spiel.punkte })}. ${text}.`;
+  };
+  endeTexte();
   // Nur der Testmodus (debug.js) hört darauf.
   window.dispatchEvent(new CustomEvent("runde-ende", {
     detail: { dauer: spiel.nacht * CONFIG.rundenzeit - Math.max(spiel.zeit, 0), nacht: spiel.nacht, punkte: spiel.punkte, grund, stufe: spiel.stufe }
@@ -2012,6 +2088,11 @@ const ZEICHEN = {
   7: "#####/....#/...#./..#../.#.../.#.../.#...",
   8: ".###./#...#/#...#/.###./#...#/#...#/.###.",
   x: "...../...../#...#/.#.#./..#../.#.#./#...#",
+  P: "###./#..#/#..#/###./#.../#.../#...",
+  i: "#/./#/#/#/#/#",
+  g: "..../..../.###/#..#/.###/...#/###.",
+  o: "..../..../.##./#..#/#..#/#..#/.##.",
+  z: "..../..../####/...#/.##./#.../####",
   "+": "...../...../..#../..#../#####/..#../..#..",
   9: ".###./#...#/#...#/.####/....#/....#/.###."
 };
@@ -2020,7 +2101,7 @@ function zeileAlsPunkte(text) {
   const punkte = [];
   let spalte = 0;
   for (const zeichen of text) {
-    const reihen = ZEICHEN[zeichen].split("/");
+    const reihen = (ZEICHEN[zeichen] ?? ZEICHEN[" "]).split("/");
     reihen.forEach((reihe, y) => [...reihe].forEach((p, x) => p === "#" && punkte.push([spalte + x, y])));
     spalte += reihen[0].length + 1;
   }
@@ -2107,9 +2188,13 @@ function gutschriftZeichnen() {
   const { punkte, spalten } = zeileAlsPunkte(text);
   const raster = 5.5;
   const steigt = wenigBewegung.matches ? 0 : 22 * (1 - (1 - alter / dauer) ** 3);
+  // Am Rand rückt die Schrift herein, ganz oben steht sie unter dem Feuer.
+  const platz = Math.max(feld.halbB - ((spalten - 1) / 2) * raster - 10, 0);
+  const x0 = klemme(mitteX, -platz, platz);
+  const y0 = mitteY - 164 < -feld.halbH ? mitteY + 78 : mitteY - 132;
   stift.globalAlpha = klemme((dauer - alter) * 2.5, 0, 1);
   for (const [x, y] of punkte) {
-    kreis(stift, mitteX + (x - (spalten - 1) / 2) * raster, mitteY - 132 - steigt + y * raster, raster * 0.43 * klemme(alter * 8, 0, 1), FARBEN.creme);
+    kreis(stift, x0 + (x - (spalten - 1) / 2) * raster, y0 - steigt + y * raster, raster * 0.43 * klemme(alter * 8, 0, 1), FARBEN.creme);
   }
   stift.globalAlpha = 1;
 }
@@ -2171,12 +2256,17 @@ function anzeigen() {
   schreibe("zeit", Math.max(0, Math.ceil(spiel.zeit)));
   $("zeit").classList.toggle("ist-knapp", spiel.zeit <= 10);
   $("zeit").classList.toggle("ist-letzte", spiel.phase === "laeuft" && spiel.zeit <= 5 && !wenigBewegung.matches);
+  if ($("zeit-sterne")) {
+    $("zeit-sterne").hidden = !spiel.level;
+    const noch = spiel.level ? sterneVerdient(levelPlan(), CONFIG.rundenzeit - Math.max(spiel.zeit, 0)) : 0;
+    [...$("zeit-sterne").children].forEach((stern, i) => stern.classList.toggle("ist-an", i < noch));
+  }
   if (spiel.level && $("ziel-name")) {
     const { ziel, menge } = levelPlan();
-    schreibe("ziel-name", ZIELE[ziel].kurz);
+    schreibe("ziel-name", txt(ZIELE[ziel].kurz));
     schreibe("punkte", ziel === "ueberleben" ? ZIELE[ziel].stand() : `${Math.min(ZIELE[ziel].stand(), menge)}/${menge}`);
   } else {
-    if ($("ziel-name")) schreibe("ziel-name", "Punkte");
+    if ($("ziel-name")) schreibe("ziel-name", txt("Punkte"));
     schreibe("punkte", spiel.punkte);
   }
   schreibe("getragen", spiel.getragen.length ? `+${summe(spiel.getragen)}` : 0);
@@ -2265,7 +2355,7 @@ $("feedback")?.addEventListener("pointerdown", (e) => e.stopPropagation());
 const pausiert = () => ["einstellungen", "funkentafel", "endlostafel"].some((id) => $(id)?.open);
 
 function schalten(id, an) {
-  $(id).textContent = an ? "An" : "Aus";
+  $(id).textContent = txt(an ? "An" : "Aus");
   $(id).setAttribute("aria-checked", String(an));
 }
 
@@ -2287,6 +2377,38 @@ function vollbildUmschalten() {
 $("vollbild").addEventListener("click", vollbildUmschalten);
 document.addEventListener("fullscreenchange", () => schalten("vollbild", Boolean(document.fullscreenElement)));
 
+const fertigBeschriften = () => ($("fertig").textContent = txt(spiel.phase === "laeuft" ? "Weiterspielen" : "Fertig"));
+
+function spracheWaehlen(neu) {
+  sprache = neu;
+  $("sprache").value = neu;
+  try {
+    localStorage.setItem(SPRACHE, neu);
+  } catch { /* gilt dann bis zum Neuladen */ }
+  festeTexteSetzen();
+  fertigBeschriften();
+  for (const id of ["ton", "vollbild", "ruhig"]) schalten(id, $(id).getAttribute("aria-checked") === "true");
+  for (const knopf of document.querySelectorAll('[data-stufe][aria-pressed="true"]')) $("stufen-info").textContent = knopf.dataset.info;
+  funkenZeigen();
+  if (LEVELS.length) modiZeigen();
+  if (spiel.phase === "weg") {
+    const { scrollTop } = $("weg-rolle");
+    wegZeigen(levelGewaehlt);
+    $("weg-rolle").scrollTop = scrollTop;
+  }
+  if (spiel.phase === "wahl" || spiel.phase === "ende") endeTexte?.();
+  if (spiel.phase === "laeuft") {
+    anzeigen();
+    if (spiel.level) $("auftrag").textContent = zielSatz(levelPlan());
+  }
+}
+if ($("sprache") && typeof TEXTE !== "undefined") {
+  $("sprache-zeile").hidden = false;
+  $("sprache").append(...Object.entries(SPRACHEN).map(([kurz, name]) => new Option(name, kurz)));
+  $("sprache").value = sprache;
+  $("sprache").addEventListener("change", (e) => spracheWaehlen(e.target.value));
+}
+
 // Die Abfrage schützt vor einer noch gemerkten alten Seite ohne Rädchen.
 if ($("einstellungen")) {
   const tafel = $("einstellungen");
@@ -2304,7 +2426,7 @@ if ($("einstellungen")) {
   $("lautstaerke").addEventListener("change", () => Ton.sammeln(1, 1)); // Hörprobe
   $("zahnrad").addEventListener("pointerdown", (e) => e.stopPropagation());
   $("zahnrad").addEventListener("click", () => {
-    $("fertig").textContent = spiel.phase === "laeuft" ? "Weiterspielen" : "Fertig";
+    fertigBeschriften();
     if ($("verlassen")) $("verlassen").hidden = spiel.phase !== "laeuft" || !LEVELS.length;
     tafel.showModal();
   });

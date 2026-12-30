@@ -62,7 +62,7 @@ const CONFIG = {
   funken: { komet: 2, zwilling: 4, kranz: 6, sonne: 8 },
 
   // ---- Runde ----
-  rundenzeit: 60,          // Dauer einer Nacht in Sekunden
+  rundenzeit: 45,          // Dauer einer Nacht in Sekunden
   neustartSperre: 0.3,     // Sekunden nach Rundenende, in denen Klicks nicht zählen.
                            // Verhindert, dass ein Tipp aus der laufenden Runde das
                            // Ergebnis wegklickt. 0 = keine Sperre.
