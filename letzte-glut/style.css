@@ -1,0 +1,190 @@
+/* Die drei Farben kommen aus config.js, game.js setzt sie hier ein. */
+:root {
+  --nacht: #120b08;
+  --glut: #ff7a2a;
+  --creme: #ffe9c9;
+  --leise: color-mix(in srgb, var(--creme) 68%, var(--nacht));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--nacht);
+  color: var(--creme);
+  font: 1rem/1.45 ui-rounded, system-ui, sans-serif;
+  /* Der Finger steuert den Funken: kein Scrollen, Zoomen oder Markieren. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--creme);
+  outline-offset: 3px;
+}
+
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Die Anzeige liegt über dem Feld statt darauf, damit sie keine Glut verdeckt. */
+.anzeige {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.25rem 0 1rem;
+  color: var(--leise);
+  font-size: clamp(0.9375rem, 0.8rem + 0.5vmin, 1.25rem);
+  white-space: nowrap;
+}
+
+/* Der Startbildschirm zeigt nur Titel und Feuer. */
+[data-phase="start"] .anzeige {
+  visibility: hidden;
+}
+
+.anzeige b {
+  color: var(--creme);
+  font-variant-numeric: tabular-nums;
+}
+
+.anzeige .ist-knapp {
+  color: var(--glut);
+}
+
+/* Am Ende steht die Punktzahl groß über dem Feuer, oben bleibt nur der Ton. */
+[data-phase="ende"] .anzeige p {
+  visibility: hidden;
+}
+
+.knopf {
+  min-width: 4.5rem;
+  padding: 0 0.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--creme);
+}
+
+.knopf--vollbild {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .anzeige {
+    position: relative;
+    justify-content: center;
+    gap: 3rem;
+    min-height: 3.25rem;
+  }
+
+  .knoepfe {
+    position: absolute;
+    right: 0.5rem;
+  }
+
+  .knopf--vollbild {
+    display: inline-block;
+  }
+}
+
+.buehne {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  cursor: pointer;
+}
+
+[data-phase="laeuft"] .buehne {
+  cursor: none;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Punktzahl über dem Feuer, Bestwert darunter. --feuer setzt game.js passend zur Größe. */
+.ende {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  row-gap: var(--feuer, 8rem);
+  justify-items: center;
+  text-align: center;
+}
+
+.ende__einheit {
+  align-self: end;
+  color: var(--leise);
+  font-size: 1.125rem;
+}
+
+.ende__unten {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.125rem;
+}
+
+.nochmal {
+  min-height: 3.25rem;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--glut);
+  color: var(--nacht);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.nochmal:hover {
+  background: var(--creme);
+}
+
+@media (max-height: 480px) {
+  .ende__unten {
+    gap: 0.4rem;
+  }
+
+  .nochmal {
+    min-height: 2.75rem;
+  }
+}

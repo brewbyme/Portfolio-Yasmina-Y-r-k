@@ -1,0 +1,812 @@
+// Spielablauf von „Letzte Glut“. Alle Zahlen zum Balancing stehen in config.js.
+
+const $ = (id) => document.getElementById(id);
+const leinwand = $("feld");
+const stift = leinwand.getContext("2d");
+
+// Drei Farben aus config.js. Alles andere sind Mischungen daraus.
+const FARBEN = CONFIG.farben;
+function mischen(von, nach, anteil) {
+  const teile = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const ziel = teile(nach);
+  return "#" + teile(von).map((v, i) => Math.round(v + (ziel[i] - v) * anteil).toString(16).padStart(2, "0")).join("");
+}
+const MISCHUNG = {
+  boden: mischen(FARBEN.nacht, FARBEN.glut, 0.07),
+  erde: mischen(FARBEN.nacht, FARBEN.creme, 0.17),
+  stein: mischen(FARBEN.nacht, FARBEN.glut, 0.27),
+  rauch: mischen(FARBEN.nacht, FARBEN.creme, 0.45)
+};
+
+const TESTMODUS = new URLSearchParams(location.search).get("debug") === "1";
+const BESTWERT = "letzte-glut-bestwert";
+
+// Spielfeld in Einheiten. Der Ursprung (0, 0) ist die Mitte, also das Feuer.
+const feld = { halbB: 0, halbH: 0 };
+// Umrechnung von Einheiten in Bildschirmpixel
+const ansicht = { b: 0, h: 0, faktor: 1, dpr: 1, dprMax: 2 };
+
+const spiel = {
+  phase: "start", // "start" | "laeuft" | "ende"
+  zeit: CONFIG.rundenzeit,
+  punkte: 0,
+  licht: CONFIG.lichtMax,
+  funke: { x: 0, y: 0, vx: 0, vy: 0 },
+  ziel: { x: 0, y: 0 },
+  getragen: [], // Punktwerte der getragenen Glut
+  glut: [],
+  maus: false, // Wird mit der Maus gespielt? Dann ist das Ziel als Kreis zu sehen.
+  bestwert: 0,
+  endeUm: 0
+};
+
+const klemme = (wert, min, max) => Math.min(max, Math.max(min, wert));
+const summe = (liste) => liste.reduce((a, b) => a + b, 0);
+
+// ---- Spielfeld und Bildschirm ----
+
+// Gleiche Fläche auf jedem Gerät, aber im Seitenverhältnis des Bildschirms
+function feldAnpassen() {
+  const seiten = klemme(ansicht.b / ansicht.h, CONFIG.seitenMin, CONFIG.seitenMax);
+  const halbB = Math.sqrt(CONFIG.feldFlaeche * seiten) / 2;
+  if (halbB === feld.halbB) return;
+  feld.halbB = halbB;
+  feld.halbH = Math.sqrt(CONFIG.feldFlaeche / seiten) / 2;
+  bodenStreuen();
+}
+
+function groesseAnpassen() {
+  const { width, height } = leinwand.getBoundingClientRect();
+  if (!width || !height) return;
+  ansicht.b = width;
+  ansicht.h = height;
+  ansicht.dpr = Math.min(window.devicePixelRatio || 1, ansicht.dprMax);
+  leinwand.width = ebene.width = Math.round(width * ansicht.dpr);
+  leinwand.height = ebene.height = Math.round(height * ansicht.dpr);
+  // In einer laufenden Runde bleibt das Feld gleich und wird nur neu eingepasst.
+  if (spiel.phase !== "laeuft") {
+    feldAnpassen();
+    glutVerteilen();
+  }
+  einpassen();
+  zeichnen();
+}
+
+function einpassen() {
+  ansicht.faktor = Math.min(ansicht.b / (feld.halbB * 2), ansicht.h / (feld.halbH * 2));
+  // Der Endbildschirm lässt in der Mitte Platz für das Feuer.
+  $("ende").style.setProperty("--feuer", `${feuerraum() * 2}px`);
+}
+
+// ---- Glut ----
+
+function neueGlut(sorte) {
+  const naechste = CONFIG.glut[CONFIG.glut.indexOf(sorte) + 1];
+  const bis = naechste ? naechste.abstand : Infinity;
+  const b = feld.halbB - CONFIG.randAbstand;
+  const h = feld.halbH - CONFIG.randAbstand;
+  let x = 0;
+  let y = 0;
+  // Zufällig würfeln, bis der Platz passt. Die Grenze schützt vor einer Endlosschleife,
+  // falls config.js zu viel Glut für zu wenig Platz verlangt.
+  for (let versuch = 0; versuch < 300; versuch++) {
+    x = (Math.random() * 2 - 1) * b;
+    y = (Math.random() * 2 - 1) * h;
+    const weg = Math.hypot(x, y);
+    const frei = spiel.glut.every((g) => Math.hypot(g.x - x, g.y - y) >= CONFIG.glutAbstand);
+    if (weg >= sorte.abstand && weg < bis && frei) return { x, y, sorte };
+  }
+  // Notlösung: in dieselbe Richtung auf den Mindestabstand der Sorte setzen
+  const winkel = Math.atan2(y, x);
+  return {
+    x: klemme(Math.cos(winkel) * sorte.abstand, -b, b),
+    y: klemme(Math.sin(winkel) * sorte.abstand, -h, h),
+    sorte
+  };
+}
+
+// Das erste Stück liegt nah am Feuer und fast auf dem Weg zum Zeiger. So bleibt es im
+// Licht, egal wohin der Funke startet, und eingesammelt wird es trotzdem nicht von allein.
+function ersteGlut() {
+  const { x, y } = spiel.ziel;
+  const richtung = Math.hypot(x, y) > 1 ? Math.atan2(y, x) : Math.random() * Math.PI * 2;
+  const winkel = richtung + (Math.random() < 0.5 ? -0.4 : 0.4);
+  const sorte = CONFIG.glut[0];
+  return { x: Math.cos(winkel) * CONFIG.ersteGlut, y: Math.sin(winkel) * CONFIG.ersteGlut, sorte };
+}
+
+function glutVerteilen() {
+  spiel.glut = [ersteGlut()];
+  glutAngleichen();
+}
+
+// Fehlende Glut ergänzen und überzählige entfernen, je Sorte
+function glutAngleichen() {
+  for (const sorte of CONFIG.glut) {
+    const soll = Math.round(sorte.anzahl * CONFIG.glutMenge);
+    const da = spiel.glut.filter((g) => g.sorte === sorte);
+    for (let i = da.length; i < soll; i++) spiel.glut.push(neueGlut(sorte));
+    const zuViel = da.slice(soll);
+    if (zuViel.length) spiel.glut = spiel.glut.filter((g) => !zuViel.includes(g));
+  }
+}
+
+// ---- Runde ----
+
+function phaseSetzen(phase) {
+  spiel.phase = phase;
+  stimmung.schriftAlter = 0;
+  document.body.dataset.phase = phase;
+  $("ende").hidden = phase !== "ende";
+  einpassen();
+}
+
+function bestwertLaden() {
+  try {
+    spiel.bestwert = Math.max(0, Math.floor(Number(localStorage.getItem(BESTWERT))) || 0);
+  } catch { /* Speichern gesperrt: Der Bestwert gilt bis zum Neuladen. */ }
+}
+
+// Im Testmodus zählt kein Bestwert, sonst würden leichtere Regler ihn verfälschen.
+function bestwertPruefen() {
+  if (TESTMODUS || spiel.punkte <= spiel.bestwert) return false;
+  spiel.bestwert = spiel.punkte;
+  try {
+    localStorage.setItem(BESTWERT, String(spiel.punkte));
+  } catch { /* gilt dann bis zum Neuladen */ }
+  return true;
+}
+
+function starten(zeiger) {
+  feldAnpassen();
+  phaseSetzen("laeuft");
+  spiel.zeit = CONFIG.rundenzeit;
+  spiel.punkte = 0;
+  spiel.licht = CONFIG.lichtMax;
+  spiel.funke = { x: 0, y: 0, vx: 0, vy: 0 };
+  spiel.ziel = { x: 0, y: 0 };
+  if (zeiger) zielSetzen(zeiger);
+  spiel.getragen = [];
+  glutVerteilen();
+}
+
+function beenden(erloschen) {
+  phaseSetzen("ende");
+  spiel.endeUm = performance.now();
+  if (erloschen) {
+    rauchen(spiel.funke.x, spiel.funke.y);
+    Ton.erloeschen();
+  } else {
+    Ton.zeitUm();
+  }
+  // Die getragene Glut zerstiebt: Man sieht, was verloren geht.
+  for (const k of stimmung.kreisende) funkenregen(spiel.funke.x, spiel.funke.y, 3 + k.sorte.punkte, 120);
+
+  const neu = bestwertPruefen();
+  const text = neu ? "Neuer Bestwert" : `Bestwert ${spiel.bestwert}`;
+  const einheit = spiel.punkte === 1 ? "Punkt" : "Punkte";
+  $("einheit").textContent = einheit;
+  $("bestwert").textContent = text;
+  $("ansage").textContent = `${spiel.punkte} ${einheit}. ${text}.`;
+  // Nur der Testmodus (debug.js) hört darauf.
+  window.dispatchEvent(new CustomEvent("runde-ende", {
+    detail: { dauer: CONFIG.rundenzeit - Math.max(spiel.zeit, 0), punkte: spiel.punkte, erloschen }
+  }));
+}
+
+function tempo() {
+  const anteil = 1 - spiel.getragen.length * CONFIG.bremseProGlut;
+  return CONFIG.tempo * Math.max(CONFIG.tempoMindest, anteil);
+}
+
+function funkeBewegen(dt) {
+  const f = spiel.funke;
+  // Wunschgeschwindigkeit: zum Ziel hin, in dessen Nähe langsamer
+  let wx = (spiel.ziel.x - f.x) * CONFIG.folgen;
+  let wy = (spiel.ziel.y - f.y) * CONFIG.folgen;
+  const betrag = Math.hypot(wx, wy);
+  const grenze = tempo();
+  if (betrag > grenze) {
+    wx *= grenze / betrag;
+    wy *= grenze / betrag;
+  }
+  // Weich an die Wunschgeschwindigkeit angleichen, unabhängig von der Bildrate
+  const anteil = 1 - Math.exp(-CONFIG.lenkung * dt);
+  f.vx += (wx - f.vx) * anteil;
+  f.vy += (wy - f.vy) * anteil;
+  const r = CONFIG.funkeRadius;
+  f.x = klemme(f.x + f.vx * dt, r - feld.halbB, feld.halbB - r);
+  f.y = klemme(f.y + f.vy * dt, r - feld.halbH, feld.halbH - r);
+}
+
+function einsammeln() {
+  const f = spiel.funke;
+  for (let i = 0; i < spiel.glut.length; i++) {
+    const g = spiel.glut[i];
+    const reichweite = CONFIG.funkeRadius + g.sorte.radius + CONFIG.sammelHilfe;
+    if (Math.hypot(g.x - f.x, g.y - f.y) > reichweite) continue;
+    spiel.getragen.push(g.sorte.punkte);
+    funkenregen(g.x, g.y, 8 + g.sorte.punkte * 2, 110);
+    Ton.sammeln(CONFIG.glut.indexOf(g.sorte), spiel.getragen.length);
+    spiel.glut[i] = neueGlut(g.sorte);
+  }
+}
+
+function schritt(dt) {
+  spiel.zeit -= dt;
+  spiel.licht -= CONFIG.lichtVerlust * dt;
+  funkeBewegen(dt);
+  einsammeln();
+
+  // Erst das Feuer prüfen, dann das Erlöschen: Knapp geschafft zählt als geschafft.
+  if (Math.hypot(spiel.funke.x, spiel.funke.y) <= CONFIG.feuerZone) {
+    const abgeliefert = summe(spiel.getragen);
+    if (abgeliefert) {
+      Ton.abliefern(spiel.getragen.length);
+      spiel.punkte += abgeliefert;
+      spiel.getragen = [];
+      stimmung.gutschrift = { wert: abgeliefert, alter: 0 };
+      stimmung.auflodern = klemme(0.4 + abgeliefert * 0.04, 0, 1);
+      funkenregen(0, -10, Math.min(14 + abgeliefert * 2, 50), 190);
+    }
+    spiel.licht = CONFIG.lichtMax;
+  }
+  if (spiel.licht <= CONFIG.lichtMin) beenden(true);
+  else if (spiel.zeit <= 0) beenden(false);
+}
+
+// ---- Stimmung: Flackern, Funken und Rauch (ohne Einfluss auf die Regeln) ----
+
+const wenigBewegung = window.matchMedia("(prefers-reduced-motion: reduce)");
+const TEILCHEN_MAX = 160;
+const NAEHE_START = 1.7; // Auf dem Startbildschirm ist das Feuer größer
+
+const stimmung = {
+  uhr: 0,
+  licht: 0,      // gezeigter Lichtradius: wächst weich, schrumpft genau wie spiel.licht
+  auflodern: 0,  // 0 bis 1, springt beim Abliefern hoch und klingt ab
+  tragen: 0,     // 0 bis 1, blendet das Pulsieren des Feuers weich ein und aus
+  naehe: NAEHE_START,
+  wuchs: 1,      // Das Feuer wächst sichtbar mit den Punkten der Runde (nur im Bild)
+  gutschrift: { wert: 0, alter: 9 }, // „+9“ über dem Feuer nach dem Abliefern
+  schriftAlter: 0,
+  kreisende: [], // getragene Glut, die sichtbar um den Funken kreist
+  teilchen: [],
+  boden: []      // Punkte am Boden, die erst im Licht sichtbar werden
+};
+
+const zufall = (min, max) => min + Math.random() * (max - min);
+
+// Unruhiger Wert zwischen -1 und 1: mehrere Wellen, die sich nie gleich überlagern
+function flackern(versatz) {
+  if (wenigBewegung.matches) return 0;
+  const t = stimmung.uhr;
+  const wert = Math.sin(t * 5.3 + versatz) * 0.5 + Math.sin(t * 9.7 + versatz * 2.1) * 0.3 + Math.sin(t * 17.1 + versatz * 3.7) * 0.2;
+  return wert * CONFIG.flackern;
+}
+
+function teilchen(x, y, vx, vy, dauer, radius, farbe) {
+  if (stimmung.teilchen.length >= TEILCHEN_MAX) return;
+  stimmung.teilchen.push({ x, y, vx, vy, dauer, alter: 0, radius, farbe, versatz: zufall(0, 6) });
+}
+
+function funkenregen(x, y, anzahl, wucht) {
+  if (wenigBewegung.matches) return;
+  for (let i = 0; i < anzahl * CONFIG.funkenMenge; i++) {
+    const winkel = zufall(0, Math.PI * 2);
+    const v = zufall(0.25, 1) * wucht;
+    teilchen(x, y, Math.cos(winkel) * v, Math.sin(winkel) * v - wucht * 0.3, zufall(0.4, 1), zufall(1.4, 3.4), i % 3 ? FARBEN.glut : FARBEN.creme);
+  }
+}
+
+function rauchen(x, y) {
+  if (wenigBewegung.matches) return;
+  for (let i = 0; i < 12; i++) {
+    teilchen(x + zufall(-6, 6), y, zufall(-9, 9), zufall(-42, -16), zufall(0.9, 1.9), zufall(3, 8), MISCHUNG.rauch);
+  }
+}
+
+// 0 bis 1 im Takt, solange Glut getragen wird. Bei „weniger Bewegung“ leuchtet
+// das Feuer stattdessen gleichmäßig heller.
+function feuerPuls() {
+  const takt = wenigBewegung.matches ? 0.6 : 0.5 + 0.5 * Math.sin(stimmung.uhr * Math.PI * 2 * CONFIG.pulsTempo);
+  return stimmung.tragen * takt;
+}
+
+// 0 bei genug Licht, wächst bis 1 kurz vor dem Erlöschen
+function lichtNot() {
+  const kraft = klemme((stimmung.licht - CONFIG.lichtMin) / (CONFIG.lichtMax - CONFIG.lichtMin), 0, 1);
+  return klemme(1 - kraft / CONFIG.warnLicht, 0, 1);
+}
+
+function kreisendeBewegen(dt) {
+  const s = stimmung;
+  const anzahl = spiel.phase === "laeuft" ? spiel.getragen.length : 0;
+  if (anzahl < s.kreisende.length) s.kreisende = [];
+  while (s.kreisende.length < anzahl) {
+    const sorte = CONFIG.glut.find((g) => g.punkte === spiel.getragen[s.kreisende.length]);
+    s.kreisende.push({ sorte, winkel: 0, abstand: 48, ring: 0 });
+  }
+  // Höchstens acht je Ring, damit sich die Stücke nicht überdecken
+  const jeRing = 8;
+  const anteil = 1 - Math.exp(-8 * dt);
+  s.kreisende.forEach((k, i) => {
+    k.ring = Math.floor(i / jeRing);
+    const imRing = Math.min(jeRing, anzahl - k.ring * jeRing);
+    k.winkel += (((i % jeRing) / imRing) * Math.PI * 2 - k.winkel) * anteil;
+    k.abstand += (CONFIG.funkeRadius + 15 + k.ring * 15 - k.abstand) * anteil;
+  });
+}
+
+function stimmungBewegen(dt) {
+  const s = stimmung;
+  const f = spiel.funke;
+  const laeuft = spiel.phase === "laeuft";
+  s.uhr += dt;
+  s.schriftAlter += dt;
+  s.auflodern *= Math.exp(-2.2 * dt);
+  s.naehe += ((spiel.phase === "start" ? NAEHE_START : 1) - s.naehe) * (1 - Math.exp(-6 * dt));
+  s.wuchs += (1 + 0.35 * (1 - Math.exp(-spiel.punkte / 60)) - s.wuchs) * (1 - Math.exp(-3 * dt));
+  s.gutschrift.alter += dt;
+  // Auf dem Startbildschirm pulsiert das Feuer sanft und lädt so zum Antippen ein.
+  const tragen = spiel.phase === "start" ? 0.5 : Number(laeuft && spiel.getragen.length > 0);
+  s.tragen += (tragen - s.tragen) * (1 - Math.exp(-5 * dt));
+  kreisendeBewegen(dt);
+
+  const licht = laeuft ? spiel.licht : 0;
+  if (laeuft && licht < s.licht) s.licht = licht;
+  else s.licht += (licht - s.licht) * (1 - Math.exp(-9 * dt));
+
+  if (!wenigBewegung.matches) {
+    const r = CONFIG.feuerRadius * s.naehe;
+    // Funken steigen aus dem Feuer auf, beim Auflodern deutlich mehr
+    if (Math.random() < (11 + s.auflodern * 60) * CONFIG.funkenMenge * dt) {
+      teilchen(zufall(-0.5, 0.5) * r, -0.6 * r, zufall(-10, 10), zufall(-95, -45), zufall(0.8, 1.9), zufall(1.2, 2.8), Math.random() < 0.3 ? FARBEN.creme : FARBEN.glut);
+    }
+    // Spur des Funkens, je schneller, desto dichter
+    const v = Math.hypot(f.vx, f.vy);
+    if (laeuft && Math.random() < (v / CONFIG.tempo) * 38 * CONFIG.funkenMenge * dt) {
+      teilchen(f.x + zufall(-5, 5), f.y + zufall(-5, 5), f.vx * 0.12 + zufall(-14, 14), f.vy * 0.12 + zufall(-14, 14), zufall(0.35, 0.9), zufall(1.2, 2.8), FARBEN.glut);
+    }
+  }
+
+  const bremse = Math.exp(-1.3 * dt);
+  for (const t of s.teilchen) {
+    t.alter += dt;
+    t.x += (t.vx + Math.sin(s.uhr * 4 + t.versatz) * 12) * dt;
+    t.y += t.vy * dt;
+    t.vx *= bremse;
+    t.vy *= bremse;
+  }
+  s.teilchen = s.teilchen.filter((t) => t.alter < t.dauer);
+}
+
+function bodenStreuen() {
+  stimmung.boden = Array.from({ length: Math.round(CONFIG.feldFlaeche / 3000) }, (_, i) => ({
+    x: zufall(-feld.halbB, feld.halbB),
+    y: zufall(-feld.halbH, feld.halbH),
+    radius: i % 6 ? zufall(0.9, 2) : zufall(2.5, 4.5),
+    farbe: i % 3 ? MISCHUNG.erde : MISCHUNG.stein
+  }));
+}
+
+// ---- Zeichnen: nur Kreise ----
+
+// Zweite, unsichtbare Leinwand: Boden und Glut werden dort auf das Licht zugeschnitten.
+const ebene = document.createElement("canvas");
+const ebenenStift = ebene.getContext("2d");
+
+function kreis(s, x, y, radius, farbe) {
+  s.fillStyle = farbe;
+  s.beginPath();
+  s.arc(x, y, Math.max(radius, 0), 0, Math.PI * 2);
+  s.fill();
+}
+
+function ring(x, y, radius, farbe, staerke, dicke) {
+  if (staerke <= 0 || radius <= 0) return;
+  stift.globalAlpha = Math.min(staerke, 1);
+  stift.strokeStyle = farbe;
+  stift.lineWidth = dicke;
+  stift.beginPath();
+  stift.arc(x, y, radius, 0, Math.PI * 2);
+  stift.stroke();
+  stift.globalAlpha = 1;
+}
+
+// Weiches Licht: eine einzige Farbe, die nach außen durchsichtig wird. Jede Scheibe wird
+// nur einmal gerechnet und dann skaliert, das hält das Spiel auf dem Handy flüssig.
+const scheiben = new Map();
+function scheibe(farbe, abfall) {
+  const name = farbe + abfall.name;
+  if (scheiben.has(name)) return scheiben.get(name);
+  const bild = document.createElement("canvas");
+  bild.width = bild.height = 256;
+  const s = bild.getContext("2d");
+  const verlauf = s.createRadialGradient(128, 128, 0, 128, 128, 128);
+  for (let i = 0; i <= 16; i++) {
+    const deckung = Math.round(abfall(i / 16) * 255).toString(16).padStart(2, "0");
+    verlauf.addColorStop(i / 16, farbe + deckung);
+  }
+  s.fillStyle = verlauf;
+  s.fillRect(0, 0, 256, 256);
+  scheiben.set(name, bild);
+  return bild;
+}
+// Schein: hell in der Mitte, läuft lange aus. Sicht: innen klar, Rand weich.
+const abfallSchein = (r) => (1 - r) ** 2;
+const abfallSicht = (r) => (r < 0.7 ? 1 - r * 0.12 : 0.916 * (1 - ((r - 0.7) / 0.3) ** 2));
+
+function schein(s, x, y, radius, farbe, staerke, abfall = abfallSchein) {
+  if (radius < 0.5 || staerke <= 0) return;
+  s.globalAlpha = Math.min(staerke, 1);
+  s.drawImage(scheibe(farbe, abfall), x - radius, y - radius, radius * 2, radius * 2);
+  s.globalAlpha = 1;
+}
+
+// Der Wert einer Glut steckt in Größe und Ringen statt in eigenen Farben:
+// 1 Punkt = ein Kreis, 3 Punkte = zwei, 5 Punkte = drei Kreise ineinander.
+function glutKreise(s, x, y, radius, sorte) {
+  const stufe = CONFIG.glut.indexOf(sorte);
+  if (stufe >= 2) {
+    kreis(s, x, y, radius, FARBEN.creme);
+    kreis(s, x, y, radius * 0.74, FARBEN.glut);
+  } else {
+    kreis(s, x, y, radius, FARBEN.glut);
+  }
+  if (stufe >= 1) kreis(s, x, y, radius * 0.42, FARBEN.creme);
+}
+
+function beleuchtetesZeichnen(massstab) {
+  const s = ebenenStift;
+  const f = spiel.funke;
+  const licht = stimmung.licht;
+  const feuerLicht = CONFIG.feuerLicht * stimmung.naehe;
+  s.setTransform(1, 0, 0, 1, 0, 0);
+  s.globalCompositeOperation = "source-over";
+  s.clearRect(0, 0, ebene.width, ebene.height);
+  s.setTransform(massstab, 0, 0, massstab, ebene.width / 2, ebene.height / 2);
+  schein(s, 0, 0, feuerLicht, FARBEN.nacht, 1, abfallSicht);
+  schein(s, f.x, f.y, licht, FARBEN.nacht, 1, abfallSicht);
+
+  // Ab hier landet alles nur noch dort, wo schon Licht ist.
+  s.globalCompositeOperation = "source-atop";
+  s.fillStyle = MISCHUNG.boden;
+  s.fillRect(-feld.halbB, -feld.halbH, feld.halbB * 2, feld.halbH * 2);
+
+  const imLicht = (p) => Math.hypot(p.x - f.x, p.y - f.y) < licht + 40 || Math.hypot(p.x, p.y) < feuerLicht + 40;
+  for (const b of stimmung.boden) {
+    if (imLicht(b)) kreis(s, b.x, b.y, b.radius, b.farbe);
+  }
+  if (spiel.phase === "start") return;
+  for (const g of spiel.glut) {
+    if (!imLicht(g)) continue;
+    schein(s, g.x, g.y, g.sorte.radius * (3.2 + flackern(g.x + g.y) * 0.4), FARBEN.glut, 0.6);
+    glutKreise(s, g.x, g.y, g.sorte.radius, g.sorte);
+  }
+}
+
+// Aufsteigende Kreise, die nach oben kleiner werden und zusammen eine Flamme ergeben
+function flamme(anzahl, breite, hoehe, radius, farbe) {
+  const zeit = stimmung.uhr * (wenigBewegung.matches ? 0.08 : 0.75);
+  for (let i = 0; i < anzahl; i++) {
+    const weg = (zeit + i * 0.618) % 1;
+    // Fester, aber unregelmäßiger Platz je Kreis, sonst entstehen Säulen und Spiralen
+    const platz = (Math.sin(i * 127.1 + 3) * 43758.5) % 1;
+    const x = platz * breite * (1 - weg) ** 0.8 + (flackern(i * 1.3) * 5 + flackern(9) * 6) * weg;
+    kreis(stift, x, 12 - weg * hoehe, radius * (1 - weg) ** 0.75 * Math.min(1, 0.45 + weg * 5), farbe);
+  }
+}
+
+function steinkreis(vorn) {
+  for (let i = 0; i < 11; i++) {
+    const winkel = (i / 11) * Math.PI * 2 + 0.2;
+    if (Math.sin(winkel) > 0 !== vorn) continue;
+    kreis(stift, Math.cos(winkel) * 33, 15 + Math.sin(winkel) * 11, 5.5 + (i % 3), MISCHUNG.stein);
+  }
+}
+
+function feuerZeichnen() {
+  const wucht = 1 + stimmung.auflodern * 0.5 + flackern(5) * 0.08;
+  const groesse = (CONFIG.feuerRadius / 32) * (1 + feuerPuls() * CONFIG.pulsStaerke) * stimmung.naehe * stimmung.wuchs;
+  stift.save();
+  stift.scale(groesse, groesse);
+  steinkreis(false);
+  kreis(stift, 0, 9, 17, FARBEN.glut);
+  flamme(22, 17, 68 * wucht, 14, FARBEN.glut);
+  kreis(stift, 0, 11, 9, FARBEN.creme);
+  flamme(12, 8, 38 * wucht, 8, FARBEN.creme);
+  steinkreis(true);
+  stift.restore();
+}
+
+function teilchenZeichnen() {
+  for (const t of stimmung.teilchen) {
+    const rest = 1 - t.alter / t.dauer;
+    schein(stift, t.x, t.y, t.radius * 4, t.farbe, rest * 0.35);
+    stift.globalAlpha = rest;
+    kreis(stift, t.x, t.y, t.radius * (0.4 + rest * 0.6), t.farbe);
+  }
+  stift.globalAlpha = 1;
+}
+
+function funkeZeichnen() {
+  const f = spiel.funke;
+  const da = klemme(stimmung.licht / CONFIG.lichtMin, 0, 1);
+  if (da < 0.05) return;
+  const r = CONFIG.funkeRadius;
+  // Je weniger Licht übrig ist, desto öfter setzt der Funke aus. Cremeweiß wird dann zu Glut.
+  const not = lichtNot();
+  const hell = 1 - klemme(0.35 + flackern(1) * 1.1, 0, 1) * Math.sqrt(not) * 0.75;
+  schein(stift, f.x, f.y, r * (3.4 + hell * 1.4), not ? FARBEN.glut : FARBEN.creme, da * hell * 0.55);
+  stift.globalAlpha = da * hell;
+  kreis(stift, f.x, f.y, r * (0.75 + hell * 0.25), not ? FARBEN.glut : FARBEN.creme);
+  if (not) kreis(stift, f.x, f.y, r * 0.5 * hell, FARBEN.creme);
+  stift.globalAlpha = 1;
+}
+
+function kreisendeZeichnen() {
+  const f = spiel.funke;
+  const tempo = wenigBewegung.matches ? 0.4 : 2.4;
+  for (const k of stimmung.kreisende) {
+    const winkel = k.winkel + stimmung.uhr * tempo * (k.ring % 2 ? -1 : 1);
+    glutKreise(stift, f.x + Math.cos(winkel) * k.abstand, f.y + Math.sin(winkel) * k.abstand, k.sorte.radius * 0.45, k.sorte);
+  }
+}
+
+// Schwacher Schein am Rand des eigenen Lichts, der zum Feuer zeigt
+function wegweiserZeichnen() {
+  if (spiel.phase !== "laeuft") return;
+  const f = spiel.funke;
+  const weg = Math.hypot(f.x, f.y);
+  const staerke = klemme((weg - CONFIG.wegweiserAb) / 120, 0, 1) * CONFIG.wegweiserStaerke;
+  const laenge = Math.max(stimmung.licht, 60);
+  // Drei kleiner werdende Lichtkreise in Richtung Feuer
+  for (const [abstand, groesse, anteil] of [[0.92, 0.42, 1], [1.2, 0.3, 0.75], [1.42, 0.2, 0.5]]) {
+    const d = laenge * abstand;
+    schein(stift, f.x - (f.x / weg) * d, f.y - (f.y / weg) * d, laenge * groesse, FARBEN.glut, staerke * anteil);
+  }
+}
+
+// ---- Schrift aus Glutpunkten (Titel und Punktzahl) ----
+
+const ZEICHEN = {
+  L: "#.../#.../#.../#.../#.../#.../####",
+  e: "...../...../.###./#...#/#####/#..../.###.",
+  t: ".#../.#../####/.#../.#../.#../..##",
+  z: "..../..../####/...#/.##./#.../####",
+  G: ".###./#...#/#..../#.###/#...#/#...#/.###.",
+  l: "#./#./#./#./#./#./.#",
+  u: "..../..../#..#/#..#/#..#/#..#/.###",
+  " ": "../../../../../../..",
+  0: ".###./#...#/#...#/#...#/#...#/#...#/.###.",
+  1: ".#./##./.#./.#./.#./.#./###",
+  2: ".###./#...#/....#/...#./..#../.#.../#####",
+  3: ".###./#...#/....#/..##./....#/#...#/.###.",
+  4: "...#./..##./.#.#./#..#./#####/...#./...#.",
+  5: "#####/#..../####./....#/....#/#...#/.###.",
+  6: ".###./#..../#..../####./#...#/#...#/.###.",
+  7: "#####/....#/...#./..#../.#.../.#.../.#...",
+  8: ".###./#...#/#...#/.###./#...#/#...#/.###.",
+  "+": "...../...../..#../..#../#####/..#../..#..",
+  9: ".###./#...#/#...#/.####/....#/....#/.###."
+};
+
+function zeileAlsPunkte(text) {
+  const punkte = [];
+  let spalte = 0;
+  for (const zeichen of text) {
+    const reihen = ZEICHEN[zeichen].split("/");
+    reihen.forEach((reihe, y) => [...reihe].forEach((p, x) => p === "#" && punkte.push([spalte + x, y])));
+    spalte += reihen[0].length + 1;
+  }
+  return { punkte, spalten: spalte - 1 };
+}
+
+// Halbe Höhe in Pixeln, die in der Bildmitte für das Feuer frei bleibt
+function feuerraum() {
+  return CONFIG.feuerRadius * 2 * ansicht.faktor * (spiel.phase === "start" ? NAEHE_START : 1.45);
+}
+
+function schriftZeichnen() {
+  if (spiel.phase === "laeuft") return;
+  const start = spiel.phase === "start";
+  const breit = ansicht.b > ansicht.h * 1.1;
+  const texte = !start ? [String(spiel.punkte)] : breit ? ["Letzte Glut"] : ["Letzte", "Glut"];
+  const zeilen = texte.map(zeileAlsPunkte);
+  const hoehe = zeilen.length * 10 - 3; // sieben Punkte je Zeile, drei Abstand
+  const unten = ansicht.h / 2 - feuerraum() - (start ? 12 : 40);
+  const raster = Math.min(
+    (ansicht.b * 0.84) / Math.max(...zeilen.map((z) => z.spalten)),
+    (unten - 8) / hoehe,
+    klemme(Math.min(ansicht.b, ansicht.h) / 48, 7, 15)
+  );
+  stift.setTransform(ansicht.dpr, 0, 0, ansicht.dpr, 0, 0);
+  zeilen.forEach(({ punkte, spalten }, nr) => {
+    const links = ansicht.b / 2 - ((spalten - 1) / 2) * raster;
+    const oben = unten - (hoehe - nr * 10 - 0.5) * raster;
+    for (const [sx, sy] of punkte) {
+      // Die Punkte glimmen nacheinander auf, von unten nach oben wie angefacht.
+      const da = wenigBewegung.matches ? 1 : klemme((stimmung.schriftAlter - (6 - sy) * 0.05 - sx * 0.008) * 4, 0, 1);
+      const glimmen = flackern(sx * 0.9 + sy * 1.7 + nr * 5);
+      kreis(stift, links + sx * raster, oben + sy * raster, raster * (0.41 + glimmen * 0.05) * da, glimmen > 0.62 ? FARBEN.glut : FARBEN.creme);
+    }
+  });
+}
+
+// Steigt nach dem Abliefern über dem Feuer auf und verblasst
+function gutschriftZeichnen() {
+  const { wert, alter } = stimmung.gutschrift;
+  if (alter > 1.3 || spiel.phase !== "laeuft") return;
+  const { punkte, spalten } = zeileAlsPunkte(`+${wert}`);
+  const raster = 5.5;
+  const steigt = wenigBewegung.matches ? 0 : 22 * (1 - (1 - alter / 1.3) ** 3);
+  stift.globalAlpha = klemme((1.3 - alter) * 2.5, 0, 1);
+  for (const [x, y] of punkte) {
+    kreis(stift, (x - (spalten - 1) / 2) * raster, -132 - steigt + y * raster, raster * 0.43 * klemme(alter * 8, 0, 1), FARBEN.creme);
+  }
+  stift.globalAlpha = 1;
+}
+
+function zeichnen() {
+  const f = spiel.funke;
+  const massstab = ansicht.faktor * ansicht.dpr;
+  const puls = feuerPuls();
+  const auf = stimmung.auflodern;
+
+  stift.setTransform(1, 0, 0, 1, 0, 0);
+  stift.fillStyle = FARBEN.nacht;
+  stift.fillRect(0, 0, leinwand.width, leinwand.height);
+  beleuchtetesZeichnen(massstab);
+  stift.drawImage(ebene, 0, 0);
+  stift.setTransform(massstab, 0, 0, massstab, leinwand.width / 2, leinwand.height / 2);
+
+  // Das Licht flackert nur in der Helligkeit. Sein Rand bleibt ruhig, damit der
+  // Radius verlässlich zeigt, wie viel Leben übrig ist.
+  schein(stift, f.x, f.y, stimmung.licht, FARBEN.glut, 0.26 + flackern(2) * 0.03);
+  ring(f.x, f.y, stimmung.licht, FARBEN.creme, 0.13 + lichtNot() * 0.25, 1.5);
+  schein(stift, 0, 0, CONFIG.feuerLicht * (1.35 + auf * 0.7 + puls * 0.45) * stimmung.naehe, FARBEN.glut, 0.6 + flackern(3) * 0.08 + auf * 0.25 + puls * 0.25);
+  // Beim Abliefern läuft ein Ring vom Feuer nach außen.
+  if (!wenigBewegung.matches) ring(0, 0, CONFIG.feuerZone + (1 - auf) * 130, FARBEN.creme, auf * 0.5 - 0.02, 2);
+
+  wegweiserZeichnen();
+  feuerZeichnen();
+  teilchenZeichnen();
+  kreisendeZeichnen();
+  funkeZeichnen();
+  // Mit der Maus zeigt ein kleiner Kreis das Ziel, der normale Zeiger ist ausgeblendet.
+  if (spiel.maus && spiel.phase === "laeuft") ring(spiel.ziel.x, spiel.ziel.y, 6, FARBEN.creme, 0.45, 1.5);
+  gutschriftZeichnen();
+  schriftZeichnen();
+}
+
+function schreibe(id, wert) {
+  const el = $(id);
+  if (el.textContent !== String(wert)) el.textContent = wert;
+}
+
+function anzeigen() {
+  schreibe("zeit", Math.max(0, Math.ceil(spiel.zeit)));
+  $("zeit").classList.toggle("ist-knapp", spiel.zeit <= 10);
+  schreibe("punkte", spiel.punkte);
+  schreibe("getragen", spiel.getragen.length ? `+${summe(spiel.getragen)}` : 0);
+}
+
+// ---- Steuerung ----
+
+function zielSetzen(e) {
+  spiel.maus = e.pointerType === "mouse";
+  const rahmen = leinwand.getBoundingClientRect();
+  const px = e.clientX - rahmen.left;
+  let py = e.clientY - rahmen.top;
+  // Zum unteren Rand hin schrumpft der Abstand, sonst wäre der Rand unerreichbar.
+  if (e.pointerType === "touch") py -= klemme(rahmen.height - py, 0, CONFIG.fingerAbstand);
+  spiel.ziel.x = klemme((px - ansicht.b / 2) / ansicht.faktor, -feld.halbB, feld.halbB);
+  spiel.ziel.y = klemme((py - ansicht.h / 2) / ansicht.faktor, -feld.halbH, feld.halbH);
+}
+
+function neueRundeErlaubt() {
+  if (spiel.phase === "laeuft") return false;
+  return spiel.phase === "start" || performance.now() - spiel.endeUm >= CONFIG.neustartSperre * 1000;
+}
+
+window.addEventListener("pointerdown", (e) => {
+  if (!e.isPrimary) return;
+  if (neueRundeErlaubt()) starten(e);
+  else zielSetzen(e);
+});
+window.addEventListener("pointermove", (e) => {
+  if (e.isPrimary) zielSetzen(e);
+});
+window.addEventListener("contextmenu", (e) => e.preventDefault());
+
+// Tastatur: Eingabe oder Leertaste startet, M schaltet den Ton um, F das Vollbild.
+window.addEventListener("keydown", (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest(".test")) return;
+  if (e.key.toLowerCase() === "m") tonUmschalten();
+  if (e.key.toLowerCase() === "f") vollbildUmschalten();
+  if ((e.key === "Enter" || e.key === " ") && !e.target.closest(".knopf") && neueRundeErlaubt()) {
+    e.preventDefault();
+    Ton.wecken();
+    starten();
+  }
+});
+// Maus und Finger starten schon über pointerdown. Das hier ist für Vorleseprogramme.
+$("nochmal").addEventListener("click", () => {
+  if (neueRundeErlaubt()) starten();
+});
+
+function tonBeschriften() {
+  $("ton").textContent = Ton.istAn() ? "Ton an" : "Ton aus";
+  $("ton").setAttribute("aria-label", Ton.istAn() ? "Ton an, ausschalten" : "Ton aus, einschalten");
+}
+function tonUmschalten() {
+  Ton.umschalten();
+  tonBeschriften();
+}
+$("ton").addEventListener("click", tonUmschalten);
+
+function vollbildUmschalten() {
+  if (!document.fullscreenEnabled) return;
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => {});
+}
+$("vollbild").hidden = !document.fullscreenEnabled;
+$("vollbild").addEventListener("click", vollbildUmschalten);
+document.addEventListener("fullscreenchange", () => {
+  $("vollbild").textContent = document.fullscreenElement ? "Fenster" : "Vollbild";
+});
+// Die Knöpfe oben dürfen weder den Funken lenken noch eine Runde starten.
+for (const id of ["ton", "vollbild"]) $(id).addEventListener("pointerdown", (e) => e.stopPropagation());
+// Handys geben den Ton erst beim Loslassen frei, Computer schon beim Drücken.
+for (const art of ["pointerdown", "pointerup", "click"]) window.addEventListener(art, Ton.wecken);
+
+// ---- Hauptschleife ----
+
+let letztesBild = performance.now();
+const messung = { bilder: 0, zeit: 0 };
+
+// Kommt ein Gerät nicht mit, wird etwas gröber gezeichnet. Das Spiel selbst bleibt gleich.
+function leistungPruefen(dauer) {
+  if (dauer > 0.25) return; // Pause, zum Beispiel ein anderer Tab
+  messung.bilder++;
+  messung.zeit += dauer;
+  if (messung.bilder < 90) return;
+  const zuLangsam = messung.zeit / messung.bilder > 0.022;
+  messung.bilder = messung.zeit = 0;
+  if (!zuLangsam || ansicht.dpr <= 1.25) return;
+  ansicht.dprMax = Math.max(1.25, ansicht.dpr - 0.375);
+  groesseAnpassen();
+}
+
+function bild(jetzt) {
+  // Nach einer Pause (anderer Tab) läuft das Spiel weiter, statt einen Sprung zu machen.
+  const dauer = Math.max(0, (jetzt - letztesBild) / 1000);
+  const dt = Math.min(dauer, 0.05);
+  letztesBild = jetzt;
+  if (spiel.phase === "laeuft") {
+    schritt(dt);
+    leistungPruefen(dauer);
+  }
+  stimmungBewegen(dt);
+  const { x, y } = spiel.funke;
+  Ton.stimmen(klemme(1 - Math.hypot(x, y) / 500, 0, 1), spiel.phase === "laeuft" ? lichtNot() : 0);
+  zeichnen();
+  anzeigen();
+  requestAnimationFrame(bild);
+}
+
+for (const [name, farbe] of Object.entries(FARBEN)) document.documentElement.style.setProperty(`--${name}`, farbe);
+document.querySelector('meta[name="theme-color"]').content = FARBEN.nacht;
+bestwertLaden();
+tonBeschriften();
+new ResizeObserver(groesseAnpassen).observe(leinwand);
+groesseAnpassen();
+requestAnimationFrame(bild);
+
+// Testmodus: wird nur mit ?debug=1 in der Adresse überhaupt geladen.
+if (TESTMODUS) {
+  const skript = document.createElement("script");
+  skript.src = "debug.js?v=1";
+  document.body.append(skript);
+}

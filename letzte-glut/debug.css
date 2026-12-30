@@ -1,0 +1,137 @@
+/* Nur für den Testmodus (?debug=1), wird von debug.js geladen. */
+
+/* Die Tafel liegt neben oder unter dem Spielfeld, nie darüber: So verdeckt sie keine Glut. */
+body.mit-test {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+}
+
+.test {
+  max-height: 55dvh;
+  padding: 0 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--creme) 5%, var(--nacht));
+  color: var(--creme);
+  font-size: 0.9375rem;
+  touch-action: pan-y;
+}
+
+.test[open] {
+  padding-bottom: 1rem;
+}
+
+.test summary {
+  padding: 0.7rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.test h2 {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 1rem;
+}
+
+.test__leise {
+  color: var(--leise);
+  font-size: 0.875rem;
+}
+
+.test__leise:not(:empty) {
+  margin-top: 0.6rem;
+}
+
+.test__regler {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.test__regler output {
+  color: var(--leise);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.test__regler.ist-geaendert output {
+  color: var(--glut);
+}
+
+.test__regler input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--glut);
+}
+
+.test textarea {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  font: 0.875rem/1.4 ui-monospace, monospace;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.test__knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.test button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid color-mix(in srgb, var(--creme) 45%, var(--nacht));
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.test .test__haupt {
+  border-color: var(--glut);
+  background: var(--glut);
+  color: var(--nacht);
+  font-weight: 600;
+}
+
+.test :focus-visible {
+  outline: 2px solid var(--creme);
+  outline-offset: 2px;
+}
+
+.test table {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.test :is(th, td) {
+  padding: 0.3rem 0.5rem 0.3rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--creme) 18%, var(--nacht));
+  text-align: left;
+}
+
+.test th {
+  color: var(--leise);
+  font-weight: 400;
+}
+
+@media (min-width: 800px) {
+  body.mit-test {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+  }
+
+  .test {
+    grid-area: 1 / 2 / 3 / 3;
+    max-height: none;
+  }
+
+  .test[open] {
+    width: 21rem;
+  }
+}

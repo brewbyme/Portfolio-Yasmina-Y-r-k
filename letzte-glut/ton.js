@@ -1,0 +1,157 @@
+// Leise Klänge per Web Audio. Alles wird im Browser erzeugt, es gibt keine Tondateien.
+const Ton = (function () {
+  const SPEICHER = "letzte-glut-ton";
+  const Kontext = window.AudioContext || window.webkitAudioContext;
+  let an = true;
+  let ctx = null;
+  let haupt = null;
+  let feuer = null;
+  let rauschen = null;
+  let naechsterSchlag = 0;
+  let naechsteAnpassung = 0;
+
+  try {
+    an = localStorage.getItem(SPEICHER) !== "aus";
+  } catch { /* Speichern gesperrt: Ton ist an */ }
+
+  // Tiefes Rauschen mit vereinzeltem Knistern, als nahtlose Schleife
+  function knistern(sekunden) {
+    const rate = ctx.sampleRate;
+    const laenge = Math.floor(rate * sekunden);
+    const blende = Math.floor(rate * 0.2);
+    const roh = new Float32Array(laenge + blende);
+    let tief = 0;
+    for (let i = 0; i < roh.length; i++) {
+      tief = (tief + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+      roh[i] = tief * 1.4;
+    }
+    for (let k = 0; k < sekunden * 7; k++) {
+      const ab = Math.floor(Math.random() * (laenge - 2000));
+      const dauer = rate * (0.002 + Math.random() * 0.006);
+      const laut = 0.1 + Math.random() ** 3 * 0.6;
+      for (let i = 0; i < dauer * 5; i++) roh[ab + i] += (Math.random() * 2 - 1) * laut * Math.exp(-i / dauer);
+    }
+    const puffer = ctx.createBuffer(1, laenge, rate);
+    const daten = puffer.getChannelData(0);
+    for (let i = 0; i < laenge; i++) {
+      const ein = Math.min(1, i / blende);
+      daten[i] = roh[i] * ein + (i < blende ? roh[laenge + i] * (1 - ein) : 0);
+    }
+    return puffer;
+  }
+
+  function bauen() {
+    ctx = new Kontext();
+    haupt = ctx.createGain();
+    haupt.gain.value = CONFIG.lautstaerke;
+    haupt.connect(ctx.destination);
+    rauschen = knistern(6);
+    feuer = ctx.createGain();
+    feuer.gain.value = 0;
+    feuer.connect(haupt);
+    const quelle = ctx.createBufferSource();
+    quelle.buffer = rauschen;
+    quelle.loop = true;
+    quelle.connect(feuer);
+    quelle.start();
+  }
+
+  // Browser erlauben Ton erst nach einer Berührung, deshalb bei jeder Eingabe aufrufen.
+  function wecken() {
+    if (!an || !Kontext) return;
+    if (!ctx) bauen();
+    if (ctx.state !== "running") ctx.resume().catch(() => {});
+  }
+
+  const bereit = () => an && ctx && ctx.state === "running";
+
+  function klang(hoehe, laut, dauer, spaeter = 0, bis = hoehe, form = "sine") {
+    const ab = ctx.currentTime + spaeter;
+    const ton = ctx.createOscillator();
+    const huelle = ctx.createGain();
+    ton.type = form;
+    ton.frequency.setValueAtTime(hoehe, ab);
+    if (bis !== hoehe) ton.frequency.exponentialRampToValueAtTime(bis, ab + dauer);
+    huelle.gain.setValueAtTime(0.0001, ab);
+    huelle.gain.exponentialRampToValueAtTime(laut, ab + 0.02);
+    huelle.gain.exponentialRampToValueAtTime(0.0001, ab + dauer);
+    ton.connect(huelle).connect(haupt);
+    ton.start(ab);
+    ton.stop(ab + dauer + 0.05);
+  }
+
+  function hauch(laut, dauer, von, bis) {
+    const quelle = ctx.createBufferSource();
+    const filter = ctx.createBiquadFilter();
+    const huelle = ctx.createGain();
+    const ab = ctx.currentTime;
+    quelle.buffer = rauschen;
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(von, ab);
+    filter.frequency.exponentialRampToValueAtTime(bis, ab + dauer);
+    huelle.gain.setValueAtTime(0.0001, ab);
+    huelle.gain.exponentialRampToValueAtTime(laut, ab + 0.06);
+    huelle.gain.exponentialRampToValueAtTime(0.0001, ab + dauer);
+    quelle.connect(filter).connect(huelle).connect(haupt);
+    quelle.start(ab, Math.random() * 3);
+    quelle.stop(ab + dauer + 0.05);
+  }
+
+  // Pentatonische Reihe: Darin klingt jede Kombination ruhig.
+  const REIHE = [220, 247.5, 277.2, 330, 370, 440, 495, 554.4, 660, 740, 880];
+
+  document.addEventListener("visibilitychange", () => {
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend().catch(() => {});
+    else wecken();
+  });
+
+  return {
+    wecken,
+    istAn: () => an,
+    umschalten() {
+      an = !an;
+      try {
+        localStorage.setItem(SPEICHER, an ? "an" : "aus");
+      } catch { /* gilt dann bis zum Neuladen */ }
+      if (an) wecken();
+      if (ctx) haupt.gain.setTargetAtTime(an ? CONFIG.lautstaerke : 0, ctx.currentTime, 0.05);
+      return an;
+    },
+    // Mehr getragene Glut klingt höher, wertvollere heller.
+    sammeln(stufe, getragen) {
+      if (!bereit()) return;
+      const hoehe = REIHE[Math.min(3 + stufe + Math.min(getragen, 5), REIHE.length - 1)];
+      klang(hoehe, 0.16, 0.5);
+      klang(hoehe * 2, 0.04, 0.3, 0.03);
+    },
+    abliefern(stuecke) {
+      if (!bereit()) return;
+      for (let i = 0; i < Math.min(stuecke, 4) + 1; i++) klang(REIHE[i * 2], 0.13, 1.1, i * 0.08, REIHE[i * 2], "triangle");
+      hauch(0.5, 0.9, 300, 1100);
+    },
+    erloeschen() {
+      if (!bereit()) return;
+      klang(247.5, 0.16, 1.4, 0, 82);
+      hauch(0.7, 1.3, 2400, 400);
+    },
+    zeitUm() {
+      if (!bereit()) return;
+      klang(330, 0.14, 1.2);
+      klang(220, 0.14, 1.6, 0.25);
+    },
+    // naehe: 0 weit weg bis 1 am Feuer, not: 0 genug Licht bis 1 fast erloschen
+    stimmen(naehe, not) {
+      if (!bereit()) return;
+      const jetzt = ctx.currentTime;
+      if (jetzt >= naechsteAnpassung) {
+        naechsteAnpassung = jetzt + 0.1;
+        feuer.gain.setTargetAtTime(0.12 + naehe * 0.45, jetzt, 0.25);
+      }
+      if (not > 0 && jetzt >= naechsterSchlag) {
+        naechsterSchlag = jetzt + 0.95 - not * 0.35;
+        klang(130, 0.1 + not * 0.12, 0.22, 0, 85, "triangle");
+      }
+    }
+  };
+})();

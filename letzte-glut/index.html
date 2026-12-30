@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Letzte Glut: Sammle Glut in der Dunkelheit und bring sie zum Lagerfeuer, bevor dein Licht erlischt.">
+  <meta name="theme-color" content="#120b08">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Letzte Glut">
+  <title>Letzte Glut</title>
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-phase="start">
+  <header class="anzeige">
+    <p>Zeit <b id="zeit">60</b></p>
+    <p>Punkte <b id="punkte">0</b></p>
+    <p>Getragen <b id="getragen">0</b></p>
+    <div class="knoepfe">
+      <button type="button" class="knopf knopf--vollbild" id="vollbild" hidden>Vollbild</button>
+      <button type="button" class="knopf" id="ton">Ton an</button>
+    </div>
+  </header>
+
+  <main class="buehne">
+    <canvas id="feld" role="img" aria-label="Spielfeld mit Lagerfeuer in der Mitte"></canvas>
+
+    <!-- Titel und Punktzahl zeichnet game.js aus Glutpunkten auf die Leinwand. -->
+    <h1 class="nur-vorlesen">Letzte Glut</h1>
+    <p class="nur-vorlesen" id="ansage" role="status">Klicken, tippen oder Eingabetaste drücken, um zu starten.</p>
+
+    <div class="ende" id="ende" hidden>
+      <p class="ende__einheit" id="einheit" aria-hidden="true">Punkte</p>
+      <div class="ende__unten">
+        <p id="bestwert"></p>
+        <button type="button" class="nochmal" id="nochmal">Nochmal</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Normale Skripte statt Module: So läuft das Spiel auch per Doppelklick auf die Datei.
+       Nach Änderungen die Zahl hinter ?v= erhöhen, damit Browser den neuen Stand laden. -->
+  <script src="config.js?v=1"></script>
+  <script src="ton.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>
