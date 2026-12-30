@@ -13,7 +13,7 @@
   <link rel="icon" href="img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body data-phase="start">
   <header class="anzeige">
@@ -39,8 +39,8 @@
     <p class="auftrag" id="auftrag" aria-hidden="true"></p>
 
     <div class="modi" id="modi" hidden>
-      <button type="button" class="nochmal" id="zu-level">Level</button>
-      <button type="button" class="nochmal nochmal--leise" id="zu-endlos">Endlos</button>
+      <button type="button" class="modus modus--level" id="zu-level"><i id="level-bild"></i><span><b>Level</b><small id="level-info"></small></span></button>
+      <button type="button" class="modus" id="zu-endlos" aria-haspopup="dialog"><i id="endlos-bild"></i><span><b>Endlos</b><small id="endlos-info"></small></span></button>
     </div>
 
     <div class="stufen" id="stufen" role="group" aria-labelledby="stufen-titel">
@@ -114,6 +114,15 @@
     </div>
   </dialog>
 
+  <!-- Schwierigkeit für den Endlos-Modus. Ein Tipp darauf startet, die Zeilen setzt game.js. -->
+  <dialog class="einstellungen" id="endlostafel" aria-labelledby="endlos-titel">
+    <div class="einstellungen__tafel">
+      <h2 id="endlos-titel">Wie schwer soll es sein?</h2>
+      <div class="funken" id="endlos-stufen"></div>
+      <button type="button" class="nochmal nochmal--leise" id="endlos-zurueck">Zurück</button>
+    </div>
+  </dialog>
+
   <!-- Alle Funken zum Aussuchen, setzt game.js ein. -->
   <dialog class="einstellungen" id="funkentafel" aria-labelledby="funken-titel">
     <div class="einstellungen__tafel">
@@ -128,6 +137,6 @@
   <script src="config.js?v=8"></script>
   <script src="level.js?v=2"></script>
   <script src="ton.js?v=7"></script>
-  <script src="game.js?v=15"></script>
+  <script src="game.js?v=16"></script>
 </body>
 </html>

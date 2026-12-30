@@ -121,6 +121,18 @@ body.mit-test {
   font-weight: 400;
 }
 
+/* Auf dem Handy ist neben den Reglern wenig Platz: Karten ohne Bild und Unterzeile */
+@media (max-width: 799px) {
+  body.mit-test .modus {
+    padding: 0.625rem;
+  }
+
+  body.mit-test .modus i,
+  body.mit-test .modus small {
+    display: none;
+  }
+}
+
 @media (min-width: 800px) {
   body.mit-test {
     grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;

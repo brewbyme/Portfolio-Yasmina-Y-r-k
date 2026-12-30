@@ -351,6 +351,7 @@ canvas {
   border-color: color-mix(in srgb, var(--glut) 45%, var(--nacht));
 }
 
+.funkenart.ist-zuletzt,
 .funkenart[aria-pressed="true"] {
   border-color: var(--glut);
 }
@@ -460,15 +461,96 @@ canvas {
   display: none;
 }
 
-/* Level oder Endlos, auf dem Startbildschirm über der Schwierigkeit */
+/* Level oder Endlos, zwei Karten auf dem Startbildschirm. Die Schwierigkeit kommt erst danach. */
 .modi {
   position: absolute;
   z-index: 1;
-  bottom: calc(clamp(0.75rem, 4vh, 2.5rem) + 7.25rem);
+  bottom: clamp(0.75rem, 7vh, 4.5rem);
   left: 50%;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
+  width: min(27rem, calc(100% - 2rem));
   transform: translateX(-50%);
+  pointer-events: none;
+}
+
+[data-phase="start"] .modi:not([hidden]) ~ .stufen {
+  display: none;
+}
+
+.modus {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.625rem;
+  padding: 1rem 0.5rem 1.125rem;
+  border: 1.5px solid color-mix(in srgb, var(--glut) 45%, var(--nacht));
+  border-radius: 1.75rem;
+  background: color-mix(in srgb, var(--glut) 12%, var(--nacht));
+  color: var(--creme);
+  line-height: 1.25;
+  pointer-events: auto;
+  transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.modus i {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--nacht);
+}
+
+.modus svg {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.modus b,
+.modus small {
+  display: block;
+}
+
+.modus b {
+  font-size: 1.375rem;
+}
+
+.modus small {
+  margin-top: 0.125rem;
+  color: color-mix(in srgb, var(--creme) 80%, var(--nacht));
+  font-size: 1rem;
+}
+
+.modus--level {
+  border-color: var(--glut);
+  background: var(--glut);
+  color: var(--nacht);
+}
+
+.modus--level small {
+  color: inherit;
+}
+
+.modus:hover {
+  border-color: var(--creme);
+  transform: translateY(-3px);
+}
+
+.modus:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modus {
+    transition: none;
+  }
+
+  .modus:hover,
+  .modus:active {
+    transform: none;
+  }
 }
 
 body:not([data-phase="start"]) .modi {
@@ -778,12 +860,19 @@ body:not([data-phase="laeuft"][data-modus="level"]) .auftrag {
     transform: translateY(50%);
   }
 
+  /* Links und rechts neben dem Feuer */
   .modi {
-    right: 1.5rem;
+    right: 1.25rem;
     bottom: 50%;
-    left: auto;
-    flex-direction: column;
+    left: 1.25rem;
+    grid-template-columns: 11rem 11rem;
+    justify-content: space-between;
+    width: auto;
     transform: translateY(50%);
+  }
+
+  .modus {
+    padding-block: 0.75rem 0.875rem;
   }
 
   .weg__tafel {

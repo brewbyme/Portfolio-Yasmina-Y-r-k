@@ -1065,7 +1065,67 @@ function startZeigen() {
   spiel.funke = { x: 0, y: 0, vx: 0, vy: 0 };
   spiel.getragen = [];
   phaseSetzen("start");
+  modiZeigen();
   groesseAnpassen();
+}
+
+// ---- Auswahl auf dem Startbildschirm ----
+
+const MODUSBILD = {
+  // Ein Weg aus Punkten von einem kleinen zum nächsten großen Feuer
+  level: [[5, 19, 2.6, "glut"], [5, 19.4, 1.2, "creme"], [9, 18.6, 0.8, "creme"], [11.6, 17, 0.8, "creme"], [13.4, 14.6, 0.8, "creme"], [16.2, 3.4, 1.3, "glut"], [16.8, 5.8, 2.2, "glut"], [16.4, 9.2, 3.6, "glut"], [16.4, 10.2, 1.8, "creme"]],
+  // Mond und Sterne
+  endlos: [[11.5, 12, 7, "creme"], [14.6, 10, 6.2, "nacht"], [17, 7, 1, "creme"], [19.6, 11.6, 0.7, "creme"], [15.4, 12.4, 0.7, "glut"]]
+};
+// Je schwerer, desto kleiner das Feuer und desto mehr Schatten lauern darum.
+const feuerBild = (g) => [[12 - 5.4 * g, 20, 2, "stein"], [12 + 5.4 * g, 20, 2, "stein"], [12, 21 - 17 * g, 1.5 * g, "glut"], [12.6, 21 - 13 * g, 3.2 * g, "glut"], [12, 21 - 6.6 * g, 5.8 * g, "glut"], [12, 21 - 5 * g, 2.8 * g, "creme"], [9.6, 21, 1.9, "stein"], [14.4, 21, 1.9, "stein"]];
+const lauert = (x, y) => [[x, y, 2.5, "stein"], [x, y, 0.9, "glut"]];
+const STUFENBILD = {
+  leicht: feuerBild(1),
+  normal: [...feuerBild(0.8), ...lauert(20.4, 9)],
+  schwer: [...feuerBild(0.56), ...lauert(4, 11), ...lauert(12.4, 4.6), ...lauert(20.4, 10)]
+};
+
+function bestwertVon(stufe) {
+  const vorher = [spiel.stufe, spiel.bestwert];
+  spiel.stufe = stufe;
+  bestwertLaden();
+  const wert = spiel.bestwert;
+  [spiel.stufe, spiel.bestwert] = vorher;
+  return wert;
+}
+
+function modiZeigen() {
+  if (!$("level-info")) return;
+  const nr = levelNaechstes();
+  const bester = bestwertVon(spiel.stufe);
+  $("level-bild").innerHTML = bildAusKreisen(MODUSBILD.level);
+  $("endlos-bild").innerHTML = bildAusKreisen(MODUSBILD.endlos);
+  $("level-info").textContent = levelSterne[nr - 1] ? `Alle ${LEVELS.length} geschafft` : nr === 1 ? `${LEVELS.length} Karten warten` : `Weiter mit Level ${nr}`;
+  $("endlos-info").textContent = bester ? `Bestwert ${bester}` : "Nacht für Nacht";
+}
+
+// Erst die Schwierigkeit, dann geht es sofort los.
+function endlosZeigen() {
+  if (!$("endlostafel")) return starten();
+  $("endlos-stufen").replaceChildren(...Array.from(document.querySelectorAll("#stufen [data-stufe]"), ({ dataset, textContent }) => {
+    const knopf = document.createElement("button");
+    const bester = bestwertVon(dataset.stufe);
+    knopf.type = "button";
+    knopf.className = "funkenart";
+    knopf.innerHTML = `${bildAusKreisen(STUFENBILD[dataset.stufe])}<span><b></b><small></small></span>`;
+    knopf.querySelector("b").textContent = textContent;
+    knopf.querySelector("small").textContent = dataset.info + (bester ? ` Bestwert ${bester}.` : "");
+    knopf.classList.toggle("ist-zuletzt", dataset.stufe === spiel.stufe);
+    knopf.addEventListener("click", () => {
+      $("endlostafel").close();
+      stufeWaehlen(dataset.stufe);
+      starten();
+    });
+    return knopf;
+  }));
+  $("endlostafel").showModal();
+  $("endlos-stufen").querySelector(".ist-zuletzt")?.focus();
 }
 
 // Klick irgendwohin oder Eingabetaste: am Anfang zum Levelweg, nach einer Runde gleich nochmal
@@ -2178,7 +2238,7 @@ $("nochmal").addEventListener("click", () => {
 if (LEVELS.length) {
   $("modi").hidden = $("zum-weg").hidden = false;
   $("zu-level").addEventListener("click", () => wegZeigen());
-  $("zu-endlos").addEventListener("click", () => starten());
+  $("zu-endlos").addEventListener("click", endlosZeigen);
   $("zum-weg").addEventListener("click", () => wegZeigen(spiel.level || levelNaechstes()));
   $("wiederholen").addEventListener("click", () => levelStarten(spiel.level));
   $("weg-spielen").addEventListener("click", () => levelStarten(levelGewaehlt));
@@ -2202,7 +2262,7 @@ $("feedback")?.addEventListener("pointerdown", (e) => e.stopPropagation());
 // ---- Einstellungen (Rädchen oben rechts) ----
 
 // Solange die Tafel offen ist, steht eine laufende Runde still.
-const pausiert = () => Boolean($("einstellungen")?.open || $("funkentafel")?.open);
+const pausiert = () => ["einstellungen", "funkentafel", "endlostafel"].some((id) => $(id)?.open);
 
 function schalten(id, an) {
   $(id).textContent = an ? "An" : "Aus";
@@ -2250,6 +2310,14 @@ if ($("einstellungen")) {
   });
   $("fertig").addEventListener("click", () => tafel.close());
   // Ein Klick neben die Tafel schließt sie. Er darf weder starten noch den Funken lenken.
+  tafel.addEventListener("click", (e) => {
+    if (e.target === tafel) tafel.close();
+  });
+  for (const art of ["pointerdown", "pointermove"]) tafel.addEventListener(art, (e) => e.stopPropagation());
+}
+if ($("endlostafel")) {
+  const tafel = $("endlostafel");
+  $("endlos-zurueck").addEventListener("click", () => tafel.close());
   tafel.addEventListener("click", (e) => {
     if (e.target === tafel) tafel.close();
   });
@@ -2317,6 +2385,7 @@ stufeLaden();
 levelLaden();
 funkenartLaden();
 funkenZeigen();
+if (LEVELS.length) modiZeigen();
 tonBeschriften();
 new ResizeObserver(groesseAnpassen).observe(leinwand);
 groesseAnpassen();
@@ -2326,6 +2395,6 @@ requestAnimationFrame(bild);
 // Testmodus: wird nur mit ?debug=1 in der Adresse überhaupt geladen.
 if (TESTMODUS) {
   const skript = document.createElement("script");
-  skript.src = "debug.js?v=8";
+  skript.src = "debug.js?v=9";
   document.body.append(skript);
 }

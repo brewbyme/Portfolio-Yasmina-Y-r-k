@@ -232,7 +232,7 @@
     tafel.addEventListener(art, (e) => e.stopPropagation());
   }
 
-  document.head.append(el("link", { rel: "stylesheet", href: "debug.css?v=3" }));
+  document.head.append(el("link", { rel: "stylesheet", href: "debug.css?v=4" }));
   document.body.classList.add("mit-test");
   document.body.append(tafel);
   reglerLaden();
