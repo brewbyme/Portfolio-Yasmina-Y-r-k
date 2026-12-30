@@ -3566,6 +3566,10 @@ main .erfolg h2[id] {
   --auf-segel: #ffffff;
 }
 
+.werke > article:nth-child(n + 4) {
+  --segel: var(--see-4);
+}
+
 .werk__geraet {
   justify-self: center;
   width: auto;
@@ -3620,6 +3624,7 @@ main .erfolg h2[id] {
   --see-1: #d3e6e3;
   --see-2: #aed0cb;
   --see-3: #1c5053;
+  --see-4: #123b3e;
   --auf-flach: #121716;
 }
 
@@ -3627,6 +3632,7 @@ main .erfolg h2[id] {
   --see-1: #0f4041;
   --see-2: #0c3536;
   --see-3: #092a2b;
+  --see-4: #061d1e;
   --auf-flach: #ffffff;
 }
 
@@ -3635,13 +3641,14 @@ main .erfolg h2[id] {
     --see-1: #0f4041;
     --see-2: #0c3536;
     --see-3: #092a2b;
+    --see-4: #061d1e;
     --auf-flach: #ffffff;
   }
 }
 
 .magazin--projekte > footer {
   position: relative;
-  background: var(--see-3);
+  background: var(--see-4);
   color: #ffffff;
 }
 
@@ -3982,6 +3989,11 @@ body.unterwasser.magazin--tief > footer {
   background: var(--tief-2);
 }
 
+/* Der Fuß schließt nahtlos an das letzte Projekt an */
+body.unterwasser.magazin--tief.magazin--projekte > footer {
+  background: var(--see-4);
+}
+
 body.unterwasser.magazin--tief > footer :is(a, p, small) {
   color: #ffffff;
 }
@@ -4147,6 +4159,7 @@ body.unterwasser.magazin--tief > footer :is(a, p, small) {
   --see-1: #003a3b;
   --see-2: #0a4a4a;
   --see-3: #012a2c;
+  --see-4: #011d1f;
   --auf-flach: #ffffff;
 }
 

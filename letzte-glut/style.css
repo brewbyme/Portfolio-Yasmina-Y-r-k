@@ -11,6 +11,13 @@
   margin: 0;
 }
 
+/* Weicher Übergang vom Portfolio ins Spiel und zurück */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 [hidden] {
   display: none !important;
 }

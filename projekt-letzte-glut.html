@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" data-i18n-attr="content:glut.beschreibung" content="Case Study „Letzte Glut“: ein kleines Browserspiel, in dem das eigene Licht zugleich Leben und Sichtweite ist.">
+  <title data-i18n="glut.titel">Letzte Glut · Yasmina Yürük</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600&family=Sofia+Sans+Semi+Condensed:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-30a">
+  <script src="js/farbschema.js?v=2026-12-30a"></script>
+  <script src="js/sprache.js?v=2026-12-30a"></script>
+</head>
+<body class="unterwasser magazin magazin--tief">
+  <a class="sprunglink" href="#inhalt" data-i18n="allgemein.sprunglink">Zum Inhalt springen</a>
+
+  <div class="hero hero--seite">
+    <img class="hero__szene" src="assets/img/himmel.svg?v=1" alt="" aria-hidden="true" width="1600" height="1000">
+    <div class="hero__sonne" aria-hidden="true"></div>
+    <img class="hero__szene hero__berge" src="assets/img/berge.svg?v=3" alt="" aria-hidden="true" width="1600" height="1000">
+    <canvas class="hero__meer" aria-hidden="true"></canvas>
+
+    <header class="hero__wortmarke">
+      <p class="hero__name"><a href="index.html">Yasmina Yürük</a></p>
+      <p>Product Designer</p>
+    </header>
+
+    <nav class="hero__menue" aria-label="Hauptnavigation" data-i18n-attr="aria-label:allgemein.nav">
+      <ul>
+        <li><a href="projekte.html" aria-current="page" data-i18n="allgemein.nav.projekte">Projekte</a></li>
+        <li><a href="ueber-mich.html" data-i18n="allgemein.nav.ueber">Über mich</a></li>
+        <li><a href="blog.html" data-i18n="allgemein.nav.blog">Blog</a></li>
+        <li><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero__einstellungen">
+      <div class="sprachwahl" hidden>
+        <label class="visually-hidden" for="sprachwahl" data-i18n="allgemein.sprache">Sprache</label>
+        <select id="sprachwahl">
+          <option value="de" lang="de" aria-label="Deutsch">DE</option>
+          <option value="en" lang="en" aria-label="English">EN</option>
+          <option value="pl" lang="pl" aria-label="Polski">PL</option>
+          <option value="es" lang="es" aria-label="Español">ES</option>
+        </select>
+      </div>
+
+      <button type="button" class="meer-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="start.meer.pause">Bewegung anhalten</span>
+        <svg class="symbol-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="symbol-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10-6.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+
+      <button type="button" class="farbschema-schalter" aria-pressed="false" hidden>
+        <span class="visually-hidden" data-i18n="allgemein.farbschema">Dunkles Farbschema</span>
+        <svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <section class="buehne" id="inhalt" tabindex="-1" aria-labelledby="glut-titel">
+      <img class="buehne__foto buehne__foto--geraet" src="assets/img/projekte/geraet-letzte-glut.webp?v=1" data-form="handy" data-bild="assets/img/projekte/letzte-glut/spiel.webp" alt="" width="587" height="1142">
+      <div class="leiste leiste--seite">
+        <h1 id="glut-titel">Letzte Glut</h1>
+        <p class="buehne__satz" data-i18n="glut.satz">Ein kleines Spiel: Glut sammeln, bevor das eigene Licht erlischt.</p>
+        <ul class="flotte">
+          <li><a href="projekt-heliopas.html"><strong>RiverFox</strong></a></li>
+          <li><a href="projekt-the-local.html"><strong>The Local</strong></a></li>
+          <li><a href="projekt-daily-challenges.html"><strong>Daily Challenges</strong></a></li>
+          <li class="aktiv"><a href="projekt-letzte-glut.html" aria-current="page"><strong>Letzte Glut</strong></a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <main class="tief">
+    <article class="fall" aria-labelledby="glut-titel">
+        <dl class="fakten">
+          <div><dt data-i18n="local.fakt-rolle">Rolle</dt><dd data-i18n="glut.fakt-rolle-v">Konzept und Game Design</dd></div>
+          <div><dt data-i18n="local.fakt-art">Art</dt><dd data-i18n="glut.fakt-art-v">Persönliches Projekt, Browserspiel</dd></div>
+          <div><dt data-i18n="local.fakt-tools">Tools</dt><dd>Claude, Blender, Figma</dd></div>
+          <div><dt data-i18n="local.fakt-stand">Stand</dt><dd data-i18n="glut.fakt-stand-v">Spielbar, ungetestet</dd></div>
+        </dl>
+      <figure class="screens screens--hero">
+        <div class="handys handys--hero" role="img" data-i18n-attr="aria-label:glut.hero-alt" aria-label="Drei Szenen aus dem Spiel: der Funke sammelt die erste Glut, er trägt Glut weit weg vom Feuer, und das Feuer lodert beim Abliefern auf.">
+          <img src="assets/img/projekte/letzte-glut/sammeln.webp" alt="" width="430" height="932">
+          <img src="assets/img/projekte/letzte-glut/spiel.webp" alt="" width="430" height="932">
+          <img src="assets/img/projekte/letzte-glut/abliefern.webp" alt="" width="430" height="932">
+        </div>
+      </figure>
+      <div class="blatt">
+      <section class="kapitel kapitel--auftakt">
+        <h2 data-i18n="glut.h2-idee">Worum es geht</h2>
+        <div class="kapitel__inhalt">
+        <p data-i18n="glut.p-idee">Man ist ein Funke in der Dunkelheit, und das eigene Licht schrumpft ständig. Man sammelt Glut und bringt sie zum Lagerfeuer, bevor man erlischt. Eine Runde dauert höchstens 60 Sekunden.</p>
+        <p class="ausprobieren"><a class="knopf knopf--hell" href="letzte-glut/" data-i18n="glut.knopf">Spiel starten</a> <span data-i18n="glut.knopf-hinweis">Im Browser, auf Handy, Tablet und Computer. Ohne Konto.</span></p>
+        </div>
+      </section>
+
+      <section class="kapitel kapitel--frage">
+        <h2 data-i18n="glut.h2-frage">Die Leitfrage</h2>
+        <div class="kapitel__inhalt">
+        <p class="lead"><span class="fuellt" data-i18n="glut.p-frage">Wie versteht man ein Spiel in zehn Sekunden, ganz ohne Anleitung?</span></p>
+        </div>
+      </section>
+
+      <section class="kapitel kapitel--breit kapitel--demo">
+        <h2 data-i18n="glut.demo-h2">So läuft eine Runde</h2>
+        <div class="kapitel__inhalt">
+        <figure class="demo">
+        <div class="demo__geraet" role="img" data-i18n-attr="aria-label:glut.demo-label" aria-label="Ablauf einer Runde: Glut in der Nähe sammeln, sich weiter hinauswagen, mit wenig Licht umkehren und am Feuer abliefern.">
+          <img class="demo__bild ist-aktiv" src="assets/img/projekte/letzte-glut/start.webp" alt="" width="430" height="932" data-kapitel="0">
+          <img class="demo__bild" src="assets/img/projekte/letzte-glut/sammeln.webp" alt="" width="430" height="932" data-kapitel="0">
+          <img class="demo__bild" src="assets/img/projekte/letzte-glut/spiel.webp" alt="" width="430" height="932" data-kapitel="1">
+          <img class="demo__bild" src="assets/img/projekte/letzte-glut/knapp.webp" alt="" width="430" height="932" data-kapitel="2">
+          <img class="demo__bild" src="assets/img/projekte/letzte-glut/abliefern.webp" alt="" width="430" height="932" data-kapitel="3">
+          <img class="demo__bild" src="assets/img/projekte/letzte-glut/ende.webp" alt="" width="430" height="932" data-kapitel="3">
+        </div>
+        <figcaption class="demo__text">
+          <ol class="demo__schritte">
+            <li><button type="button" aria-current="step"><span data-i18n="glut.demo-k1">Glut in der Nähe sammeln</span></button></li>
+            <li><button type="button"><span data-i18n="glut.demo-k2">Weiter hinaus für mehr Punkte</span></button></li>
+            <li><button type="button"><span data-i18n="glut.demo-k3">Umkehren, bevor das Licht ausgeht</span></button></li>
+            <li><button type="button"><span data-i18n="glut.demo-k4">Am Feuer abliefern und auftanken</span></button></li>
+          </ol>
+          <button type="button" class="laeufer__knopf demo__knopf" hidden>
+            <span class="demo__pause" data-i18n="local.demo-pause">Pause</span>
+            <span class="demo__play" data-i18n="local.demo-play" hidden>Abspielen</span>
+          </button>
+        </figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <section class="kapitel kapitel--breit">
+        <h2 data-i18n="glut.h2-ps">Was das Spiel ohne Worte erklärt</h2>
+        <div class="kapitel__inhalt">
+        <ul class="ps">
+          <li class="ps__paar">
+            <div class="ps__karte ps__karte--problem">
+              <p class="ps__label" data-i18n="local.ps-label-p">Problem</p>
+              <p data-i18n="glut.ps1-p">Am Anfang weiß man nicht, was zu tun ist.</p>
+            </div>
+            <div class="ps__karte ps__karte--loesung">
+              <p class="ps__label" data-i18n="local.ps-label-l">Lösung</p>
+              <p data-i18n="glut.ps1-l">Die erste Glut liegt immer sichtbar nah am Feuer.</p>
+            </div>
+          </li>
+          <li class="ps__paar">
+            <div class="ps__karte ps__karte--problem">
+              <p class="ps__label" data-i18n="local.ps-label-p">Problem</p>
+              <p data-i18n="glut.ps2-p">Man merkt nicht, dass man umkehren muss.</p>
+            </div>
+            <div class="ps__karte ps__karte--loesung">
+              <p class="ps__label" data-i18n="local.ps-label-l">Lösung</p>
+              <p data-i18n="glut.ps2-l">Bei wenig Licht flackert der Funke. Trägt man Glut, pulsiert das Feuer.</p>
+            </div>
+          </li>
+          <li class="ps__paar">
+            <div class="ps__karte ps__karte--problem">
+              <p class="ps__label" data-i18n="local.ps-label-p">Problem</p>
+              <p data-i18n="glut.ps3-p">Weit draußen verliert man die Orientierung.</p>
+            </div>
+            <div class="ps__karte ps__karte--loesung">
+              <p class="ps__label" data-i18n="local.ps-label-l">Lösung</p>
+              <p data-i18n="glut.ps3-l">Ein schwacher Schein zeigt, wo das Feuer ist.</p>
+            </div>
+          </li>
+        </ul>
+        </div>
+      </section>
+
+      <section class="kapitel kapitel--punkte">
+        <h2 data-i18n="glut.h2-entscheidungen">Meine Designentscheidungen</h2>
+        <div class="kapitel__inhalt">
+          <div class="punkt"><h3 data-i18n="glut.h3-1">Das Licht ist Leben und Sicht zugleich</h3>
+          <p data-i18n="glut.p-1">Statt eines Lebensbalkens gibt es nur den Lichtkreis. Je kleiner er wird, desto weniger sieht man.</p>
+          <img class="punkt__bild" src="assets/img/projekte/letzte-glut/licht.webp" alt="" width="832" height="416" loading="lazy"></div>
+          <div class="punkt"><h3 data-i18n="glut.h3-2">Der Wert steckt in der Form</h3>
+          <p data-i18n="glut.p-2">Ein, drei oder fünf Punkte: Je mehr Kreise, desto wertvoller. So erkennt man es auch, ohne Farben zu unterscheiden.</p>
+          <img class="punkt__bild" src="assets/img/projekte/letzte-glut/ringe.webp" alt="" width="832" height="416" loading="lazy"></div>
+          <div class="punkt"><h3 data-i18n="glut.h3-3">Das Feuer antwortet</h3>
+          <p data-i18n="glut.p-3">Beim Abliefern lodert es auf, und die Punkte steigen aus den Flammen.</p>
+          <img class="punkt__bild" src="assets/img/projekte/letzte-glut/antwort.webp" alt="" width="832" height="416" loading="lazy"></div>
+          <div class="punkt"><h3 data-i18n="glut.h3-4">Ein Testmodus zum Abstimmen</h3>
+          <p data-i18n="glut.p-4">Vier Regler ändern Tempo, Licht, Glutmenge und Gewicht direkt im Spiel. Alle Daten bleiben im eigenen Browser.</p>
+          <img class="punkt__bild" src="assets/img/projekte/letzte-glut/testmodus.webp" alt="" width="832" height="690" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="kapitel">
+        <h2 data-i18n="glut.h2-entwurf">Vom Kreis zum Feuer</h2>
+        <div class="kapitel__inhalt">
+        <p data-i18n="glut.p-entwurf">Die erste Version bestand nur aus einfachen Kreisen, ohne Ton und Effekte. Erst danach kamen Licht, Funken und Klang dazu. Auch jetzt besteht alles aus Kreisen und drei Farben, und die Spielregeln sind dieselben.</p>
+        <ul class="schritte schritte--paar">
+          <li><p data-i18n="glut.entwurf-1">Erste Version</p><img src="assets/img/projekte/letzte-glut/anfang.webp" data-i18n-attr="alt:glut.alt-entwurf1" alt="Erste Version: flache, einfarbige Kreise für Feuer, Funke, Licht und Glut." width="430" height="932" loading="lazy"></li>
+          <li><p data-i18n="glut.entwurf-2">Heute im Spiel</p><img src="assets/img/projekte/letzte-glut/spiel.webp" data-i18n-attr="alt:glut.alt-entwurf2" alt="Dieselbe Szene heute: flackerndes Lagerfeuer, weiches Licht und glühende Glut." width="430" height="932" loading="lazy"></li>
+        </ul>
+        </div>
+      </section>
+
+      <section class="kapitel kapitel--schluss">
+        <h2 data-i18n="glut.h2-stand">Stand und nächste Schritte</h2>
+        <div class="kapitel__inhalt">
+        <p data-i18n="glut.p-stand">Idee, Regeln und Stil habe ich festgelegt, programmiert ist das Spiel mit Claude. Es läuft im Browser und speichert den Bestwert nur auf dem eigenen Gerät. Als Nächstes: mit Testpersonen prüfen, ob man es wirklich in zehn Sekunden versteht.</p>
+        </div>
+      </section>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Tarifa · 36.0° N</p>
+    <p><a href="impressum.html" data-i18n="allgemein.nav.impressum">Impressum</a></p>
+    <p><small>© 2026 Yasmina Yürük</small></p>
+  </footer>
+  <script src="js/demo.js?v=2026-12-30a"></script>
+  <script src="js/buehne.js?v=2026-12-30a"></script>
+  <script src="js/surfer.js?v=2026-12-30a"></script>
+  <script src="js/meer.js?v=2026-12-30a"></script>
+</body>
+</html>
