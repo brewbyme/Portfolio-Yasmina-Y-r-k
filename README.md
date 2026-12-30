@@ -28,7 +28,7 @@ Die Gestaltung ist von Tarifa inspiriert. Windsurfen und die Bewegung der Wellen
 ├── impressum.html      Impressum
 ├── 404.html            Fehlerseite (wird von GitHub Pages automatisch ausgeliefert)
 ├── daily-challenges/   Nutzbare App zum Konzept „Daily Challenges“ (eigenständig, speichert nur im Browser)
-├── letzte-glut/        Browserspiel „Last Ember“ (eigenständig, Werte in config.js, Testmodus mit ?debug=1)
+├── letzte-glut/        Browserspiel „Last Ember“ (eigenständig, Werte in config.js, Level in level.js, Testmodus mit ?debug=1)
 ├── css/
 │   └── style.css       Stylesheet: Variablen, Layout, Breakpoints, Komponenten
 ├── js/

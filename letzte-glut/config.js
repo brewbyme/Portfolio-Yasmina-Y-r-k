@@ -14,20 +14,55 @@ const CONFIG = {
       feuerStart: 26,
       feuerJePunkt: 1.1,
       zuendenAb: 8,
-      helferBrennt: 1.8
+      helferBrennt: 1.8,
+      schattenMax: 0       // Keine Angreifer
     },
     normal: {},
     schwer: {
       lichtVerlust: 20,    // Licht reicht nur 8 Sekunden
       feuerStart: 16,
-      feuerJePunkt: 0.6,
+      feuerJePunkt: 0.8,
       helferBrennt: 0.6,
-      verirrte: 1
+      verirrte: 1,
+      nachtLicht: 0.07,    // Dafür steigert es sich von Nacht zu Nacht etwas sanfter
+      nachtFeuer: 0.18,
+      schattenAb: 1,       // Schatten schon in der ersten Nacht
+      schattenPause: 12,   // Dafür sind sie seltener und nehmen weniger
+      schattenFrisst: 3,
+      schattenLicht: 20
     }
   },
 
+  // ---- Nächte ----
+  // Wer eine Nacht übersteht, wählt eine Gabe und spielt mit allen Punkten weiter.
+  // Jede Nacht wird etwas schwerer, bis das Licht oder das letzte Feuer ausgeht.
+  nachtLicht: 0.1,         // So viel schneller schwindet das Licht je weiterer Nacht (0.1 = 10 %)
+  nachtFeuer: 0.25,        // So viel schneller brennen die Feuer herunter je weiterer Nacht
+  nachtFelsen: 1,          // So viele Steine kommen je Nacht dazu (höchstens fünfmal)
+
+  // Gaben zur Auswahl. mal: Wert wird vervielfacht, plus: Wert wird erhöht.
+  // Jeder Schlüssel ist ein Wert aus dieser Datei. Mehrere gleiche Gaben verstärken sich.
+  gabenMax: 4,             // So oft lässt sich dieselbe Gabe höchstens nehmen
+  gaben: [
+    { bild: "licht", name: "Mehr Licht", info: "Weiter sehen, länger leben", plus: { lichtMax: 18 } },
+    { bild: "schwund", name: "Ruhige Glut", info: "Licht schwindet langsamer", mal: { lichtVerlust: 0.9 } },
+    { bild: "tempo", name: "Leichter Funke", info: "Schneller unterwegs", mal: { tempo: 1.1 } },
+    { bild: "tragen", name: "Starker Funke", info: "Glut bremst weniger", mal: { bremseProGlut: 0.6 } },
+    { bild: "holz", name: "Gutes Holz", info: "Feuer brennen länger", mal: { feuerJePunkt: 1.2 } },
+    { bild: "helfer", name: "Fleißige Flammen", info: "Mini-Flammen helfen mehr", mal: { helferBrennt: 1.4 } },
+    { bild: "griff", name: "Weiter Griff", info: "Glut fliegt dir zu", plus: { sammelHilfe: 16 } },
+    { bild: "stein", name: "Heißer Kern", info: "Steine brechen schneller", mal: { steinDauer: 0.55, steinVerlust: 0.5 } },
+    { bild: "schub", name: "Langer Schub", info: "Schubflammen wirken länger", plus: { schubDauer: 2 } },
+    // nurMit: Diese Gabe gibt es nur, wenn der genannte Wert nicht 0 ist.
+    { bild: "schatten", name: "Helles Herz", info: "Schatten kosten weniger Licht", mal: { schattenLicht: 0.5 }, nurMit: "schattenMax" }
+  ],
+
+  // Neue Funken zum Freischalten: so viele Nächte muss man in einem Lauf überstehen.
+  // Sie sehen nur anders aus und spielen sich gleich.
+  funken: { komet: 2, zwilling: 4, kranz: 6, sonne: 8 },
+
   // ---- Runde ----
-  rundenzeit: 60,          // Höchstdauer einer Runde in Sekunden
+  rundenzeit: 60,          // Dauer einer Nacht in Sekunden
   neustartSperre: 0.3,     // Sekunden nach Rundenende, in denen Klicks nicht zählen.
                            // Verhindert, dass ein Tipp aus der laufenden Runde das
                            // Ergebnis wegklickt. 0 = keine Sperre.
@@ -39,7 +74,7 @@ const CONFIG = {
 
   // ---- Landschaften ----
   // Jede Runde spielt in einer davon, nie zweimal hintereinander in derselben.
-  // felsen: versperren den Weg, man gleitet außen herum
+  // felsen: versperren den Weg, man gleitet außen herum oder zerbricht sie
   // teiche: Wasser löscht, das Licht schwindet darin schneller
   // bach:   fließt quer durchs Feld und hat eine trockene Furt (true oder false)
   // pilze:  leuchten auf, wenn man vorbeikommt, und erhellen eine Weile die Umgebung
@@ -52,6 +87,26 @@ const CONFIG = {
   wasserVerlust: 45,       // Zusätzlicher Lichtverlust im Wasser in E pro Sekunde
   pilzDauer: 14,           // So viele Sekunden leuchtet ein Pilz nach
   pilzLicht: 85,           // Beleuchteter Umkreis eines leuchtenden Pilzes in E
+
+  // ---- Steine zerbrechen ----
+  // Wer auf einen Stein zielt und dagegen drückt, erhitzt ihn, bis er zerspringt.
+  // Mit einem Schub zerspringt er sofort. In jedem steckt Glut.
+  steinDauer: 0.9,         // Sekunden Drücken bei einem mittelgroßen Stein. 0 = unzerstörbar
+  steinVerlust: 14,        // Zusätzlicher Lichtverlust beim Drücken in E pro Sekunde
+  steinSchatz: 0.35,       // Anteil der Steine mit leuchtender Ader und wertvoller Glut
+  steinFlamme: 0.12,       // Anteil der Steine, in denen eine Mini-Flamme gefangen ist
+
+  // ---- Schatten ----
+  // Sie kriechen vom Rand zum schwächsten Feuer und fressen davon. Berührt der Funke einen
+  // Schatten, löst der sich auf, das kostet aber Licht. Mit Schub kostet es nichts.
+  schattenMax: 1,          // So viele sind höchstens gleichzeitig unterwegs. 0 = keine
+  schattenMehr: 0.5,       // So viele kommen je weiterer Nacht dazu (0.5 = einer alle zwei Nächte)
+  schattenAb: 2,           // Ab dieser Nacht tauchen sie auf
+  schattenPause: 10,       // Sekunden, bis der nächste erscheint. Bei zweien halb so lang, und so weiter
+  schattenTempo: 58,       // Wie schnell sie kriechen, in E pro Sekunde
+  schattenFrisst: 5,       // So viele Sekunden Brenndauer nimmt einer dem Feuer
+  schattenLicht: 30,       // So viel Licht kostet es, einen ohne Schub aufzulösen, in E
+  schattenRadius: 20,      // Größe in E
 
   // ---- Funke ----
   funkeRadius: 11,         // Größe des Funkens in E

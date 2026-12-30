@@ -144,6 +144,38 @@ const Ton = (function () {
       [0, 2, 4, 6, 8].forEach((i, n) => klang(REIHE[i], 0.13, 1.6, n * 0.07, REIHE[i], "triangle"));
       hauch(0.8, 1.4, 200, 1600);
     },
+    stein(wertvoll) {
+      if (!bereit()) return;
+      klang(110, 0.22, 0.35, 0, 48, "triangle");
+      hauch(0.9, 0.35, 900, 180);
+      if (wertvoll) [660, 880, 1108].forEach((hoehe, i) => klang(hoehe, 0.07, 0.5, 0.08 + i * 0.07));
+    },
+    // Im Intro rauscht der Funke durchs Dunkel.
+    flug(dauer) {
+      if (!bereit()) return;
+      hauch(0.3, dauer, 220, 1100);
+    },
+    // Ein Schatten taucht auf, frisst vom Feuer oder löst sich auf
+    schatten() {
+      if (!bereit()) return;
+      klang(92, 0.16, 1.1, 0, 62, "triangle");
+      klang(97, 0.12, 1.1, 0.05, 66, "triangle");
+    },
+    gefressen() {
+      if (!bereit()) return;
+      klang(140, 0.18, 0.5, 0, 55, "triangle");
+      hauch(0.7, 0.6, 1400, 250);
+    },
+    aufgeloest() {
+      if (!bereit()) return;
+      hauch(0.6, 0.4, 600, 3000);
+      klang(440, 0.08, 0.35, 0.04, 660);
+    },
+    // Eine Nacht ist überstanden
+    nacht() {
+      if (!bereit()) return;
+      [220, 277.2, 330, 440, 554.4].forEach((hoehe, i) => klang(hoehe, 0.12, 1.5, i * 0.12, hoehe, "triangle"));
+    },
     pilz() {
       if (!bereit()) return;
       const hoehe = REIHE[6 + Math.floor(Math.random() * 4)];

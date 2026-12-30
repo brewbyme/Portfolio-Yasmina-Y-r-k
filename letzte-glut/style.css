@@ -200,6 +200,68 @@ canvas {
   background: var(--creme);
 }
 
+#bestwert {
+  white-space: pre-line;
+}
+
+/* Auswahl zwischen zwei Nächten */
+.wahl {
+  z-index: 1;
+  cursor: default;
+}
+
+.wahl .ende__einheit {
+  color: var(--creme);
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.wahl .ende__unten {
+  gap: 0.75rem;
+  width: min(34rem, 100%);
+  padding: 0 0.75rem;
+  color: var(--leise);
+  font-size: 1rem;
+}
+
+.gaben {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.gabe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.875rem 0.375rem;
+  border: 1.5px solid color-mix(in srgb, var(--glut) 45%, var(--nacht));
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--glut) 9%, var(--nacht));
+  color: var(--leise);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  touch-action: manipulation;
+}
+
+.gabe b {
+  color: var(--creme);
+  font-size: 1rem;
+}
+
+.gabe svg {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.gabe:hover,
+.gabe:focus-visible {
+  border-color: var(--glut);
+  background: color-mix(in srgb, var(--glut) 18%, var(--nacht));
+}
+
 /* Einstellungen */
 .einstellungen {
   width: min(22rem, calc(100vw - 2rem));
@@ -249,6 +311,98 @@ canvas {
   cursor: default;
 }
 
+/* Auswahl des Funkens */
+.funken {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.funkenart {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0.5rem 0.875rem;
+  border: 1.5px solid transparent;
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--glut) 7%, var(--nacht));
+  color: var(--creme);
+  line-height: 1.3;
+  text-align: left;
+}
+
+.funkenart svg {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.funkenart b,
+.funkenart small {
+  display: block;
+}
+
+.funkenart small {
+  color: var(--leise);
+  font-size: 0.875rem;
+}
+
+.funkenart:hover {
+  border-color: color-mix(in srgb, var(--glut) 45%, var(--nacht));
+}
+
+.funkenart[aria-pressed="true"] {
+  border-color: var(--glut);
+}
+
+.funkenart:disabled {
+  border-color: transparent;
+  color: var(--leise);
+  cursor: default;
+}
+
+.funkenart:disabled svg {
+  opacity: 0.3;
+}
+
+/* Oben links, auf dem Startbildschirm und dem Levelweg */
+.funkenknopf {
+  position: absolute;
+  left: 0.25rem;
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.funkenknopf svg {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.funkenknopf:hover {
+  color: var(--glut);
+}
+
+[data-phase="start"] .funkenknopf,
+[data-phase="weg"] .funkenknopf {
+  display: inline-flex;
+}
+
+/* Während des Intros ist nur das Bild zu sehen, danach blenden die Knöpfe ein. */
+.anzeige,
+.modi,
+.stufen {
+  transition: opacity 0.6s;
+}
+
+[data-intro] .anzeige,
+[data-intro] .modi,
+[data-intro] .stufen {
+  visibility: hidden;
+  opacity: 0;
+}
+
 .schalter {
   min-width: 4.5rem;
   min-height: 2.75rem;
@@ -296,8 +450,249 @@ canvas {
   display: none;
 }
 
-[data-phase="laeuft"] .stufen {
+[data-phase="laeuft"] .stufen,
+[data-phase="wahl"] .stufen {
   display: none;
+}
+
+[data-modus="level"] .stufen,
+[data-phase="weg"] .stufen {
+  display: none;
+}
+
+/* Level oder Endlos, auf dem Startbildschirm über der Schwierigkeit */
+.modi {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(clamp(0.75rem, 4vh, 2.5rem) + 7.25rem);
+  left: 50%;
+  display: flex;
+  gap: 0.75rem;
+  transform: translateX(-50%);
+}
+
+body:not([data-phase="start"]) .modi {
+  display: none;
+}
+
+.nochmal--leise {
+  border: 1.5px solid color-mix(in srgb, var(--glut) 60%, var(--nacht));
+  background: var(--nacht);
+  color: var(--creme);
+}
+
+.nochmal--leise:hover {
+  color: var(--nacht);
+}
+
+.ende__knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+}
+
+.verlassen {
+  justify-self: center;
+  color: var(--leise);
+}
+
+/* Das Ziel steht zu Beginn eines Levels kurz unter dem Feuer. */
+.auftrag {
+  position: absolute;
+  z-index: 1;
+  top: 62%;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 1.125rem;
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--nacht) 80%, transparent);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  text-align: center;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-phase="laeuft"][data-modus="level"] .auftrag {
+  animation: auftrag 3.4s ease-out;
+}
+
+body:not([data-phase="laeuft"][data-modus="level"]) .auftrag {
+  display: none;
+}
+
+@keyframes auftrag {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  10%,
+  75% {
+    opacity: 1;
+  }
+}
+
+/* Levelweg */
+.weg {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--nacht);
+  cursor: default;
+}
+
+.weg__zurueck {
+  align-self: flex-start;
+  margin-left: 0.25rem;
+}
+
+.weg__rolle {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-color: color-mix(in srgb, var(--creme) 25%, var(--nacht)) transparent;
+}
+
+.weg__karte {
+  position: relative;
+  width: 320px;
+  margin: 0 auto;
+}
+
+.weg__pfad {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.weg__ort {
+  position: absolute;
+  color: var(--leise);
+  transform: translateY(-50%);
+}
+
+.weg__ort.ist-links {
+  left: 1.5rem;
+}
+
+.weg__ort.ist-rechts {
+  right: 1.5rem;
+}
+
+.lager {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  width: 4.75rem;
+  padding: 0.25rem 0 0.375rem;
+  border: 1.5px solid transparent;
+  border-radius: 1.5rem;
+  background: none;
+  color: var(--creme);
+  line-height: 1.2;
+  transform: translate(-50%, -50%);
+  touch-action: pan-y;
+}
+
+.lager svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.lager[aria-pressed="true"] {
+  border-color: var(--glut);
+  background: color-mix(in srgb, var(--glut) 9%, var(--nacht));
+}
+
+.lager.ist-zu {
+  color: color-mix(in srgb, var(--creme) 45%, var(--nacht));
+}
+
+.lager.ist-zu svg,
+.lager.ist-zu .sterne {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lager.ist-dran svg {
+    animation: warten 1.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes warten {
+  from {
+    opacity: 0.65;
+  }
+}
+
+.sterne {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.125rem;
+}
+
+.sterne i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--creme) 22%, var(--nacht));
+}
+
+.sterne i.ist-an {
+  background: var(--glut);
+}
+
+.weg__tafel {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: min(34rem, 100%);
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid color-mix(in srgb, var(--glut) 45%, var(--nacht));
+  border-bottom: 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: color-mix(in srgb, var(--glut) 9%, var(--nacht));
+}
+
+.weg__bild svg {
+  display: block;
+  width: 3.5rem;
+  height: 4.95rem;
+}
+
+.weg__text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.weg__text h2 {
+  font-size: 1.1875rem;
+}
+
+.weg__info {
+  margin-top: 0.25rem;
+  color: var(--leise);
+  font-size: 0.9375rem;
+}
+
+.weg .nochmal {
+  padding: 0 1.375rem;
+}
+
+.weg .nochmal:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 /* Nur auf dem Endbildschirm, oben links */
@@ -338,7 +733,42 @@ canvas {
   font-weight: 700;
 }
 
+/* Kleine Handys: Name und Bild genügen, sonst passen die Gaben nicht unter das Feuer. */
+@media (max-height: 640px) {
+  .gabe {
+    padding: 0.625rem 0.25rem;
+  }
+
+  .gabe span {
+    display: none;
+  }
+
+  .gabe b {
+    font-size: 0.9375rem;
+  }
+}
+
 @media (max-height: 480px) {
+  /* Einstellungen in zwei Spalten */
+  .einstellungen {
+    width: min(42rem, calc(100vw - 2rem));
+  }
+
+  .einstellungen__tafel {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .funken {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .einstellungen h2,
+  .einstellungen .nochmal,
+  .einstellungen .verlassen {
+    grid-column: 1 / -1;
+  }
+
   /* Handy quer: unten ist kein Platz, also links untereinander */
   .stufen {
     bottom: 50%;
@@ -348,13 +778,29 @@ canvas {
     transform: translateY(50%);
   }
 
+  .modi {
+    right: 1.5rem;
+    bottom: 50%;
+    left: auto;
+    flex-direction: column;
+    transform: translateY(50%);
+  }
+
+  .weg__tafel {
+    padding-block: 0.375rem;
+  }
+
+  .weg__bild {
+    display: none;
+  }
+
   .stufen__info {
     max-width: 11rem;
     min-height: 2.9em;
   }
 
   .einstellungen__tafel {
-    gap: 0;
+    gap: 0 2.5rem;
     padding: 0.75rem 1.5rem 1rem;
   }
 
@@ -362,8 +808,25 @@ canvas {
     margin-top: 0.4rem;
   }
 
-  .ende__unten {
+  .ende__unten,
+  .wahl .ende__unten {
     gap: 0.4rem;
+  }
+
+  .gabe {
+    flex-direction: row;
+    justify-content: center;
+    padding: 0.5rem;
+  }
+
+  .gabe svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .gabe span,
+  #wahl-info {
+    display: none;
   }
 
   .nochmal {

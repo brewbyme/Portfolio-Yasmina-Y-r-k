@@ -20,7 +20,8 @@
     { schluessel: "feuerJePunkt", name: "Brenndauer", min: 0.2, max: 2, schritt: 0.1, zeige: (w) => `+${zahl(w, 1)} s je Punkt` },
     { schluessel: "helferBrennt", name: "Mini-Flammen", min: 0, max: 3, schritt: 0.1, zeige: (w) => (w ? `+${zahl(w, 1)} s je Stück` : "aus") },
     { schluessel: "verirrte", name: "Verirrte Flammen", min: 0, max: 5, schritt: 1, zeige: (w) => (w ? `${zahl(w)} je Runde` : "aus") },
-    { schluessel: "schubTempo", name: "Schubflamme", min: 1, max: 2.5, schritt: 0.1, zeige: (w) => `× ${zahl(w, 1)} Tempo` }
+    { schluessel: "schubTempo", name: "Schubflamme", min: 1, max: 2.5, schritt: 0.1, zeige: (w) => `× ${zahl(w, 1)} Tempo` },
+    { schluessel: "schattenMax", name: "Schatten", min: 0, max: 5, schritt: 1, zeige: (w) => (w ? `${zahl(w)} gleichzeitig` : "aus") }
   ];
   // Ausgangswerte der gewählten Schwierigkeit
   const ausgang = () => Object.fromEntries(REGLER.map((r) => [r.schluessel, CONFIG[r.schluessel]]));
@@ -134,7 +135,9 @@
       textfeld.hidden = geklappt;
     }
     meldung.textContent = geklappt
-      ? spiel.stufe === "normal"
+      ? spiel.level
+        ? `Kopiert. Trage die Zeilen in level.js bei Level ${spiel.level} unter werte ein.`
+        : spiel.stufe === "normal"
         ? "Kopiert. Ersetze damit die gleichnamigen Zeilen in config.js."
         : `Kopiert. Trage die Zeilen in config.js bei stufen unter „${spiel.stufe}“ ein.`
       : "Kopieren ging nicht automatisch. Markiere den Text oben und kopiere ihn.";
@@ -143,7 +146,7 @@
   // ---- Sitzungen ----
 
   function rundeMerken(e) {
-    const { dauer, punkte, grund, stufe } = e.detail;
+    const { dauer, punkte, grund, stufe, nacht } = e.detail;
     const daten = laden();
     let sitzung = daten.sitzungen.find((s) => s.id === SITZUNG);
     if (!sitzung) {
@@ -151,7 +154,7 @@
       daten.sitzungen.push(sitzung);
     }
     sitzung.anzahl += 1;
-    sitzung.runden.push({ nr: sitzung.anzahl, dauer: Math.round(dauer * 10) / 10, punkte, grund, stufe });
+    sitzung.runden.push({ nr: sitzung.anzahl, dauer: Math.round(dauer * 10) / 10, punkte, grund, stufe, nacht });
     sitzung.runden = sitzung.runden.slice(-RUNDEN_MAX);
     daten.sitzungen = daten.sitzungen.slice(-SITZUNGEN_MAX);
     sichern(daten);
@@ -163,9 +166,9 @@
   const rundenText = (anzahl) => (anzahl === 1 ? "1 Runde" : `${zahl(anzahl)} Runden`);
 
   function tabelle(sitzung) {
-    const kopf = el("tr", {}, ...["Nr.", "Stufe", "Dauer", "Punkte", "Ende"].map((t) => el("th", { scope: "col", textContent: t })));
+    const kopf = el("tr", {}, ...["Nr.", "Stufe", "Nacht", "Dauer", "Punkte", "Ende"].map((t) => el("th", { scope: "col", textContent: t })));
     const zeilen = [...sitzung.runden].reverse().map((r) => el("tr", {},
-      ...[r.nr, STUFEN[r.stufe] || "Normal", `${zahl(Number(r.dauer), 1)} s`, r.punkte, GRUENDE[r.grund] || "Erloschen"]
+      ...[r.nr, STUFEN[r.stufe] || (String(r.stufe).startsWith("Level") ? r.stufe : "Normal"), r.nacht || 1, `${zahl(Number(r.dauer), 1)} s`, r.punkte, GRUENDE[r.grund] || "Erloschen"]
         .map((t) => el("td", { textContent: t }))));
     return el("table", {}, el("thead", {}, kopf), el("tbody", {}, ...zeilen));
   }
