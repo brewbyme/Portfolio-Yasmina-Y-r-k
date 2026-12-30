@@ -15,7 +15,15 @@ const MISCHUNG = {
   boden: mischen(FARBEN.nacht, FARBEN.glut, 0.07),
   erde: mischen(FARBEN.nacht, FARBEN.creme, 0.17),
   stein: mischen(FARBEN.nacht, FARBEN.glut, 0.27),
-  rauch: mischen(FARBEN.nacht, FARBEN.creme, 0.45)
+  rauch: mischen(FARBEN.nacht, FARBEN.creme, 0.45),
+  wasser: mischen(FARBEN.nacht, FARBEN.creme, 0.02),
+  // Im Dunkeln nur zu ahnen
+  ferneKante: mischen(FARBEN.nacht, FARBEN.creme, 0.13),
+  ferne: mischen(FARBEN.nacht, FARBEN.creme, 0.055),
+  ufer: mischen(FARBEN.nacht, FARBEN.creme, 0.28),
+  fels: mischen(mischen(FARBEN.nacht, FARBEN.glut, 0.2), FARBEN.creme, 0.06),
+  felsHell: mischen(mischen(FARBEN.nacht, FARBEN.glut, 0.26), FARBEN.creme, 0.16),
+  felsKante: mischen(mischen(FARBEN.nacht, FARBEN.glut, 0.3), FARBEN.creme, 0.32)
 };
 
 const TESTMODUS = new URLSearchParams(location.search).get("debug") === "1";
@@ -37,6 +45,7 @@ const spiel = {
   ziel: { x: 0, y: 0 },
   getragen: [], // Punktwerte der getragenen Glut
   glut: [],
+  karte: { ort: null, felsen: [], wasser: [], pilze: [] },
   verirrte: [], // Mini-Flammen, die noch im Dunkeln warten
   begleiter: [], // Mini-Flammen, die dir gerade folgen
   schub: { flamme: null, pause: 0, rest: 0 }, // rest = Sekunden, die der Schub noch anhält
@@ -100,12 +109,110 @@ function feuerAnlegen() {
   if (spiel.phase !== "laeuft") return;
   // Die Stellen liegen sich gegenüber, entlang der langen Seite und jede Runde etwas anders.
   const quer = feld.halbB > feld.halbH;
-  const seitlich = Math.min(feld.halbB, feld.halbH) * 0.35 * (Math.random() < 0.5 ? -1 : 1);
+  const seitlich = Math.min(feld.halbB, feld.halbH) * (0.1 + Math.random() * 0.45) * (Math.random() < 0.5 ? -1 : 1);
   const weit = Math.min(CONFIG.stelleAbstand, Math.max(feld.halbB, feld.halbH) - CONFIG.feuerZone);
   const laengs = Math.sqrt(Math.max(weit * weit - seitlich * seitlich, 0));
   for (const seite of [1, -1].slice(0, CONFIG.stellen)) {
     const [x, y] = quer ? [laengs * seite, seitlich * seite] : [seitlich * seite, laengs * seite];
     spiel.feuer.push(neuesFeuer(x, y, 0));
+  }
+}
+
+// ---- Landschaft ----
+
+function karteAnlegen() {
+  const alle = CONFIG.orte ?? [];
+  const orte = alle.filter((o) => o !== spiel.karte.ort || alle.length === 1);
+  const ort = orte[Math.floor(Math.random() * orte.length)];
+  const karte = { ort, felsen: [], wasser: [], pilze: [] };
+  spiel.karte = karte;
+  if (!ort) return;
+  if (ort.bach) bachAnlegen(karte);
+  for (let i = 0; i < ort.teiche; i++) {
+    const teich = kartenplatz(45 + Math.random() * 25, 30);
+    if (!teich) continue;
+    // Drei Kreise ineinander ergeben ein unregelmäßiges Ufer.
+    const winkel = Math.random() * Math.PI * 2;
+    karte.wasser.push({ ...teich, teich: true });
+    for (const dreh of [0, 2.4]) {
+      karte.wasser.push({
+        x: teich.x + Math.cos(winkel + dreh) * teich.r * 0.6,
+        y: teich.y + Math.sin(winkel + dreh) * teich.r * 0.6,
+        r: teich.r * 0.7
+      });
+    }
+  }
+  for (let i = 0; i < ort.felsen; i++) {
+    const fels = kartenplatz(20 + Math.random() * 20, 42);
+    if (fels) karte.felsen.push({ ...fels, dreh: Math.random() * Math.PI * 2 });
+  }
+  for (let i = 0; i < ort.pilze; i++) {
+    const pilz = kartenplatz(8, 24, 100);
+    if (pilz) karte.pilze.push({ ...pilz, rest: 0, an: 0 });
+  }
+}
+
+// Sucht Platz für einen Kreis. Rund um die Mitte bleibt es frei, damit die erste Glut
+// erreichbar ist. luft: Abstand zu allem anderen, damit der Funke überall durchpasst.
+function kartenplatz(r, luft, mitte = 185) {
+  const { felsen, wasser, pilze } = spiel.karte;
+  for (let versuch = 0; versuch < 200; versuch++) {
+    const x = (Math.random() * 2 - 1) * (feld.halbB - r - luft);
+    const y = (Math.random() * 2 - 1) * (feld.halbH - r - luft);
+    if (Math.hypot(x, y) < mitte + r) continue;
+    if (spiel.feuer.some((f) => Math.hypot(f.x - x, f.y - y) < CONFIG.feuerZone + r + 30)) continue;
+    if ([...felsen, ...wasser, ...pilze].some((k) => Math.hypot(k.x - x, k.y - y) < k.r + r + luft)) continue;
+    return { x, y, r };
+  }
+  return null;
+}
+
+// Eine Kette aus Kreisen zwischen der Mitte und einer Feuerstelle, mit einer Lücke als Furt
+function bachAnlegen(karte) {
+  const quer = feld.halbB > feld.halbH;
+  const breite = Math.min(feld.halbB, feld.halbH);
+  const seite = Math.random() < 0.5 ? -1 : 1;
+  const furt = (Math.random() * 1.2 - 0.6) * breite;
+  const welle = Math.random() * 6;
+  for (let s = -breite - 20; s <= breite + 20; s += 16) {
+    if (Math.abs(s - furt) < 58) continue;
+    const l = seite * (208 + Math.sin(s / 70 + welle) * 9);
+    const r = 22 + Math.sin(s / 37 + welle) * 4;
+    karte.wasser.push(quer ? { x: l, y: s, r } : { x: s, y: l, r });
+  }
+}
+
+const imWasser = (p) => spiel.karte.wasser.some((w) => Math.hypot(w.x - p.x, w.y - p.y) < w.r);
+
+// Schiebt p aus einem Felsen heraus. Liegt das Ziel dahinter, kommt die Richtung zurück,
+// in der es außen herum am kürzesten ist.
+function ausweichen(p, radius, ziel) {
+  for (const k of spiel.karte.felsen) {
+    const weg = Math.hypot(p.x - k.x, p.y - k.y) || 0.01;
+    const nah = k.r + radius;
+    if (weg >= nah) continue;
+    const nx = (p.x - k.x) / weg;
+    const ny = (p.y - k.y) / weg;
+    p.x = k.x + nx * nah;
+    p.y = k.y + ny * nah;
+    const zx = ziel.x - p.x;
+    const zy = ziel.y - p.y;
+    const dahinter = nx * zx + ny * zy < 0 && Math.hypot(ziel.x - k.x, ziel.y - k.y) > nah;
+    const seite = -ny * zx + nx * zy < 0 ? -1 : 1;
+    return { nx, ny, tx: -ny * seite, ty: nx * seite, dahinter };
+  }
+  return null;
+}
+
+function pilzeWecken(dt) {
+  for (const p of spiel.karte.pilze) {
+    p.rest = Math.max(0, p.rest - dt);
+    if (Math.hypot(p.x - spiel.funke.x, p.y - spiel.funke.y) > 46) continue;
+    if (!p.rest) {
+      Ton.pilz?.();
+      funkenregen(p.x, p.y, 5, 60);
+    }
+    p.rest = CONFIG.pilzDauer;
   }
 }
 
@@ -197,6 +304,11 @@ function helferArbeiten(feuer, h, seitlich, dt) {
   if (weg > lauf) {
     h.x += ((nach.x - h.x) / weg) * lauf;
     h.y += ((nach.y - h.y) / weg) * lauf;
+    const fels = ausweichen(h, 8, nach);
+    if (fels?.dahinter) {
+      h.x += fels.tx * lauf;
+      h.y += fels.ty * lauf;
+    }
   } else if (h.traegt) {
     feuer.brennt = Math.min(CONFIG.feuerMax, feuer.brennt + CONFIG.helferBrennt);
     feuer.auf = Math.max(feuer.auf, 0.12);
@@ -236,6 +348,7 @@ function verirrteBewegen(dt, feuer) {
     const anteil = (zuWeit / weg) * (1 - Math.exp(-9 * dt));
     h.x += (f.x - h.x) * anteil;
     h.y += (f.y - h.y) * anteil;
+    ausweichen(h, 8, f);
   });
   if (!spiel.begleiter.length || !(feuer?.brennt > 0)) return;
   for (const h of spiel.begleiter) feuer.helfer.push(Object.assign(h, { pause: 0.4 }));
@@ -277,13 +390,15 @@ function platzSuchen(ab, bis = Infinity) {
   let y = 0;
   // Zufällig würfeln, bis der Platz passt. Die Grenze schützt vor einer Endlosschleife,
   // falls config.js zu viel Glut für zu wenig Platz verlangt.
-  for (let versuch = 0; versuch < 300; versuch++) {
+  const hindernisse = [...spiel.karte.felsen, ...spiel.karte.wasser];
+  for (let versuch = 0; versuch < 400; versuch++) {
     x = (Math.random() * 2 - 1) * b;
     y = (Math.random() * 2 - 1) * h;
     const weg = Math.hypot(x, y);
     const frei = belegt.every((g) => Math.hypot(g.x - x, g.y - y) >= CONFIG.glutAbstand);
     const nebenFeuer = spiel.feuer.some((f) => Math.hypot(f.x - x, f.y - y) < CONFIG.feuerZone + 25);
-    if (weg >= ab && weg < bis && frei && !nebenFeuer) return { x, y };
+    const versperrt = hindernisse.some((k) => Math.hypot(k.x - x, k.y - y) < k.r + 24);
+    if (weg >= ab && weg < bis && frei && !nebenFeuer && !versperrt) return { x, y };
   }
   // Notlösung: in dieselbe Richtung auf den Mindestabstand setzen
   const winkel = Math.atan2(y, x);
@@ -403,6 +518,7 @@ function starten(zeiger) {
   spiel.begleiter = [];
   spiel.schub = { flamme: null, pause: 3, rest: 0 };
   feuerAnlegen();
+  karteAnlegen();
   glutVerteilen();
   verirrteVerteilen();
 }
@@ -413,6 +529,8 @@ function beenden(grund) {
   spiel.endeUm = performance.now();
   if (grund === "zeit") {
     Ton.zeitUm();
+    funkenregen(0, -10, 50, 240);
+    if (spiel.feuer[0].brennt > 0) spiel.feuer[0].auf = 1;
   } else {
     if (grund === "funke") rauchen(spiel.funke.x, spiel.funke.y);
     Ton.erloeschen();
@@ -422,9 +540,10 @@ function beenden(grund) {
 
   const neu = bestwertPruefen();
   const text = neu ? "Neuer Bestwert" : `Bestwert ${spiel.bestwert}`;
+  const kurz = { funke: "Licht erloschen", feuer: "Alle Feuer aus", zeit: "Geschafft" }[grund];
   const einheit = spiel.punkte === 1 ? "Punkt" : "Punkte";
   $("einheit").textContent = einheit;
-  $("bestwert").textContent = text;
+  $("bestwert").textContent = `${kurz} · ${text}`;
   const warum = { funke: "Dein Licht ist erloschen.", feuer: "Das letzte Feuer ist aus.", zeit: "Die Zeit ist um." }[grund];
   $("ansage").textContent = `${warum} ${spiel.punkte} ${einheit}. ${text}.`;
   // Nur der Testmodus (debug.js) hört darauf.
@@ -456,6 +575,16 @@ function funkeBewegen(dt) {
   const r = CONFIG.funkeRadius;
   f.x = klemme(f.x + f.vx * dt, r - feld.halbB, feld.halbB - r);
   f.y = klemme(f.y + f.vy * dt, r - feld.halbH, feld.halbH - r);
+  const fels = ausweichen(f, r, spiel.ziel);
+  if (!fels) return;
+  // Am Felsen entlang gleiten statt hängen zu bleiben
+  const hinein = Math.min(0, f.vx * fels.nx + f.vy * fels.ny);
+  f.vx -= hinein * fels.nx;
+  f.vy -= hinein * fels.ny;
+  if (!fels.dahinter) return;
+  const seitwaerts = Math.max(f.vx * fels.tx + f.vy * fels.ty, grenze * 0.8);
+  f.vx = fels.tx * seitwaerts;
+  f.vy = fels.ty * seitwaerts;
 }
 
 function einsammeln() {
@@ -472,9 +601,16 @@ function einsammeln() {
 }
 
 function schritt(dt) {
+  const vorher = spiel.zeit;
   spiel.zeit -= dt;
-  spiel.licht -= CONFIG.lichtVerlust * dt;
+  if (spiel.zeit < 5 && Math.ceil(spiel.zeit) < Math.ceil(vorher) && spiel.zeit > 0) Ton.tick?.();
+  const nass = imWasser(spiel.funke);
+  spiel.licht -= (CONFIG.lichtVerlust + (nass ? CONFIG.wasserVerlust : 0)) * dt;
+  if (nass && !stimmung.nass) Ton.zischen?.();
+  if (nass && Math.random() < dt * 22) rauchen(spiel.funke.x, spiel.funke.y, 1);
+  stimmung.nass = nass;
   funkeBewegen(dt);
+  pilzeWecken(dt);
   einsammeln();
 
   // Erst abliefern, dann das Erlöschen prüfen: Knapp geschafft zählt als geschafft.
@@ -517,6 +653,7 @@ const stimmung = {
   gutschrift: { text: "", x: 0, y: 0, alter: 9 }, // „+9“ oder „+9 x2“ über dem Feuer nach dem Abliefern
   schriftAlter: 0,
   kreisende: [], // getragene Glut, die sichtbar um den Funken kreist
+  nass: false,   // Ist der Funke gerade im Wasser?
   spur: [],      // letzte Orte des Funkens, solange er Schub hat
   teilchen: [],
   boden: []      // Punkte am Boden, die erst im Licht sichtbar werden
@@ -610,6 +747,7 @@ function stimmungBewegen(dt) {
   const f = spiel.funke;
   const laeuft = spiel.phase === "laeuft";
   s.uhr += dt;
+  for (const p of spiel.karte.pilze) p.an += (klemme(p.rest / 2, 0, 1) - p.an) * (1 - Math.exp(-7 * dt));
   s.schriftAlter += dt;
   s.naehe += ((spiel.phase === "start" ? NAEHE_START : 1) - s.naehe) * (1 - Math.exp(-6 * dt));
   feuerStimmen(dt);
@@ -734,6 +872,7 @@ function beleuchtetesZeichnen(massstab) {
   const licht = stimmung.licht;
   const lichter = spiel.feuer.filter((p) => p.da > 0.02).map((p) => ({ x: p.x, y: p.y, r: CONFIG.feuerLicht * stimmung.naehe * feuerMass(p) }));
   for (const h of helferImBild()) lichter.push({ x: h.x, y: h.y, r: 46 });
+  for (const p of spiel.phase === "laeuft" ? spiel.karte.pilze : []) if (p.an > 0.03) lichter.push({ x: p.x, y: p.y, r: CONFIG.pilzLicht * p.an });
   s.setTransform(1, 0, 0, 1, 0, 0);
   s.globalCompositeOperation = "source-over";
   s.clearRect(0, 0, ebene.width, ebene.height);
@@ -751,10 +890,113 @@ function beleuchtetesZeichnen(massstab) {
     if (imLicht(b)) kreis(s, b.x, b.y, b.radius, b.farbe);
   }
   if (spiel.phase === "start") return;
+  if (spiel.phase === "laeuft") landschaftZeichnen(s, imLicht);
   for (const g of spiel.glut) {
     if (!imLicht(g)) continue;
     schein(s, g.x, g.y, g.sorte.radius * (3.2 + flackern(g.x + g.y) * 0.4), FARBEN.glut, 0.6);
     glutKreise(s, g.x, g.y, g.sorte.radius, g.sorte);
+  }
+}
+
+// Wasser ist ein schwarzer Spiegel mit hellem Ufer, Felsen haben eine beschienene Oberseite.
+function landschaftZeichnen(s, imLicht) {
+  const { wasser, felsen, pilze } = spiel.karte;
+  const nah = (k) => imLicht(k) || Math.hypot(k.x - spiel.funke.x, k.y - spiel.funke.y) < stimmung.licht + k.r + 40;
+  const sichtbar = wasser.filter(nah);
+  for (const w of sichtbar) kreis(s, w.x, w.y, w.r + 6, MISCHUNG.stein);
+  for (const w of sichtbar) kreis(s, w.x, w.y, w.r + 2, MISCHUNG.ufer);
+  for (const w of sichtbar) kreis(s, w.x, w.y, w.r, MISCHUNG.wasser);
+  wellenZeichnen(s, sichtbar);
+  for (const k of felsen) {
+    if (!nah(k)) continue;
+    // Ein großer Brocken aus drei Kuppen und zwei Kiesel daneben. Die hellen Kanten
+    // liegen dort, wo gerade der Funke leuchtet.
+    const weg = Math.hypot(spiel.funke.x - k.x, spiel.funke.y - k.y) || 1;
+    const lx = (spiel.funke.x - k.x) / weg;
+    const ly = (spiel.funke.y - k.y) / weg;
+    const kuppen = [[0, 0, 1], [0.36, 0, 0.62], [0.34, 2.3, 0.54], [1.12, 4, 0.2], [1.1, 4.5, 0.13]].map(([ab, winkel, r]) => ({
+      x: k.x + Math.cos(k.dreh + winkel) * k.r * ab,
+      y: k.y + Math.sin(k.dreh + winkel) * k.r * ab,
+      r: k.r * r
+    }));
+    kreis(s, k.x - lx * 5, k.y - ly * 5 + 2, k.r + 3, FARBEN.nacht);
+    kuppen.forEach((b, i) => {
+      kreis(s, b.x, b.y, b.r, i ? MISCHUNG.felsKante : MISCHUNG.felsHell);
+      kreis(s, b.x - lx * 2, b.y - ly * 2, b.r - 1.5, i ? MISCHUNG.felsHell : MISCHUNG.fels);
+    });
+  }
+  for (const p of pilze) if (nah(p)) pilzZeichnen(s, p);
+}
+
+// Ringe, die sich von der Teichmitte ausbreiten. Im Bach treiben kurze Glanzlichter.
+function wellenZeichnen(s, wasser) {
+  const uhr = wenigBewegung.matches ? 0.4 : stimmung.uhr;
+  s.strokeStyle = FARBEN.creme;
+  s.lineWidth = 1.2;
+  wasser.forEach((w, i) => {
+    if (!w.teich) {
+      if (w.r > 30) return;
+      const treib = ((uhr * 0.5 + i * 0.37) % 1) * 2 - 1;
+      s.globalAlpha = 0.35 * (1 - Math.abs(treib));
+      kreis(s, w.x + treib * 12, w.y + Math.sin(i * 2.1) * w.r * 0.6, 1.7, FARBEN.creme);
+      return;
+    }
+    for (const versatz of [0, 0.5]) {
+      const t = (uhr * 0.22 + versatz + i * 0.31) % 1;
+      s.globalAlpha = 0.22 * Math.sin(t * Math.PI);
+      s.beginPath();
+      s.arc(w.x, w.y, w.r * t * 0.85, 0, Math.PI * 2);
+      s.stroke();
+    }
+  });
+  s.globalAlpha = 1;
+}
+
+// Drei Hüte aus Kreisen. Schlafend sind sie dunkel, geweckt glimmen sie.
+function pilzZeichnen(s, p) {
+  for (const [x, y, r] of [[-8, 3, 4], [7, 5, 3.4], [0, -3, 5.5]]) {
+    kreis(s, p.x + x, p.y + y + r, r * 0.45, MISCHUNG.felsHell);
+    kreis(s, p.x + x, p.y + y, r, p.an > 0.3 ? FARBEN.glut : MISCHUNG.fels);
+    kreis(s, p.x + x - r * 0.25, p.y + y - r * 0.25, r * 0.4, p.an > 0.3 ? FARBEN.creme : MISCHUNG.felsHell);
+  }
+}
+
+// Schwache Silhouetten, damit man die Landschaft schon von Weitem lesen und seinen Weg planen kann
+function umrisseZeichnen() {
+  if (spiel.phase !== "laeuft") return;
+  const { wasser, felsen } = spiel.karte;
+  for (const w of wasser) kreis(stift, w.x, w.y, w.r + 2, MISCHUNG.ferneKante);
+  for (const w of wasser) kreis(stift, w.x, w.y, w.r, MISCHUNG.ferne);
+  for (const k of felsen) {
+    kreis(stift, k.x, k.y, k.r, MISCHUNG.ferneKante);
+    kreis(stift, k.x + 1.5, k.y + 2, k.r - 1.5, MISCHUNG.ferne);
+  }
+}
+
+// Was auch außerhalb des Lichts zu ahnen ist: Glanz auf dem Wasser, Pilzschein, blitzende Glut
+function fernesZeichnen() {
+  if (spiel.phase !== "laeuft") return;
+  const uhr = stimmung.uhr;
+  const ruhig = wenigBewegung.matches;
+  spiel.karte.wasser.forEach((w, i) => {
+    const glanz = ruhig ? 0.5 : 0.5 + 0.5 * Math.sin(uhr * 1.3 + i * 2.1);
+    stift.globalAlpha = 0.08 + glanz * 0.16;
+    kreis(stift, w.x + Math.cos(i * 2.4) * w.r * 0.5, w.y + Math.sin(i * 2.4) * w.r * 0.5, 1.6, FARBEN.creme);
+    stift.globalAlpha = 1;
+  });
+  for (const p of spiel.karte.pilze) schein(stift, p.x, p.y, CONFIG.pilzLicht * 0.8, FARBEN.glut, p.an * 0.4);
+  if (!CONFIG.funkelnAlle) return;
+  for (const g of spiel.glut) {
+    const stufe = CONFIG.glut.indexOf(g.sorte);
+    if (!stufe) continue;
+    g.takt ??= Math.random() * CONFIG.funkelnAlle;
+    const t = (uhr + g.takt) % CONFIG.funkelnAlle;
+    const blitz = ruhig ? 0.25 : t < 0.9 ? Math.sin((t / 0.9) * Math.PI) : 0;
+    if (!blitz) continue;
+    schein(stift, g.x, g.y, 14 + stufe * 9, FARBEN.glut, blitz * 0.55);
+    stift.globalAlpha = blitz * 0.9;
+    kreis(stift, g.x, g.y, 1 + stufe * 0.9, FARBEN.creme);
+    stift.globalAlpha = 1;
   }
 }
 
@@ -1044,6 +1286,9 @@ function zeichnen() {
   stift.fillStyle = FARBEN.nacht;
   stift.fillRect(0, 0, leinwand.width, leinwand.height);
   beleuchtetesZeichnen(massstab);
+  stift.setTransform(massstab, 0, 0, massstab, leinwand.width / 2, leinwand.height / 2);
+  umrisseZeichnen();
+  stift.setTransform(1, 0, 0, 1, 0, 0);
   stift.drawImage(ebene, 0, 0);
   stift.setTransform(massstab, 0, 0, massstab, leinwand.width / 2, leinwand.height / 2);
 
@@ -1052,6 +1297,7 @@ function zeichnen() {
   schein(stift, f.x, f.y, stimmung.licht, FARBEN.glut, 0.26 + flackern(2) * 0.03);
   ring(f.x, f.y, stimmung.licht, FARBEN.creme, 0.13 + lichtNot() * 0.25, 1.5);
 
+  fernesZeichnen();
   wegweiserZeichnen();
   alleFeuerZeichnen();
   verirrteZeichnen();
@@ -1075,6 +1321,7 @@ function schreibe(id, wert) {
 function anzeigen() {
   schreibe("zeit", Math.max(0, Math.ceil(spiel.zeit)));
   $("zeit").classList.toggle("ist-knapp", spiel.zeit <= 10);
+  $("zeit").classList.toggle("ist-letzte", spiel.phase === "laeuft" && spiel.zeit <= 5 && !wenigBewegung.matches);
   schreibe("punkte", spiel.punkte);
   schreibe("getragen", spiel.getragen.length ? `+${summe(spiel.getragen)}` : 0);
 }

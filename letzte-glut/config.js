@@ -37,6 +37,22 @@ const CONFIG = {
   seitenMin: 0.45,         // Schmalstes Feld (Breite / Höhe), etwa Handy hochkant
   seitenMax: 2.2,          // Breitestes Feld (Breite / Höhe), etwa Handy quer
 
+  // ---- Landschaften ----
+  // Jede Runde spielt in einer davon, nie zweimal hintereinander in derselben.
+  // felsen: versperren den Weg, man gleitet außen herum
+  // teiche: Wasser löscht, das Licht schwindet darin schneller
+  // bach:   fließt quer durchs Feld und hat eine trockene Furt (true oder false)
+  // pilze:  leuchten auf, wenn man vorbeikommt, und erhellen eine Weile die Umgebung
+  orte: [
+    { name: "Lichtung", felsen: 4, teiche: 0, bach: false, pilze: 8 },
+    { name: "Steinfeld", felsen: 12, teiche: 0, bach: false, pilze: 6 },
+    { name: "Ufer", felsen: 3, teiche: 4, bach: false, pilze: 7 },
+    { name: "Bach", felsen: 4, teiche: 1, bach: true, pilze: 7 }
+  ],
+  wasserVerlust: 45,       // Zusätzlicher Lichtverlust im Wasser in E pro Sekunde
+  pilzDauer: 14,           // So viele Sekunden leuchtet ein Pilz nach
+  pilzLicht: 85,           // Beleuchteter Umkreis eines leuchtenden Pilzes in E
+
   // ---- Funke ----
   funkeRadius: 11,         // Größe des Funkens in E
   tempo: 270,              // Höchsttempo ohne Glut in E pro Sekunde
@@ -112,6 +128,8 @@ const CONFIG = {
   pulsStaerke: 0.16,       // Wie stark das Feuer wächst, wenn du Glut trägst (0.16 = 16 %)
   pulsTempo: 1.3,          // Pulsschläge pro Sekunde
   warnLicht: 0.4,          // Unter diesem Anteil des Lichts flackert der Funke (0.4 = 40 %)
+  funkelnAlle: 6,          // Glut mit 3 oder 5 Punkten blitzt im Dunkeln etwa alle so viele
+                           // Sekunden kurz auf. 0 = nie
   wegweiserAb: 220,        // Ab dieser Entfernung zeigt ein Schein zum Feuer, in E
   wegweiserStaerke: 0.5,   // Helligkeit dieses Scheins von 0 (aus) bis 1
 

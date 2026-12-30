@@ -144,6 +144,19 @@ const Ton = (function () {
       [0, 2, 4, 6, 8].forEach((i, n) => klang(REIHE[i], 0.13, 1.6, n * 0.07, REIHE[i], "triangle"));
       hauch(0.8, 1.4, 200, 1600);
     },
+    pilz() {
+      if (!bereit()) return;
+      const hoehe = REIHE[6 + Math.floor(Math.random() * 4)];
+      klang(hoehe, 0.05, 0.9);
+      klang(hoehe * 1.5, 0.02, 0.7, 0.06);
+    },
+    zischen() {
+      if (bereit()) hauch(0.45, 0.5, 3200, 900);
+    },
+    // Die letzten fünf Sekunden
+    tick() {
+      if (bereit()) klang(330, 0.07, 0.16, 0, 300, "triangle");
+    },
     schub() {
       if (!bereit()) return;
       klang(330, 0.1, 0.35, 0, 880);

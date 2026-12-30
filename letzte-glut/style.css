@@ -86,6 +86,22 @@ button {
   color: var(--glut);
 }
 
+/* Die letzten fünf Sekunden schlagen im Takt der Uhr. */
+.anzeige .ist-letzte {
+  display: inline-block;
+  animation: schlag 1s ease-out infinite;
+}
+
+@keyframes schlag {
+  from {
+    transform: scale(1.6);
+  }
+
+  45% {
+    transform: none;
+  }
+}
+
 /* Zeit und Punkte nur während der Runde. Das Rädchen ist immer da. */
 body:not([data-phase="laeuft"]) .anzeige p {
   visibility: hidden;
