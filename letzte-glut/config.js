@@ -1,4 +1,4 @@
-// Alle Balancing-Werte von „Letzte Glut“. Ändern, speichern, Seite neu laden.
+// Alle Balancing-Werte von „Last Ember“. Ändern, speichern, Seite neu laden.
 //
 // Längen sind in „Einheiten“ (E) angegeben, nicht in Pixeln: Das Spielfeld hat
 // auf jedem Gerät dieselbe Fläche und wird passend auf den Bildschirm skaliert.

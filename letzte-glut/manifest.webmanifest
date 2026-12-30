@@ -1,7 +1,7 @@
 {
-  "name": "Letzte Glut",
-  "short_name": "Letzte Glut",
-  "description": "Sammle Glut in der Dunkelheit und bring sie zum Lagerfeuer, bevor dein Licht erlischt.",
+  "name": "Last Ember",
+  "short_name": "Last Ember",
+  "description": "Sammle Glut in der Dunkelheit und halte die Lagerfeuer am Leben, bevor dein Licht erlischt.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

@@ -1,4 +1,4 @@
-// Testmodus von „Letzte Glut“, wird nur mit ?debug=1 geladen (siehe Ende von game.js).
+// Testmodus von „Last Ember“, wird nur mit ?debug=1 geladen (siehe Ende von game.js).
 // Alles bleibt im localStorage dieses Browsers. Es wird nichts verschickt.
 (function () {
   const SPEICHER = "letzte-glut-test";

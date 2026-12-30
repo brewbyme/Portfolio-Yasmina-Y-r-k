@@ -1,4 +1,4 @@
-// Spielablauf von „Letzte Glut“. Alle Zahlen zum Balancing stehen in config.js.
+// Spielablauf von „Last Ember“. Alle Zahlen zum Balancing stehen in config.js.
 
 const $ = (id) => document.getElementById(id);
 const leinwand = $("feld");
@@ -827,10 +827,12 @@ const ZEICHEN = {
   L: "#.../#.../#.../#.../#.../#.../####",
   e: "...../...../.###./#...#/#####/#..../.###.",
   t: ".#../.#../####/.#../.#../.#../..##",
-  z: "..../..../####/...#/.##./#.../####",
-  G: ".###./#...#/#..../#.###/#...#/#...#/.###.",
-  l: "#./#./#./#./#./#./.#",
-  u: "..../..../#..#/#..#/#..#/#..#/.###",
+  a: "..../..../.##./...#/.###/#..#/.###",
+  s: "..../..../.###/#.../.##./...#/###.",
+  E: "####/#.../#.../###./#.../#.../####",
+  m: "...../...../##.#./#.#.#/#.#.#/#.#.#/#.#.#",
+  b: "#.../#.../###./#..#/#..#/#..#/###.",
+  r: "..../..../#.##/##../#.../#.../#...",
   " ": "../../../../../../..",
   0: ".###./#...#/#...#/#...#/#...#/#...#/.###.",
   1: ".#./##./.#./.#./.#./.#./###",
@@ -866,7 +868,7 @@ function schriftZeichnen() {
   if (spiel.phase === "laeuft") return;
   const start = spiel.phase === "start";
   const breit = ansicht.b > ansicht.h * 1.1;
-  const texte = !start ? [String(spiel.punkte)] : breit ? ["Letzte Glut"] : ["Letzte", "Glut"];
+  const texte = !start ? [String(spiel.punkte)] : breit ? ["Last Ember"] : ["Last", "Ember"];
   const zeilen = texte.map(zeileAlsPunkte);
   const hoehe = zeilen.length * 10 - 3; // sieben Punkte je Zeile, drei Abstand
   const unten = ansicht.h / 2 - feuerraum() - (start ? 12 : 40);

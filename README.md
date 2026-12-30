@@ -12,7 +12,7 @@ Die Gestaltung ist von Tarifa inspiriert. Windsurfen und die Bewegung der Wellen
 
 - **Startseite** – 3D-Meer mit Sonne; ein Windsurfer aus Lichtpunkten verwandelt sich nacheinander in die Projekte und zurück, weiter draußen fahren zwei kleine Surfer. Der Hintergrund zeigt Tarifa von Valdevaqueros aus: La Peña, Windräder, Isla de las Palomas mit Leuchtturm und Dschebel Musa in Marokko (`himmel.svg` und `berge.svg`). Die Silhouetten sind aus Höhendaten berechnet (Terrain Tiles: SRTM, EU-DEM; © Mapzen und Datenquellen)
 - **Über mich** – der Surfer verwandelt sich in das Porträt; darunter eine Karte der Meerenge bei Tarifa (`landkarte.svg`, Höhenlinien aus denselben Höhendaten, die Linien im Wasser laufen parallel zur Küste und zeigen keine Tiefe), Arbeitsweise, Apps, Sprachen, Kontaktformular
-- **Projekte** – RiverFox (Berufsprojekt) sowie The Local und Daily Challenges (eigene Konzepte), dazu das Browserspiel Letzte Glut, jeweils mit Case Study
+- **Projekte** – RiverFox (Berufsprojekt) sowie The Local und Daily Challenges (eigene Konzepte), dazu das Browserspiel Last Ember, jeweils mit Case Study
 - **Blog („Notizen von der Küste“)** – fünf Beiträge zu Produktdesign, Barrierefreiheit und Arbeitsweise
 - **Impressum** – gesetzlich vorgeschriebene Angaben
 - **404-Seite** – eigene Fehlerseite für unbekannte Adressen
@@ -23,12 +23,12 @@ Die Gestaltung ist von Tarifa inspiriert. Windsurfen und die Bewegung der Wellen
 ├── index.html          Startseite: Projekte auf dem 3D-Meer
 ├── ueber-mich.html     Über mich, Werkzeuge, Arbeitsweise, Profile
 ├── projekte.html       Projekte: Übersicht
-├── projekt-*.html      Case Studies: RiverFox (heliopas), The Local, Daily Challenges, Letzte Glut
+├── projekt-*.html      Case Studies: RiverFox (heliopas), The Local, Daily Challenges, Last Ember
 ├── blog.html           Blogbeiträge
 ├── impressum.html      Impressum
 ├── 404.html            Fehlerseite (wird von GitHub Pages automatisch ausgeliefert)
 ├── daily-challenges/   Nutzbare App zum Konzept „Daily Challenges“ (eigenständig, speichert nur im Browser)
-├── letzte-glut/        Browserspiel „Letzte Glut“ (eigenständig, Werte in config.js, Testmodus mit ?debug=1)
+├── letzte-glut/        Browserspiel „Last Ember“ (eigenständig, Werte in config.js, Testmodus mit ?debug=1)
 ├── css/
 │   └── style.css       Stylesheet: Variablen, Layout, Breakpoints, Komponenten
 ├── js/
